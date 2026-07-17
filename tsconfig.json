@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/admin" },
+    { "path": "./apps/editor" },
+    { "path": "./apps/runtime" },
+    { "path": "./packages/protocol" },
+    { "path": "./packages/runtime-core" },
+    { "path": "./packages/runtime-vue" },
+    { "path": "./packages/widget-engine" },
+    { "path": "./packages/chart-engine" },
+    { "path": "./packages/widget-sdk" },
+    { "path": "./packages/plugin-sdk" },
+    { "path": "./packages/datasource-engine" },
+    { "path": "./packages/mock-server" },
+    { "path": "./packages/theme" },
+    { "path": "./shared" }
+  ]
+}
