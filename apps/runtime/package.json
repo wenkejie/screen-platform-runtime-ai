@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:web": "vite build --mode web",
+    "build:embed": "vite build --mode embed",
+    "build:file-open": "vite build --mode file-open",
+    "build:standalone": "vite build --mode standalone",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

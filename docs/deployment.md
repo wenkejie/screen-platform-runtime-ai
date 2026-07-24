@@ -2,61 +2,109 @@
 
 ## 目标
 
-将 `apps/runtime` 打包为内网可部署的静态站点。
+`apps/runtime` 支持多种发布形式，按环境选择不同构建命令即可。
 
-## 构建
-
-在仓库根目录执行：
+## 基础命令
 
 ```bash
 pnpm install
-pnpm --filter @screen-platform/runtime build
+pnpm --filter @screen-platform/runtime typecheck
 ```
 
-产物目录：
+## 1. Web 静态站点
+
+适合 Nginx、Apache、对象存储静态站点。
+
+```bash
+pnpm --filter @screen-platform/runtime build:web
+```
+
+产物：
 
 ```text
 apps/runtime/dist
+  index.html
+  assets/runtime.js
+  assets/runtime.css
 ```
 
-## 部署方式
+特点：
 
-### 1. 根路径部署
+- 使用相对路径
+- 适合挂载到子路径或作为独立静态站点
+- 适合多页面项目共享 `assets`
 
-将 `dist` 目录直接作为站点根目录。
+## 2. 嵌入式资源包
 
-访问示例：
+适合嵌入到其他项目中，由宿主页面统一管理资源。
+
+```bash
+pnpm --filter @screen-platform/runtime build:embed
+```
+
+产物同 Web 静态站点。
+
+建议：
+
+- 直接复用 `index.html`
+- 或把 `assets/runtime.js`、`assets/runtime.css` 拷贝到宿主项目资源目录
+- 宿主页面自行引入
+
+## 3. file:// 直开版
+
+适合本地直接打开 HTML 文件查看，无需起服务。
+
+```bash
+pnpm --filter @screen-platform/runtime build:file-open
+```
+
+产物：
 
 ```text
-http://intranet-host/
+apps/runtime/dist
+  index.html
+  assets/runtime.js
+  assets/runtime.css
 ```
 
-### 2. 子路径部署
+特点：
 
-如果需要挂载到子路径，例如：
+- 不使用 `type="module"`
+- 不依赖外部服务器
+- 适合本地演示和离线检查
+
+## 4. 单文件版
+
+适合快速传递或极简离线查看。
+
+```bash
+pnpm --filter @screen-platform/runtime build:standalone
+```
+
+产物：
 
 ```text
-http://intranet-host/screen-platform/
+apps/runtime/dist/index.html
 ```
 
-需要在 `apps/runtime/vite.config.ts` 中设置 `base`，然后重新构建。
+特点：
 
-## Nginx 示例
+- HTML 内联 JS/CSS
+- 不依赖额外资源文件
+- 适合单文件拷贝
 
-```nginx
-server {
-  listen 80;
-  server_name intranet-host;
+## 常见选择
 
-  location / {
-    root /var/www/screen-platform/dist;
-    try_files $uri $uri/ /index.html;
-  }
-}
+- 要正式部署到内网服务器，优先用 `build:web`
+- 要给其他系统嵌入复用，优先用 `build:embed`
+- 要直接双击 HTML 打开，优先用 `build:file-open`
+- 要发一个最轻的离线文件，优先用 `build:standalone`
+
+## 发布前检查
+
+```bash
+pnpm --filter @screen-platform/runtime typecheck
+pnpm --filter @screen-platform/runtime build:web
 ```
 
-## 内网注意事项
-
-- 依赖应来自内网 registry，或提前准备好 `pnpm` 缓存。
-- 当前运行时不依赖外部 CDN。
-- 发布前建议执行 `pnpm --filter @screen-platform/runtime typecheck` 和 `pnpm --filter @screen-platform/runtime build`。
+如果你要发布其它模式，把上面的 `build:web` 换成对应命令即可。
