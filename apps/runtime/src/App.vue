@@ -29,6 +29,8 @@ const selectedTimeRange = ref(timeRangeOptions[0].value);
 const selectedRegion = ref(regionOptions[0].value);
 const activeView = ref<NavKey>("home");
 const selectedNav = ref<NavKey>("home");
+const homeRefreshKey = ref(0);
+const pageRenderKey = ref(0);
 const leftNavItems = navItems.slice(0, 4);
 const rightNavItems = navItems.slice(4);
 
@@ -45,6 +47,10 @@ const selectedRegionLabel = computed(
 function openView(view: NavKey) {
   activeView.value = view;
   selectedNav.value = view;
+  pageRenderKey.value += 1;
+  if (view === "home") {
+    homeRefreshKey.value += 1;
+  }
 }
 </script>
 
@@ -87,6 +93,7 @@ function openView(view: NavKey) {
         </div>
       </header>
 
+      <!--
       <div class="query-bar">
         <label class="query-item">
           <span>查询时间</span>
@@ -119,21 +126,25 @@ function openView(view: NavKey) {
           </el-select>
         </label>
       </div>
+      -->
 
       <HomePage
         v-if="activeView === 'home'"
+        :key="`home-${pageRenderKey}`"
+        :view-key="activeView"
+        :refresh-key="homeRefreshKey"
         :selected-time-range="selectedTimeRange"
         :selected-region="selectedRegion"
         :region-label="selectedRegionLabel"
         :multiplier="queryMultiplier"
       />
-      <YikuPage v-else-if="activeView === 'yiku'" />
-      <JinjingqianPage v-else-if="activeView === 'jinjingqian'" />
-      <JinjingshiPage v-else-if="activeView === 'jinjingshi'" />
-      <JinjinghouPage v-else-if="activeView === 'jinjinghou'" />
-      <YinaoPage v-else-if="activeView === 'yinao'" />
-      <ChujingPage v-else-if="activeView === 'chujing'" />
-      <ZonghePage v-else />
+      <YikuPage v-else-if="activeView === 'yiku'" :key="`yiku-${pageRenderKey}`" />
+      <JinjingqianPage v-else-if="activeView === 'jinjingqian'" :key="`jinjingqian-${pageRenderKey}`" />
+      <JinjingshiPage v-else-if="activeView === 'jinjingshi'" :key="`jinjingshi-${pageRenderKey}`" />
+      <JinjinghouPage v-else-if="activeView === 'jinjinghou'" :key="`jinjinghou-${pageRenderKey}`" />
+      <YinaoPage v-else-if="activeView === 'yinao'" :key="`yinao-${pageRenderKey}`" />
+      <ChujingPage v-else-if="activeView === 'chujing'" :key="`chujing-${pageRenderKey}`" />
+      <ZonghePage v-else :key="`zonghe-${pageRenderKey}`" />
     </section>
   </main>
 </template>

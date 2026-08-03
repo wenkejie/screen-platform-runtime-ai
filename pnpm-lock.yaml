@@ -122,6 +122,9 @@ importers:
       vue:
         specifier: ^3.5.13
         version: 3.5.39(typescript@5.7.2)
+      zod:
+        specifier: ^3.24.1
+        version: 3.24.1
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^5.2.1

@@ -30,7 +30,7 @@ export interface ModuleChart {
 export interface ModuleVisualizationChart {
   readonly title: string;
   readonly subtitle?: string;
-  readonly mode: "bar" | "stacked-bar" | "simple-bar" | "line" | "pie";
+  readonly mode: "bar" | "stacked-bar" | "simple-bar" | "bar-line" | "line" | "pie";
   readonly xLabel: string;
   readonly yLabel: string;
   readonly total?: string;
@@ -109,22 +109,18 @@ export const leftModules: readonly DashboardModule[] = [
     panels: [
       {
         title: "参数库",
-        layout: "cards",
+        layout: "rows",
         items: [
           { label: "参数表单数量", value: "156" },
-          { label: "订阅参数", value: "85" },
-          { label: "基础参数", value: "71" },
           { label: "参数总量", value: "1,200,000+" }
         ]
       },
       {
         title: "知识库",
-        layout: "cards",
+        layout: "rows",
         items: [
-          { label: "检疫法规", value: "32.6万" },
-          { label: "风险规则", value: "21.4万" },
-          { label: "判定样例", value: "18.8万" },
-          { label: "日均更新", value: "12,500" }
+          { label: "知识表单数量", value: "48" },
+          { label: "知识总量", value: "860,000+" }
         ]
       }
     ]

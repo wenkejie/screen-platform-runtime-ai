@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import type { BarSeriesOption, EChartsOption, LineSeriesOption, PieSeriesOption } from "echarts";
+import type {
+  BarSeriesOption,
+  EChartsOption,
+  LineSeriesOption,
+  PieSeriesOption,
+  SeriesOption
+} from "echarts";
 import { BarChart, LineChart, PieChart } from "echarts/charts";
 import {
   GridComponent,
@@ -117,6 +123,120 @@ const option = computed<EChartsOption>(() => {
     });
 
     return createBaseOption(names, series, true);
+  }
+
+  if (props.chart.mode === "bar-line") {
+    const barSeries: BarSeriesOption = {
+      name: props.chart.yLabel,
+      type: "bar",
+      barMaxWidth: 22,
+      itemStyle: {
+        color: {
+          type: "linear",
+          x: 0,
+          y: 0,
+          x2: 0,
+          y2: 1,
+          colorStops: [
+            { offset: 0, color: "#38bdf8" },
+            { offset: 1, color: "#0f766e" }
+          ]
+        },
+        borderRadius: [5, 5, 0, 0]
+      },
+      label: {
+        show: true,
+        position: "top",
+        color: "#e2e8f0",
+        fontSize: 10
+      },
+      data: props.chart.items.map((item) => parseChartValue(item.value))
+    };
+
+    const lineSeries: LineSeriesOption = {
+      name: "所有国家的总量",
+      type: "line",
+      smooth: true,
+      symbol: "circle",
+      symbolSize: 6,
+      lineStyle: {
+        width: 2,
+        color: "#f59e0b"
+      },
+      itemStyle: {
+        color: "#f59e0b"
+      },
+      label: {
+        show: true,
+        position: "top",
+        color: "#e2e8f0",
+        fontSize: 10
+      },
+      data: props.chart.items.map((item) => parseChartValue(item.value) + 10)
+    };
+
+    return {
+      backgroundColor: "transparent",
+      color: palette,
+      animationDuration: 450,
+      grid: {
+        top: 42,
+        right: 12,
+        bottom: 14,
+        left: 38,
+        containLabel: true
+      },
+      legend: {
+        show: true,
+        top: 0,
+        right: 0,
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: {
+          color: "#94a3b8",
+          fontSize: 10
+        }
+      },
+      tooltip: createTooltipOption(),
+      xAxis: {
+        type: "category",
+        name: props.chart.xLabel,
+        nameGap: 18,
+        nameTextStyle: {
+          color: "#94a3b8",
+          fontSize: 10
+        },
+        axisLabel: {
+          color: "#cbd5e1",
+          fontSize: 10,
+          interval: 0,
+          margin: 8
+        },
+        axisLine: {
+          lineStyle: {
+            color: "rgba(56, 189, 248, 0.38)"
+          }
+        },
+        axisTick: {
+          show: false
+        },
+        data: [...names]
+      },
+      yAxis: {
+        type: "value",
+        splitLine: {
+          lineStyle: {
+            color: "rgba(148, 163, 184, 0.12)"
+          }
+        },
+        axisLabel: {
+          color: "#94a3b8",
+          fontSize: 10,
+          margin: 10
+        }
+      },
+      series: [barSeries, lineSeries] as SeriesOption[]
+    };
   }
 
   if (props.chart.mode === "line") {

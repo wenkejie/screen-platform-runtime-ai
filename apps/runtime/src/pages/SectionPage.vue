@@ -23,12 +23,17 @@ export interface SectionBlock {
   readonly span?: 1 | 2;
 }
 
-defineProps<{
+const props = defineProps<{
   readonly eyebrow: string;
   readonly title: string;
   readonly tabs: readonly string[];
   readonly activeTab: string;
   readonly blocks: readonly SectionBlock[];
+  readonly columns?: 1 | 2 | 3 | 4;
+}>();
+
+const emit = defineEmits<{
+  readonly "tab-change": [tab: string];
 }>();
 </script>
 
@@ -41,6 +46,7 @@ defineProps<{
         type="button"
         class="section-tab"
         :class="{ active: tab === activeTab }"
+        @click="emit('tab-change', tab)"
       >
         {{ tab }}
       </button>
@@ -52,7 +58,7 @@ defineProps<{
       <strong>{{ title }}</strong>
     </div>
 
-    <div class="section-grid">
+    <div class="section-grid" :class="props.columns ? `columns-${props.columns}` : undefined">
       <article
         v-for="block in blocks"
         :key="block.title"

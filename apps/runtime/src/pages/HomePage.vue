@@ -1,46 +1,59 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import ChinaMapPanel from "../components/ChinaMapPanel.vue";
 import EChartPanel from "../components/EChartPanel.vue";
 import {
-  centerStats,
-  dynamicEvents,
   type ChartItem,
   type DashboardModule,
   type DataPanelCard,
   type MetricItem,
   type ModuleChart,
   type ModuleVisualizationChart,
-  leftModules,
-  rightModules
 } from "../mock/home";
+import {
+  applyHomeChartResponses,
+  defaultHomeDashboardData,
+  fetchHomeChartResponse,
+  homeChartEndpointConfigs,
+  type HomeChartResponse,
+  type HomeDashboardData
+} from "../datasources/homeDashboard";
 
 const props = defineProps<{
+  readonly viewKey: string;
+  readonly refreshKey: number;
   readonly selectedTimeRange: string;
   readonly selectedRegion: string;
   readonly multiplier: number;
   readonly regionLabel: string;
 }>();
 
+const homeDashboard = defaultHomeDashboardData satisfies HomeDashboardData;
+const homeChartResponses = ref<readonly HomeChartResponse[]>([]);
+
 const filteredLeftModules = computed(() =>
-  leftModules.map((module) => scaleModule(module, props.multiplier))
+  applyHomeChartResponses(homeDashboard.leftModules, homeChartResponses.value).map((module) =>
+    scaleModule(module, props.multiplier)
+  )
 );
 
 const filteredRightModules = computed(() =>
-  rightModules.map((module) => scaleModule(module, props.multiplier))
+  applyHomeChartResponses(homeDashboard.rightModules, homeChartResponses.value).map((module) =>
+    scaleModule(module, props.multiplier)
+  )
 );
 
 const filteredCenterStats = computed(() => ({
-  ...centerStats,
-  total: scaleValue(centerStats.total, props.multiplier),
-  summary: centerStats.summary.map((item) => ({
+  ...homeDashboard.centerStats,
+  total: scaleValue(homeDashboard.centerStats.total, props.multiplier),
+  summary: homeDashboard.centerStats.summary.map((item) => ({
     ...item,
     value: scaleValue(item.value, props.multiplier)
   }))
 }));
 
 const filteredDynamicEvents = computed(() =>
-  dynamicEvents.map((event, index) => ({
+  homeDashboard.dynamicEvents.map((event, index) => ({
     ...event,
     id: `${event.id}-${props.selectedTimeRange}-${props.selectedRegion}`,
     customs: props.selectedRegion === "all" ? event.customs : props.regionLabel,
@@ -51,11 +64,35 @@ const filteredDynamicEvents = computed(() =>
 const allModules = computed(() => [...filteredLeftModules.value, ...filteredRightModules.value]);
 
 const moduleChartIndex = ref<Record<string, number>>(
-  Object.fromEntries([...leftModules, ...rightModules].map((module) => [module.id, 0])) as Record<
-    string,
-    number
-  >
+  Object.fromEntries([...homeDashboard.leftModules, ...homeDashboard.rightModules].map((module) => [module.id, 0])) as Record<string, number>
 );
+
+watch(
+  () => [props.viewKey, props.refreshKey],
+  () => {
+    void refreshHomeChartResponses();
+  },
+  { immediate: true }
+);
+
+async function refreshHomeChartResponses(): Promise<void> {
+  const responses = await Promise.allSettled(
+    homeChartEndpointConfigs
+      .filter((config) => config.categoryCode !== "china_map")
+      .map((config) =>
+        fetchHomeChartResponse({
+          chartType: config.chartType,
+          chartOrder: config.chartOrder
+        })
+      )
+  );
+
+  const fulfilledResponses = responses
+    .filter((result): result is PromiseFulfilledResult<HomeChartResponse> => result.status === "fulfilled")
+    .map((result) => result.value);
+
+  homeChartResponses.value = fulfilledResponses;
+}
 
 function getActiveChart(moduleId: string) {
   const module = allModules.value.find((item) => item.id === moduleId);
