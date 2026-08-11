@@ -41,12 +41,16 @@ const option = computed<EChartsOption>(() => {
   const names = [...props.chart.items.map((item) => item.name)];
 
   if (props.chart.mode === "pie") {
+    const showLegend = props.chart.showLegend !== false;
+    const legendRight = props.chart.legendPosition !== "left";
+    const isDonut = props.chart.pieStyle !== "solid";
+    const center = showLegend ? (legendRight ? ["58%", "53%"] : ["66%", "53%"]) : ["50%", "53%"];
     const series: PieSeriesOption[] = [
       {
         name: props.chart.yLabel,
         type: "pie",
-        radius: ["42%", "68%"],
-        center: ["50%", "53%"],
+        radius: isDonut ? ["42%", "68%"] : ["0%", "68%"],
+        center,
         avoidLabelOverlap: true,
         itemStyle: {
           borderColor: "rgba(15, 23, 42, 0.95)",
@@ -77,10 +81,10 @@ const option = computed<EChartsOption>(() => {
       animationDuration: 450,
       tooltip: createTooltipOption(),
       legend: {
-        show: true,
+        show: showLegend,
         type: "scroll",
         orient: "vertical",
-        right: 0,
+        ...(legendRight ? { right: 0 } : { left: 0 }),
         top: 0,
         bottom: 0,
         itemWidth: 8,

@@ -15,6 +15,7 @@ import {
   defaultHomeDashboardData,
   fetchHomeChartResponse,
   homeChartEndpointConfigs,
+  type HomeChartEndpointConfig,
   type HomeChartResponse,
   type HomeDashboardData
 } from "../datasources/homeDashboard";
@@ -29,7 +30,13 @@ const props = defineProps<{
 }>();
 
 const homeDashboard = defaultHomeDashboardData satisfies HomeDashboardData;
-const homeChartResponses = ref<readonly HomeChartResponse[]>([]);
+const homeChartResponseCache = ref<Partial<Record<string, HomeChartResponse>>>({});
+const pendingChartRequestKeys = new Set<string>();
+let refreshVersion = 0;
+
+const homeChartResponses = computed(() =>
+  Object.values(homeChartResponseCache.value).filter(isHomeChartResponse)
+);
 
 const filteredLeftModules = computed(() =>
   applyHomeChartResponses(homeDashboard.leftModules, homeChartResponses.value).map((module) =>
@@ -70,28 +77,63 @@ const moduleChartIndex = ref<Record<string, number>>(
 watch(
   () => [props.viewKey, props.refreshKey],
   () => {
-    void refreshHomeChartResponses();
+    refreshHomeChartResponses();
   },
   { immediate: true }
 );
 
-async function refreshHomeChartResponses(): Promise<void> {
-  const responses = await Promise.allSettled(
-    homeChartEndpointConfigs
-      .filter((config) => config.categoryCode !== "china_map")
-      .map((config) =>
-        fetchHomeChartResponse({
-          chartType: config.chartType,
-          chartOrder: config.chartOrder
-        })
-      )
+function refreshHomeChartResponses(): void {
+  refreshVersion += 1;
+  pendingChartRequestKeys.clear();
+  homeChartResponseCache.value = {};
+  void loadVisibleHomeChartResponses(refreshVersion);
+}
+
+async function loadVisibleHomeChartResponses(version: number): Promise<void> {
+  await Promise.allSettled(
+    [...homeDashboard.leftModules, ...homeDashboard.rightModules].map((module) =>
+      loadModuleChartResponse(module.id, moduleChartIndex.value[module.id] ?? 0, version)
+    )
   );
+}
 
-  const fulfilledResponses = responses
-    .filter((result): result is PromiseFulfilledResult<HomeChartResponse> => result.status === "fulfilled")
-    .map((result) => result.value);
+async function loadModuleChartResponse(
+  moduleId: string,
+  activeIndex: number,
+  version = refreshVersion
+): Promise<void> {
+  const config = findActiveModuleChartConfig(moduleId, activeIndex);
 
-  homeChartResponses.value = fulfilledResponses;
+  if (!config || config.categoryCode === "china_map") {
+    return;
+  }
+
+  const requestKey = createChartRequestKey(config);
+  if (homeChartResponseCache.value[requestKey] || pendingChartRequestKeys.has(requestKey)) {
+    return;
+  }
+
+  pendingChartRequestKeys.add(requestKey);
+
+  try {
+    const response = await fetchHomeChartResponse({
+      chartType: config.chartType,
+      chartOrder: config.chartOrder
+    });
+
+    if (version !== refreshVersion) {
+      return;
+    }
+
+    homeChartResponseCache.value = {
+      ...homeChartResponseCache.value,
+      [requestKey]: response
+    };
+  } catch (error) {
+    console.warn(`首页图表请求失败：${config.chartType}`, error);
+  } finally {
+    pendingChartRequestKeys.delete(requestKey);
+  }
 }
 
 function getActiveChart(moduleId: string) {
@@ -112,6 +154,7 @@ function getActiveTabIndex(moduleId: string) {
 
 function setActiveTabIndex(moduleId: string, index: number) {
   moduleChartIndex.value[moduleId] = index;
+  void loadModuleChartResponse(moduleId, index);
 }
 
 function hasPanels(module: DashboardModule): boolean {
@@ -120,6 +163,32 @@ function hasPanels(module: DashboardModule): boolean {
 
 function hasCharts(module: DashboardModule): boolean {
   return Boolean(module.charts?.length);
+}
+
+function findActiveModuleChartConfig(
+  moduleId: string,
+  activeIndex: number
+): HomeChartEndpointConfig | undefined {
+  const module = [...homeDashboard.leftModules, ...homeDashboard.rightModules].find(
+    (item) => item.id === moduleId
+  );
+  const activeTitle = module?.charts?.[activeIndex]?.title ?? module?.panels?.[activeIndex]?.title;
+
+  if (!module || !activeTitle) {
+    return undefined;
+  }
+
+  return homeChartEndpointConfigs.find(
+    (config) => config.categoryName === module.title && config.name === activeTitle
+  );
+}
+
+function createChartRequestKey(config: HomeChartEndpointConfig): string {
+  return `${config.chartType}:${config.chartOrder}`;
+}
+
+function isHomeChartResponse(response: HomeChartResponse | undefined): response is HomeChartResponse {
+  return Boolean(response);
 }
 
 function scaleModule(module: DashboardModule, multiplier: number): DashboardModule {

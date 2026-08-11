@@ -94,7 +94,11 @@ const emit = defineEmits<{
           </table>
         </div>
 
-        <div v-else class="section-metrics">
+        <div
+          v-else
+          class="section-metrics"
+          :class="{ 'section-metrics-six': (block.metrics?.length ?? 0) >= 6 }"
+        >
           <div
             v-for="metric in block.metrics ?? []"
             :key="metric.title"

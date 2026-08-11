@@ -244,10 +244,16 @@ export const homeChartResponseSchema = z.object({
     chartOrder: z.number().int().positive().optional(),
     xAxis: z.array(z.string()),
     yAxis: z.array(z.number()),
+    metric: z.string().optional(),
+    countField: z.string().optional(),
+    chartRemark: z.string().optional(),
+    labelShow: z.boolean().optional(),
     series: z
       .array(
         z.object({
           name: z.string(),
+          type: z.string().optional(),
+          label: z.unknown().optional(),
           data: z.array(z.number())
         })
       )

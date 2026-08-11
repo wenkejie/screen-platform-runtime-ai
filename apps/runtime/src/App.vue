@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import ChujingPage from "./pages/ChujingPage.vue";
-import HomePage from "./pages/HomePage.vue";
-import JinjinghouPage from "./pages/JinjinghouPage.vue";
-import JinjingqianPage from "./pages/JinjingqianPage.vue";
-import JinjingshiPage from "./pages/JinjingshiPage.vue";
-import YikuPage from "./pages/YikuPage.vue";
-import YinaoPage from "./pages/YinaoPage.vue";
-import ZonghePage from "./pages/ZonghePage.vue";
+import { RouterView, useRoute, useRouter } from "vue-router";
 import { navItems } from "./mock/home";
 
 const timeRangeOptions = [
@@ -27,12 +20,17 @@ type NavKey = (typeof navItems)[number]["key"];
 
 const selectedTimeRange = ref(timeRangeOptions[0].value);
 const selectedRegion = ref(regionOptions[0].value);
-const activeView = ref<NavKey>("home");
-const selectedNav = ref<NavKey>("home");
 const homeRefreshKey = ref(0);
 const pageRenderKey = ref(0);
 const leftNavItems = navItems.slice(0, 4);
 const rightNavItems = navItems.slice(4);
+const route = useRoute();
+const router = useRouter();
+
+const selectedNav = computed<NavKey>(() => {
+  const routeName = typeof route.name === "string" ? route.name : "home";
+  return navItems.some((item) => item.key === routeName) ? (routeName as NavKey) : "home";
+});
 
 const queryMultiplier = computed(() => {
   const time = timeRangeOptions.find((item) => item.value === selectedTimeRange.value);
@@ -45,12 +43,16 @@ const selectedRegionLabel = computed(
 );
 
 function openView(view: NavKey) {
-  activeView.value = view;
-  selectedNav.value = view;
   pageRenderKey.value += 1;
   if (view === "home") {
     homeRefreshKey.value += 1;
   }
+
+  if (selectedNav.value === view) {
+    return;
+  }
+
+  void router.push({ name: view });
 }
 </script>
 
@@ -128,23 +130,24 @@ function openView(view: NavKey) {
       </div>
       -->
 
-      <HomePage
-        v-if="activeView === 'home'"
-        :key="`home-${pageRenderKey}`"
-        :view-key="activeView"
-        :refresh-key="homeRefreshKey"
-        :selected-time-range="selectedTimeRange"
-        :selected-region="selectedRegion"
-        :region-label="selectedRegionLabel"
-        :multiplier="queryMultiplier"
-      />
-      <YikuPage v-else-if="activeView === 'yiku'" :key="`yiku-${pageRenderKey}`" />
-      <JinjingqianPage v-else-if="activeView === 'jinjingqian'" :key="`jinjingqian-${pageRenderKey}`" />
-      <JinjingshiPage v-else-if="activeView === 'jinjingshi'" :key="`jinjingshi-${pageRenderKey}`" />
-      <JinjinghouPage v-else-if="activeView === 'jinjinghou'" :key="`jinjinghou-${pageRenderKey}`" />
-      <YinaoPage v-else-if="activeView === 'yinao'" :key="`yinao-${pageRenderKey}`" />
-      <ChujingPage v-else-if="activeView === 'chujing'" :key="`chujing-${pageRenderKey}`" />
-      <ZonghePage v-else :key="`zonghe-${pageRenderKey}`" />
+      <RouterView v-slot="{ Component, route: viewRoute }">
+        <component
+          :is="Component"
+          v-if="viewRoute.name === 'home'"
+          :key="`home-${pageRenderKey}`"
+          view-key="home"
+          :refresh-key="homeRefreshKey"
+          :selected-time-range="selectedTimeRange"
+          :selected-region="selectedRegion"
+          :region-label="selectedRegionLabel"
+          :multiplier="queryMultiplier"
+        />
+        <component
+          :is="Component"
+          v-else
+          :key="`${String(viewRoute.name ?? 'page')}-${pageRenderKey}`"
+        />
+      </RouterView>
     </section>
   </main>
 </template>

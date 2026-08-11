@@ -1,13 +1,37 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import EChartPanel from "../components/EChartPanel.vue";
+import {
+  fetchHomeChartResponse,
+  type HomeChartResponse
+} from "../datasources/homeDashboard";
+import type { ModuleVisualizationChart } from "../mock/home";
 
 type TabKey = "风险评估和准入" | "境外企业" | "境外预检" | "检疫审批";
 type EnterpriseView = "国家" | "产品种类";
+type MetricAccent = "cyan" | "green" | "blue" | "yellow";
+type RiskMetricCard = {
+  readonly title: string;
+  readonly value: string;
+  readonly desc: string;
+  readonly accent: MetricAccent;
+};
 
 const tabs = ["风险评估和准入", "境外企业", "境外预检", "检疫审批"] as const;
 const activeTab = ref<TabKey>("风险评估和准入");
 const enterpriseView = ref<EnterpriseView>("国家");
+const riskResponse = ref<HomeChartResponse | null>(null);
+const enterpriseCountryResponse = ref<HomeChartResponse | null>(null);
+const enterpriseProductResponse = ref<HomeChartResponse | null>(null);
+const quarantineCustomsResponse = ref<HomeChartResponse | null>(null);
+const quarantineTypeResponse = ref<HomeChartResponse | null>(null);
+const riskResponseHasError = ref(false);
+const enterpriseCountryResponseHasError = ref(false);
+const enterpriseProductResponseHasError = ref(false);
+const quarantineCustomsResponseHasError = ref(false);
+const quarantineTypeResponseHasError = ref(false);
+const preInspectionRequested = ref(false);
+const loadedTabs = new Set<TabKey>();
 
 const riskChart = {
   title: "风险分析类型任务数量",
@@ -23,13 +47,6 @@ const riskChart = {
   ]
 };
 
-const riskDetailCards = [
-  { title: "疫情解禁风险分析", value: "12", desc: "新增任务数量", accent: "cyan" },
-  { title: "植物疫情风险分析", value: "8", desc: "新增任务数量", accent: "green" },
-  { title: "农产品准入风险分析", value: "5", desc: "新增任务数量", accent: "blue" },
-  { title: "农产品出口风险分析", value: "5", desc: "新增任务数量", accent: "yellow" }
-] as const;
-
 const enterpriseTableColumns = [
   "国家",
   "农产品",
@@ -42,16 +59,13 @@ const enterpriseTableColumns = [
   "其他产品"
 ] as const;
 
-const enterpriseRows = [
-  ["美国", "85", "30", "10", "15", "8", "20", "35", "12"],
-  ["加拿大", "60", "27", "0", "22", "15", "10", "20", "8"],
-  ["澳大利亚", "45", "0", "20", "18", "25", "5", "15", "6"],
-  ["新西兰", "30", "15", "0", "10", "3", "2", "8", "4"],
-  ["巴西", "112", "0", "0", "30", "12", "8", "15", "10"],
-  ["阿根廷", "78", "0", "0", "25", "8", "5", "12", "6"],
-  ["智利", "40", "16", "0", "18", "20", "6", "10", "5"],
-  ["泰国", "65", "27", "0", "12", "5", "15", "25", "10"]
-] as const;
+const enterpriseRows = computed(() =>
+  enterpriseCountryResponseHasError.value || enterpriseProductResponseHasError.value
+    ? []
+    : []
+);
+
+const hasEnterpriseTableData = computed(() => enterpriseRows.value.length > 0);
 
 const enterpriseChartItems = {
   国家: [
@@ -79,15 +93,6 @@ const enterpriseChartItems = {
     { name: "其他产品", value: "12", percent: 14 }
   ]
 } as const;
-
-const enterpriseChart = computed(() => ({
-  title: "境外企业数量趋势分析",
-  subtitle: enterpriseView.value === "国家" ? "数据维度：国家" : "数据维度：产品种类",
-  mode: "bar-line" as const,
-  xLabel: enterpriseView.value,
-  yLabel: "所有国家的总量",
-  items: enterpriseChartItems[enterpriseView.value]
-}));
 
 const preInspectionChart = {
   title: "境外预检：567",
@@ -141,10 +146,277 @@ const quarantineApprovalRightChart = {
 
 function setActiveTab(tab: string) {
   activeTab.value = tab as TabKey;
+  void loadActiveTabData(activeTab.value);
 }
 
 function setEnterpriseView(view: EnterpriseView) {
   enterpriseView.value = view;
+}
+
+const effectiveRiskChart = computed(() => {
+  if (!riskResponseHasError.value && riskResponse.value) {
+    return responseToChart(riskChart, riskResponse.value, {
+      title: "风险分析类型任务数量",
+      subtitle: riskResponse.value.data.series?.[0]?.name ?? "按风险分析类型统计任务数量",
+      mode: "bar"
+    });
+  }
+
+  return riskResponseHasError.value ? riskChart : createEmptyChart(riskChart);
+});
+
+const effectiveRiskDetailCards = computed(() => {
+  if (!riskResponseHasError.value && riskResponse.value) {
+    return responseToMetricCards(riskResponse.value);
+  }
+
+  return riskResponseHasError.value ? fallbackRiskDetailCards : [];
+});
+
+const enterpriseChart = computed(() => {
+  const response =
+    enterpriseView.value === "国家"
+      ? enterpriseCountryResponse.value
+      : enterpriseProductResponse.value;
+  const hasError =
+    enterpriseView.value === "国家"
+      ? enterpriseCountryResponseHasError.value
+      : enterpriseProductResponseHasError.value;
+  const fallbackItems = enterpriseChartItems[enterpriseView.value];
+
+  if (!hasError && response) {
+    return responseToChart(
+      {
+        title: "境外企业数量趋势分析",
+        subtitle: enterpriseView.value === "国家" ? "数据维度：国家" : "数据维度：产品种类",
+        mode: "bar-line" as const,
+        xLabel: enterpriseView.value,
+        yLabel: "企业数量",
+        items: fallbackItems
+      },
+      response,
+      {
+        title: "境外企业数量趋势分析",
+        subtitle: response.data.series?.[0]?.name ?? `数据维度：${enterpriseView.value}`,
+        mode: "bar-line"
+      }
+    );
+  }
+
+  if (hasError) {
+    return {
+      title: "境外企业数量趋势分析",
+      subtitle: enterpriseView.value === "国家" ? "数据维度：国家" : "数据维度：产品种类",
+      mode: "bar-line" as const,
+      xLabel: enterpriseView.value,
+      yLabel: "所有国家的总量",
+      items: fallbackItems
+    };
+  }
+
+  return createEmptyChart({
+    title: "境外企业数量趋势分析",
+    subtitle: enterpriseView.value === "国家" ? "数据维度：国家" : "数据维度：产品种类",
+    mode: "bar-line" as const,
+    xLabel: enterpriseView.value,
+    yLabel: "企业数量",
+    items: fallbackItems
+  });
+});
+
+const effectivePreInspectionChart = computed(() => {
+  if (!preInspectionRequested.value) {
+    return createEmptyChart(preInspectionChart);
+  }
+
+  return createEmptyChart(preInspectionChart);
+});
+
+const effectiveQuarantineApprovalLeftChart = computed(() => {
+  if (!quarantineCustomsResponseHasError.value && quarantineCustomsResponse.value) {
+    return responseToChart(quarantineApprovalLeftChart, quarantineCustomsResponse.value, {
+      title: "许可证各受理海关（前10）分布情况",
+      ...(quarantineCustomsResponse.value.data.chartRemark
+        ? { subtitle: quarantineCustomsResponse.value.data.chartRemark }
+        : {}),
+      mode: "pie"
+    });
+  }
+
+  return quarantineCustomsResponseHasError.value
+    ? quarantineApprovalLeftChart
+    : createEmptyChart(quarantineApprovalLeftChart);
+});
+
+const effectiveQuarantineApprovalRightChart = computed(() => {
+  if (!quarantineTypeResponseHasError.value && quarantineTypeResponse.value) {
+    return responseToChart(quarantineApprovalRightChart, quarantineTypeResponse.value, {
+      title: "许可证各业务类别分布情况",
+      ...(quarantineTypeResponse.value.data.chartRemark
+        ? { subtitle: quarantineTypeResponse.value.data.chartRemark }
+        : {}),
+      mode: "pie"
+    });
+  }
+
+  return quarantineTypeResponseHasError.value
+    ? quarantineApprovalRightChart
+    : createEmptyChart(quarantineApprovalRightChart);
+});
+
+onMounted(() => {
+  void loadActiveTabData(activeTab.value);
+});
+
+async function loadActiveTabData(tab: TabKey): Promise<void> {
+  if (loadedTabs.has(tab)) {
+    return;
+  }
+
+  loadedTabs.add(tab);
+
+  if (tab === "风险评估和准入") {
+    await loadRiskAssessmentAccess();
+    return;
+  }
+
+  if (tab === "境外企业") {
+    await loadEnterpriseCharts();
+    return;
+  }
+
+  if (tab === "境外预检") {
+    preInspectionRequested.value = true;
+    return;
+  }
+
+  if (tab === "检疫审批") {
+    await loadQuarantineApprovalCharts();
+  }
+}
+
+async function loadRiskAssessmentAccess(): Promise<void> {
+  const result = await Promise.allSettled([
+    fetchHomeChartResponse({ chartType: "pre_entry_risk_assessment_access" })
+  ]);
+  const response = result[0];
+
+  if (response.status === "fulfilled") {
+    riskResponse.value = response.value;
+  } else {
+    riskResponseHasError.value = true;
+    console.log("进境前风险评估和准入数据请求失败", response.reason);
+  }
+}
+
+async function loadEnterpriseCharts(): Promise<void> {
+  const [countryResult, productResult] = await Promise.allSettled([
+    fetchHomeChartResponse({
+      chartType: "pre_entry_risk_assessment_access",
+      chartOrder: 2
+    }),
+    fetchHomeChartResponse({
+      chartType: "pre_entry_risk_assessment_access",
+      chartOrder: 3
+    })
+  ]);
+
+  if (countryResult.status === "fulfilled") {
+    enterpriseCountryResponse.value = countryResult.value;
+  } else {
+    enterpriseCountryResponseHasError.value = true;
+    console.log("进境前境外企业图表1数据请求失败", countryResult.reason);
+  }
+
+  if (productResult.status === "fulfilled") {
+    enterpriseProductResponse.value = productResult.value;
+  } else {
+    enterpriseProductResponseHasError.value = true;
+    console.log("进境前境外企业图表2数据请求失败", productResult.reason);
+  }
+}
+
+async function loadQuarantineApprovalCharts(): Promise<void> {
+  const [customsResult, typeResult] = await Promise.allSettled([
+    fetchHomeChartResponse({
+      chartType: "pre_entry_quarantine_approval",
+      chartOrder: 2
+    }),
+    fetchHomeChartResponse({
+      chartType: "pre_entry_quarantine_approval",
+      chartOrder: 3
+    })
+  ]);
+
+  if (customsResult.status === "fulfilled") {
+    quarantineCustomsResponse.value = customsResult.value;
+  } else {
+    quarantineCustomsResponseHasError.value = true;
+    console.log("进境前检疫审批图表1数据请求失败", customsResult.reason);
+  }
+
+  if (typeResult.status === "fulfilled") {
+    quarantineTypeResponse.value = typeResult.value;
+  } else {
+    quarantineTypeResponseHasError.value = true;
+    console.log("进境前检疫审批图表2数据请求失败", typeResult.reason);
+  }
+}
+
+function responseToChart(
+  fallbackChart: ModuleVisualizationChart,
+  response: HomeChartResponse,
+  overrides: Partial<Pick<ModuleVisualizationChart, "title" | "subtitle" | "mode">>
+): ModuleVisualizationChart {
+  const values = response.data.yAxis;
+  const max = Math.max(...values, 1);
+
+  return {
+    ...fallbackChart,
+    ...overrides,
+    yLabel: response.data.metric ?? response.data.series?.[0]?.name ?? fallbackChart.yLabel,
+    items: response.data.xAxis.map((name, index) => {
+      const value = values[index] ?? 0;
+
+      return {
+        name,
+        value: formatNumber(value),
+        percent: Math.max(8, Math.round((value / max) * 100))
+      };
+    })
+  };
+}
+
+function createEmptyChart(chart: ModuleVisualizationChart): ModuleVisualizationChart {
+  return {
+    ...chart,
+    total: "0",
+    items: []
+  };
+}
+
+function responseToMetricCards(response: HomeChartResponse): readonly RiskMetricCard[] {
+  return response.data.xAxis.map((title, index) => ({
+    title,
+    value: formatNumber(response.data.yAxis[index] ?? 0),
+    desc: response.data.series?.[0]?.name ?? "新增任务数量",
+    accent: getMetricAccent(index)
+  }));
+}
+
+const fallbackRiskDetailCards: readonly RiskMetricCard[] = [
+  { title: "疫情解禁风险分析", value: "12", desc: "新增任务数量", accent: "cyan" },
+  { title: "植物疫情风险分析", value: "8", desc: "新增任务数量", accent: "green" },
+  { title: "农产品准入风险分析", value: "5", desc: "新增任务数量", accent: "blue" },
+  { title: "农产品出口风险分析", value: "5", desc: "新增任务数量", accent: "yellow" }
+];
+
+function getMetricAccent(index: number): MetricAccent {
+  return (["cyan", "green", "blue", "yellow"] as const)[index % 4]!;
+}
+
+function formatNumber(value: number): string {
+  return new Intl.NumberFormat("zh-CN").format(value);
 }
 </script>
 
@@ -175,7 +447,7 @@ function setEnterpriseView(view: EnterpriseView) {
         <strong>风险分析类型任务数量</strong>
       </header>
       <div class="pre-entry-risk-chart">
-        <EChartPanel :chart="riskChart" />
+        <EChartPanel :chart="effectiveRiskChart" />
       </div>
     </article>
 
@@ -186,7 +458,7 @@ function setEnterpriseView(view: EnterpriseView) {
       </header>
       <div class="pre-entry-risk-grid">
         <div
-          v-for="item in riskDetailCards"
+          v-for="item in effectiveRiskDetailCards"
           :key="item.title"
           class="section-metric-card pre-entry-risk-metric"
           :class="`accent-${item.accent}`"
@@ -225,7 +497,7 @@ function setEnterpriseView(view: EnterpriseView) {
           <span>📋</span>
           <strong>境外企业详细数据</strong>
         </header>
-        <div class="pre-entry-table-scroll">
+        <div v-if="hasEnterpriseTableData" class="pre-entry-table-scroll">
           <table class="pre-entry-enterprise-table">
             <thead>
               <tr>
@@ -238,6 +510,12 @@ function setEnterpriseView(view: EnterpriseView) {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div v-else class="placeholder-screen pre-entry-empty-state">
+          <div class="placeholder-card">
+            <strong>暂无数据</strong>
+            <span>接口返回为空</span>
+          </div>
         </div>
       </article>
 
@@ -300,7 +578,7 @@ function setEnterpriseView(view: EnterpriseView) {
         <strong>境外预检：567</strong>
       </header>
       <div class="pre-entry-single-chart-body">
-        <EChartPanel :chart="preInspectionChart" />
+        <EChartPanel :chart="effectivePreInspectionChart" />
       </div>
     </article>
   </section>
@@ -329,20 +607,20 @@ function setEnterpriseView(view: EnterpriseView) {
       <article class="section-card pre-entry-pie-card">
         <header class="section-card-title">
           <span>📊</span>
-          <strong>许可证各受理海关（前10）分布情况</strong>
+          <strong>{{ effectiveQuarantineApprovalLeftChart.title }}</strong>
         </header>
         <div class="pre-entry-pie-body">
-          <EChartPanel :chart="quarantineApprovalLeftChart" />
+          <EChartPanel :chart="effectiveQuarantineApprovalLeftChart" />
         </div>
       </article>
 
       <article class="section-card pre-entry-pie-card">
         <header class="section-card-title">
           <span>📊</span>
-          <strong>许可证各业务类别分布情况</strong>
+          <strong>{{ effectiveQuarantineApprovalRightChart.title }}</strong>
         </header>
         <div class="pre-entry-pie-body">
-          <EChartPanel :chart="quarantineApprovalRightChart" />
+          <EChartPanel :chart="effectiveQuarantineApprovalRightChart" />
         </div>
       </article>
     </div>

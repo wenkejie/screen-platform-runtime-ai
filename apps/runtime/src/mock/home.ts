@@ -36,6 +36,9 @@ export interface ModuleVisualizationChart {
   readonly total?: string;
   readonly items: readonly ChartItem[];
   readonly bands?: readonly string[];
+  readonly pieStyle?: "solid" | "donut";
+  readonly legendPosition?: "left" | "right";
+  readonly showLegend?: boolean;
 }
 
 export type PreEntryChart = ModuleVisualizationChart;
@@ -471,6 +474,7 @@ export const rightModules: readonly DashboardModule[] = [
         mode: "pie",
         xLabel: "资质类型",
         yLabel: "数量",
+        showLegend: false,
         items: [
           { name: "现场查验岗", value: "320", percent: 32 },
           { name: "证书签证岗", value: "280", percent: 28 },
@@ -486,6 +490,7 @@ export const rightModules: readonly DashboardModule[] = [
         mode: "pie",
         xLabel: "直属关",
         yLabel: "企业数量",
+        showLegend: false,
         items: [
           { name: "上海", value: "1200", percent: 24 },
           { name: "深圳", value: "980", percent: 20 },
