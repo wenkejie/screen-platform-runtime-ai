@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "智慧城市运行监测平台",
+    "description": "城市综合运行数据大屏",
+    "source_mode": "screenshot_and_text"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "scale_mode": "contain",
+    "background": "#06152B"
+  },
+  "design": {
+    "theme": "dark-blue",
+    "colors": {
+      "primary": "#16B9E8",
+      "secondary": "#2678C8",
+      "background": "#06152B",
+      "panel": "#0A2342",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#9CB8D0"
+    },
+    "font_family": ["Arial", "Microsoft YaHei", "sans-serif"],
+    "grid_gap": 16
+  },
+  "layout": {
+    "type": "three-column",
+    "header_height": 90,
+    "regions": [
+      {
+        "id": "left-panel",
+        "name": "左侧数据区",
+        "type": "panel",
+        "rect": { "x": 20, "y": 110, "width": 420, "height": 940 },
+        "style": {
+          "background": "rgba(7,30,60,0.8)",
+          "border_color": "#145A88"
+        },
+        "children": ["population-chart"]
+      },
+      {
+        "id": "center-map",
+        "name": "中央地图",
+        "type": "map",
+        "rect": { "x": 460, "y": 110, "width": 1000, "height": 940 },
+        "children": []
+      },
+      {
+        "id": "right-panel",
+        "name": "右侧数据区",
+        "type": "panel",
+        "rect": { "x": 1480, "y": 110, "width": 420, "height": 940 },
+        "children": []
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "population-chart",
+      "name": "人口变化趋势",
+      "type": "line-chart",
+      "region_id": "left-panel",
+      "rect": { "x": 20, "y": 130, "width": 420, "height": 300 },
+      "props": {
+        "title": "人口变化趋势",
+        "smooth": true,
+        "show_legend": false
+      },
+      "data": {
+        "source_id": "population-mock",
+        "mapping": { "x": "month", "y": "population" }
+      },
+      "style": {
+        "title_color": "#FFFFFF",
+        "line_color": "#00CFFF"
+      },
+      "recognition": {
+        "confidence": { "type": 0.96, "position": 0.91, "style": 0.72 },
+        "uncertainties": ["图表边框颜色无法从原图准确确认"]
+      },
+      "generation": {
+        "strategy": "reuse_or_generate",
+        "component_path": "src/components/charts/PopulationChart.vue"
+      }
+    }
+  ],
+  "assets": [],
+  "data_sources": [
+    {
+      "id": "population-mock",
+      "type": "mock",
+      "description": "人口趋势演示数据（非真实业务）",
+      "fields": [
+        { "name": "month", "type": "string" },
+        { "name": "population", "type": "number" }
+      ]
+    }
+  ],
+  "generation": {
+    "framework": "vue3",
+    "build_tool": "vite",
+    "language": "typescript",
+    "chart_library": "echarts",
+    "priority": "visual_similarity"
+  },
+  "constraints": {
+    "preserve_aspect_ratio": true,
+    "avoid_overflow": true,
+    "allow_custom_css": true
+  },
+  "uncertainties": []
+}

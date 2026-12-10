@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "Broken",
+    "source_mode": "text"
+  },
+  "design": {
+    "theme": "dark",
+    "colors": { "primary": "#fff" }
+  },
+  "layout": {
+    "type": "single",
+    "regions": []
+  },
+  "components": [],
+  "generation": {
+    "framework": "vue3",
+    "build_tool": "vite",
+    "language": "typescript"
+  },
+  "uncertainties": []
+}

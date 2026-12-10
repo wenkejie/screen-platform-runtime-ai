@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import QaIssuesPanel from "../components/QaIssuesPanel.vue";
+import SchemaPanel from "../components/SchemaPanel.vue";
 import StatusPill from "../components/StatusPill.vue";
 import TaskSteps from "../components/TaskSteps.vue";
 import { useTasksStore } from "../stores/tasks";
@@ -92,25 +93,18 @@ onUnmounted(() => {
       </section>
 
       <aside class="panel right">
-        <h2>页面结构</h2>
+        <h2>页面结构（Mock）</h2>
         <ul class="plain">
           <li v-for="node in tasks.workspace.structure" :key="node">{{ node }}</li>
         </ul>
-        <h2>组件</h2>
+        <h2>组件（Mock）</h2>
         <ul class="plain">
           <li v-for="comp in tasks.workspace.components" :key="comp">{{ comp }}</li>
         </ul>
-        <h2>属性</h2>
-        <dl class="props">
-          <div>
-            <dt>来源</dt>
-            <dd>{{ tasks.workspace.project.sourceMode }}</dd>
-          </div>
-          <div>
-            <dt>描述</dt>
-            <dd>{{ tasks.workspace.project.description || "—" }}</dd>
-          </div>
-        </dl>
+        <SchemaPanel
+          :project-id="projectId"
+          :project-name="tasks.workspace.project.name"
+        />
       </aside>
 
       <section class="panel bottom">

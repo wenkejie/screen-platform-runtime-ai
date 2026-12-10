@@ -54,6 +54,20 @@ uv run pytest
 pnpm test:api
 ```
 
+## Phase 4：Screen Schema 与输入分析
+
+| Method | Path | 说明 |
+| --- | --- | --- |
+| POST | `/api/v1/screens/analyze` | 截图分析（Mock Vision） |
+| POST | `/api/v1/screens/requirements` | 文字需求（Mock Text） |
+| POST | `/api/v1/screens/from-input` | 三种 source_mode 统一入口 |
+| GET | `/api/v1/projects/{id}/screens` | Schema 版本列表 |
+| GET/PATCH | `/api/v1/screens/{id}` | 查询 / 校验后存新版本 |
+| POST | `/api/v1/screens/{id}/validate` | 校验 |
+| POST | `/api/v1/screens/{id}/confirm` | 确认（写入 confirmation，新版本） |
+
+共享 fixture：`packages/screen-schema/fixtures/`（TS Zod + Python Pydantic 双端一致）。
+
 ## 明确不做（本阶段及以前）
 
-Agent 分析、Schema 校验、生成任务 / SSE、用户登录、workbench 强制切真实 API。
+真实高保真 Vision、Coding Agent、Vue 项目生成、SSE / Runner、用户登录。

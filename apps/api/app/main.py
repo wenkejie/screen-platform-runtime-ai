@@ -18,6 +18,7 @@ from app.redis_client import close_redis, init_redis
 from app.routes.assets import router as assets_router
 from app.routes.health import router as health_router
 from app.routes.projects import router as projects_router
+from app.routes.screens import router as screens_router
 from app.schemas.common import ApiError, ErrorCodes
 
 logger = logging.getLogger(__name__)
@@ -113,6 +114,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(projects_router, prefix="/api/v1")
     app.include_router(assets_router, prefix="/api/v1")
+    app.include_router(screens_router, prefix="/api/v1")
     return app
 
 

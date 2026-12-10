@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://screenagent.local/schemas/screen-schema.json",
+  "title": "ScreenSchema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "canvas",
+    "design",
+    "layout",
+    "components",
+    "generation"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "project": {
+      "type": "object",
+      "required": ["name", "source_mode"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "source_mode": {
+          "type": "string",
+          "enum": ["screenshot", "text", "screenshot_and_text"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "scale_mode"],
+      "properties": {
+        "width": { "type": "integer", "exclusiveMinimum": 0 },
+        "height": { "type": "integer", "exclusiveMinimum": 0 },
+        "scale_mode": { "type": "string", "enum": ["contain", "cover", "fill"] },
+        "background": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "design": {
+      "type": "object",
+      "required": ["theme", "colors"],
+      "properties": {
+        "theme": { "type": "string", "minLength": 1 },
+        "colors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "layout": {
+      "type": "object",
+      "required": ["type", "regions"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "regions": { "type": "array" }
+      },
+      "additionalProperties": true
+    },
+    "components": { "type": "array" },
+    "assets": { "type": "array" },
+    "data_sources": { "type": "array" },
+    "generation": {
+      "type": "object",
+      "required": ["framework", "build_tool", "language"],
+      "properties": {
+        "framework": { "type": "string", "minLength": 1 },
+        "build_tool": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "constraints": { "type": "object" },
+    "uncertainties": { "type": "array" },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["draft", "confirmed"] },
+        "at": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -18,7 +18,11 @@ export default defineConfig({
     }
   },
   test: {
-    include: ["packages/**/*.test.ts", "apps/workbench/**/*.test.ts"],
+    include: [
+      "packages/**/*.test.ts",
+      "packages/screen-schema/src/**/*.test.ts",
+      "apps/workbench/**/*.test.ts"
+    ],
     passWithNoTests: true
   }
 });

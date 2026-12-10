@@ -14,6 +14,7 @@
 | `packages/chart-engine` | `packages/chart-library` | ECharts 组件与配置资产 | 图表资产整理阶段 |
 | `packages/theme` | `packages/theme-library` | 主题与设计 Token | 主题资产整理阶段 |
 | `packages/screen-agent` | `agent/` | Agent 编排、节点、工具（现有 edit-roles 等能力迁入） | Agent 实装阶段；Phase 0 仅占位 |
+| — | `packages/screen-schema` | Screen Schema 生成契约（Zod/JSON Schema；≠ protocol ScreenConfig） | Phase 4 已建包 |
 | — | `packages/shared-types` | 公共 TS 类型（新建） | Phase 1+ |
 | — | `apps/api` | FastAPI 网关与服务 | Phase 1（本阶段仅目录占位） |
 | — | `apps/runner` | 生成项目安装/构建/预览与浏览器验收 | Phase 1+（本阶段仅目录占位） |

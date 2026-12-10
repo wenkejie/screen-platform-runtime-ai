@@ -50,6 +50,17 @@ pnpm test:api
 
 工作台 Phase 2 仍默认 Mock；真实 API 接线后续阶段。
 
+## Phase 4 Screen Schema
+
+- 包：[`packages/screen-schema`](packages/screen-schema)（Zod + JSON Schema 2020-12 + fixtures）
+- API：`/api/v1/screens*`（Mock ModelRouter；三种输入模式；确认流）
+- 工作区右侧 Schema 面板可「从文字生成 / 校验 / 确认」
+
+```bash
+pnpm test -- packages/screen-schema/src/screen-schema.test.ts
+pnpm test:api
+```
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：

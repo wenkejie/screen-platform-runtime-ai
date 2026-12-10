@@ -318,6 +318,19 @@ importers:
         specifier: ^5.7.2
         version: 5.7.2
 
+  packages/screen-schema:
+    dependencies:
+      ajv:
+        specifier: ^8.17.1
+        version: 8.20.0
+      zod:
+        specifier: ^3.24.1
+        version: 3.24.1
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.7.2
+
   packages/theme:
     dependencies:
       '@screen-platform/protocol':

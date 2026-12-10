@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "Minimal Dashboard",
+    "description": "Fixture for dual-end validation",
+    "source_mode": "text"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "scale_mode": "contain",
+    "background": "#06152B"
+  },
+  "design": {
+    "theme": "dark-blue",
+    "colors": {
+      "primary": "#16B9E8",
+      "background": "#06152B",
+      "text_primary": "#FFFFFF"
+    }
+  },
+  "layout": {
+    "type": "single",
+    "header_height": 72,
+    "regions": [
+      {
+        "id": "main",
+        "name": "Main",
+        "type": "panel",
+        "rect": { "x": 24, "y": 96, "width": 1872, "height": 960 },
+        "children": ["title-kpi"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "title-kpi",
+      "name": "标题 KPI",
+      "type": "kpi",
+      "region_id": "main",
+      "rect": { "x": 40, "y": 120, "width": 360, "height": 120 },
+      "props": { "title": "示例指标", "value": "—" },
+      "data": {
+        "source_id": "demo-mock",
+        "mapping": { "value": "value" }
+      },
+      "recognition": {
+        "confidence": { "type": 0.9, "position": 0.8 },
+        "uncertainties": ["数值为占位，非真实业务数据"]
+      }
+    }
+  ],
+  "assets": [],
+  "data_sources": [
+    {
+      "id": "demo-mock",
+      "type": "mock",
+      "description": "演示占位数据源",
+      "fields": [{ "name": "value", "type": "string" }]
+    }
+  ],
+  "generation": {
+    "framework": "vue3",
+    "build_tool": "vite",
+    "language": "typescript",
+    "chart_library": "echarts",
+    "priority": "visual_similarity"
+  },
+  "constraints": {
+    "preserve_aspect_ratio": true,
+    "avoid_overflow": true
+  },
+  "uncertainties": ["布局由文字需求推断，需人工确认"]
+}
