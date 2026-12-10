@@ -60,6 +60,7 @@ async def create_generation_task(
         instructions=body.instructions,
         force_qa_fail=body.force_qa_fail,
         force_qa_always_fail=body.force_qa_always_fail,
+        run_visual_qa=body.run_visual_qa,
     )
     return ok(_to_read(state), request_id)
 

@@ -19,6 +19,7 @@ from app.routes.assets import router as assets_router
 from app.routes.generation import router as generation_router
 from app.routes.health import router as health_router
 from app.routes.projects import router as projects_router
+from app.routes.qa import router as qa_router
 from app.routes.screens import router as screens_router
 from app.schemas.common import ApiError, ErrorCodes
 
@@ -117,6 +118,7 @@ def create_app() -> FastAPI:
     app.include_router(assets_router, prefix="/api/v1")
     app.include_router(screens_router, prefix="/api/v1")
     app.include_router(generation_router, prefix="/api/v1")
+    app.include_router(qa_router, prefix="/api/v1")
     return app
 
 

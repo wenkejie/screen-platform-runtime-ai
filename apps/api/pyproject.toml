@@ -14,6 +14,8 @@ dependencies = [
   "pydantic-settings>=2.6.0",
   "python-dotenv>=1.0.1",
   "python-multipart>=0.0.12",
+  "playwright>=1.49.0",
+  "pillow>=10.4.0",
 ]
 
 [dependency-groups]
@@ -30,7 +32,7 @@ package = false
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
-pythonpath = [".", "../.."]
+pythonpath = [".", "../..", "../runner"]
 
 [tool.ruff]
 line-length = 100

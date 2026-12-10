@@ -14,6 +14,7 @@ class CreateGenerationTaskRequest(BaseModel):
     instructions: str | None = None
     force_qa_fail: bool = False
     force_qa_always_fail: bool = False
+    run_visual_qa: bool = False
 
 
 class ApproveRequest(BaseModel):

@@ -201,9 +201,34 @@ async def qa_node(state: AgentState, ctx: NodeContext) -> AgentState:
         )
         state.error = "qa failed: generated app incomplete"
         return state
+
+    visual_report: dict[str, Any] | None = None
+    if bool((state.input or {}).get("run_visual_qa")) and ctx.run_visual_qa is not None:
+        visual_report = ctx.run_visual_qa(
+            project_id=state.project_id,
+            workspace_path=state.workspace_path,
+            task_id=state.task_id,
+        )
+        if not visual_report.get("ok"):
+            await _finish(
+                state,
+                "qa",
+                ctx,
+                status="failed",
+                error=visual_report.get("error") or "visual qa failed",
+                output={"ok": False, "visual": visual_report},
+            )
+            state.error = visual_report.get("error") or "visual qa failed"
+            return state
+
     state.error = None
     state.progress = max(state.progress, 90)
-    await _finish(state, "qa", ctx, output={"ok": True})
+    await _finish(
+        state,
+        "qa",
+        ctx,
+        output={"ok": True, "visual": visual_report},
+    )
     return state
 
 

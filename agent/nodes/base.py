@@ -8,6 +8,7 @@ from agent.state.schema import AgentState
 
 AnalyzeFn = Callable[..., dict[str, Any]]
 GenerateFn = Callable[..., Any]
+VisualQaFn = Callable[..., dict[str, Any]]
 EmitFn = Callable[[AgentState, str, dict[str, Any]], Awaitable[None]]
 PersistRunFn = Callable[[AgentState, str], Awaitable[None]]
 IsCancelledFn = Callable[[str], Awaitable[bool]]
@@ -23,3 +24,4 @@ class NodeContext:
     persist_run: PersistRunFn
     is_cancelled: IsCancelledFn
     wait_approval: WaitApprovalFn
+    run_visual_qa: VisualQaFn | None = None

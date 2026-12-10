@@ -74,6 +74,13 @@ pnpm test:api
 - 工作台：项目工作区 `GenerationTaskPanel`（创建 text 任务、SSE、Approve/Cancel）
 - 验收：`pnpm test:api`（含 approve 端到端、cancel、repair 上限）
 
+## Phase 7 Runner 与 Playwright 视觉验收
+
+- Runner：[`apps/runner`](apps/runner)（白名单 pnpm + preview + Playwright 1920×1080 + Pillow diff）
+- API：`POST /api/v1/projects/{id}/qa`、`GET .../qa/results`；生成任务可选 `run_visual_qa`
+- 工作台：`QaRunnerPanel`
+- 验收：`cd apps/runner && uv run pytest`；`pnpm test:api`（`skip_browser` 用例）；有 Chromium 时跑 Playwright 集成测试
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：

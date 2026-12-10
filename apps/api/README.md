@@ -102,6 +102,15 @@ cd templates/vue3-dashboard && pnpm install && pnpm build
 
 编排包：仓库根目录 `agent/`（由 API `workflow_runtime` 注入 Mock ModelRouter + `generate_project`）。
 
+## Phase 7：Runner / Visual QA
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/v1/projects/{id}/qa` | install/build/preview + Playwright；`skip_browser` 可只跑构建 |
+| GET | `/api/v1/projects/{id}/qa/results` | Evaluation 历史 |
+
+实现包：[`apps/runner/screenagent_runner`](../runner)。生成任务字段 `run_visual_qa`（默认 false）可在 QA 节点调用 Runner。
+
 ## 明确不做（本阶段及以前）
 
-真实高保真 Vision、强制 LangGraph 依赖、Playwright Runner、用户登录。
+真实高保真 Vision、强制 LangGraph 依赖、Docker Runner 隔离、用户登录。

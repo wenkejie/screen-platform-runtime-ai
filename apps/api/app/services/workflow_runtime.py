@@ -182,6 +182,37 @@ def _analyze_screenshot(**kwargs: Any) -> dict[str, Any]:
     return get_model_router().analyze(ctx)
 
 
+def _run_visual_qa(**kwargs: Any) -> dict[str, Any]:
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    from app.config import get_settings
+    from app.services.qa_runner import qa_out_dir, run_qa_sync
+    from app.storage import assert_under_storage, resolve_storage_root
+
+    cfg = get_settings()
+    project_id = uuid.UUID(str(kwargs["project_id"]))
+    workspace = Path(kwargs["workspace_path"])
+    app_dir = assert_under_storage(workspace.resolve(), cfg)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    out_dir = assert_under_storage(qa_out_dir(project_id, cfg) / stamp, cfg)
+    workspace_root = assert_under_storage(
+        resolve_storage_root(cfg) / "workspaces" / str(project_id),
+        cfg,
+    )
+    return run_qa_sync(
+        app_dir=app_dir,
+        out_dir=out_dir,
+        reference_image=None,
+        run_install=True,
+        run_build=True,
+        run_typecheck=False,
+        skip_browser=bool(kwargs.get("skip_browser", False)),
+        port=int(kwargs.get("port") or 5175),
+        workspace_root=workspace_root,
+    )
+
+
 def build_node_context() -> NodeContext:
     return NodeContext(
         analyze_text=_analyze_text,
@@ -193,6 +224,7 @@ def build_node_context() -> NodeContext:
         persist_run=_persist_run,
         is_cancelled=_is_cancelled,
         wait_approval=_wait_approval,
+        run_visual_qa=_run_visual_qa,
     )
 
 
@@ -205,6 +237,7 @@ async def create_and_start_task(
     instructions: str | None,
     force_qa_fail: bool = False,
     force_qa_always_fail: bool = False,
+    run_visual_qa: bool = False,
 ) -> AgentState:
     factory = _session_factory()
     async with factory() as session:
@@ -222,6 +255,7 @@ async def create_and_start_task(
                 "instructions": instructions,
                 "force_qa_fail": force_qa_fail,
                 "force_qa_always_fail": force_qa_always_fail,
+                "run_visual_qa": run_visual_qa,
             },
             output={},
             progress=0,
@@ -243,6 +277,7 @@ async def create_and_start_task(
             "instructions": instructions,
             "force_qa_fail": force_qa_fail,
             "force_qa_always_fail": force_qa_always_fail,
+            "run_visual_qa": run_visual_qa,
         },
         status="pending",
     )

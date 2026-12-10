@@ -4,9 +4,9 @@
   "private": true,
   "description": "ScreenAgent FastAPI (scripts wrap uv)",
   "scripts": {
-    "dev": "PYTHONPATH=../.. uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
-    "start": "PYTHONPATH=../.. uv run uvicorn app.main:app --host 0.0.0.0 --port 8000",
-    "test": "PYTHONPATH=../.. uv run pytest",
+    "dev": "PYTHONPATH=../..:../runner uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "start": "PYTHONPATH=../..:../runner uv run uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "test": "PYTHONPATH=../..:../runner uv run pytest",
     "migrate": "uv run alembic upgrade head",
     "sync": "uv sync --group dev"
   }
