@@ -22,11 +22,15 @@ pnpm-debug.log*
 .cursor/
 .pnpm-store/
 .tmp/
-storage/uploads/
-storage/workspaces/
-storage/screenshots/
-storage/exports/
-!storage/**/.gitkeep
+# Ignore storage contents but keep directory placeholders
+storage/uploads/**
+storage/workspaces/**
+storage/screenshots/**
+storage/exports/**
+!storage/uploads/.gitkeep
+!storage/workspaces/.gitkeep
+!storage/screenshots/.gitkeep
+!storage/exports/.gitkeep
 
 # BigDataView HTML 资源（由 pnpm templates:import-bigdataview 生成，体积大）
 mock/templates/html/bdv-*/
