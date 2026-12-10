@@ -6,33 +6,61 @@
 - 包映射（现有 → 目标）：[`docs/screenagent-package-mapping.md`](docs/screenagent-package-mapping.md)
 - Skills 待补清单：[`docs/screenagent-skills-backlog.md`](docs/screenagent-skills-backlog.md)
 - Agent 规则：[`AGENTS.md`](AGENTS.md)
+- API：[`apps/api/README.md`](apps/api/README.md)
 
-Phase 0 已落地目录骨架与文档占位（`apps/api`、`apps/runner`、`agent/`、`templates/vue3-dashboard`、`storage/`、`migrations/`、`docker-compose.yml`、`.env.example`），**无业务实现**；现有 `apps/workbench` / `apps/runtime` 仍可照常运行。
+## Phase 1 快速启动
+
+前置：Node **>= 22**、pnpm 9、Docker、[uv](https://docs.astral.sh/uv/)（Python 包管理；本地锁定 **3.11**，目标基线仍为 3.12）。
+
+```bash
+# 0. 环境变量
+cp .env.example .env
+
+# 1. PostgreSQL + Redis
+docker compose up -d
+
+# 2. 前端依赖
+pnpm install
+
+# 3. API（首次会 uv sync）
+pnpm dev:api
+# 另开终端：迁移（可选，首迁几乎为空）
+# cd apps/api && uv run alembic upgrade head
+
+# 4. 工作台（默认 http://localhost:5174）
+pnpm dev:workbench
+
+# 5. 健康检查
+pnpm health:check
+# 期望：status=ok，postgres/redis 均为 ok
+```
+
+验收命令摘要：
+
+```bash
+docker compose ps
+curl -sf http://127.0.0.1:8000/health
+pnpm --filter @screen-platform/workbench typecheck
+pnpm test:api
+```
 
 ## 目录结构（节选）
 
 ```text
-├── apps/          # workbench、runtime（基准）、api/runner（占位）…
-├── packages/      # protocol、runtime-vue、chart-engine、screen-agent…
-├── agent/         # LangGraph 等编排骨架（Phase 0 占位）
-├── templates/     # vue3-dashboard 生成模板占位
-├── skills/        # frontend-dashboard-skills、data-viz-dev-skills
-├── storage/       # 上传/工作区/截图/导出（内容 gitignore）
-├── migrations/    # DB 迁移占位
-├── docs/
+├── apps/
+│   ├── workbench/   # Vue3 工作台（演进目标 apps/web，暂不 rename）
+│   ├── runtime/     # 视觉/工程基准
+│   ├── api/         # FastAPI（Phase 1）
+│   └── runner/      # 占位
+├── packages/
+├── agent/           # 编排骨架（占位）
+├── templates/
+├── skills/
+├── storage/
+├── migrations/      # 仓库级占位；API 迁移在 apps/api/alembic
 ├── docker-compose.yml
 └── .env.example
 ```
-
-## 快速开始
-
-```bash
-pnpm install
-pnpm dev:workbench   # 现有工作台
-# docker compose up -d   # 可选：本地 PG + Redis（Phase 0 草案）
-```
-
-Node 建议 22 LTS（engines 实际 bump 见后续 Phase 1）。
 
 ## 部署
 
@@ -40,10 +68,7 @@ Node 建议 22 LTS（engines 实际 bump 见后续 Phase 1）。
 
 ## 技术栈基线
 
-- Vue 3
-- Vite
-- Pinia
-- Vitest
-- zod
-- ajv
-- TypeScript strict
+- Vue 3 / Vite / Pinia / TypeScript strict
+- Node 22+、pnpm 9
+- FastAPI / SQLAlchemy Async / Alembic / Redis
+- PostgreSQL 16、Redis 7（docker compose）

@@ -1,3 +1,9 @@
 # migrations/
 
-数据库迁移占位（目标：Alembic）。Phase 0 无迁移脚本；Phase 1 随 FastAPI + PostgreSQL 引入。
+仓库级迁移占位目录。
+
+**Phase 1 实际 Alembic 迁移位于** [`apps/api/alembic/`](../apps/api/alembic/)。在 `apps/api` 下执行：
+
+```bash
+uv run alembic upgrade head
+```

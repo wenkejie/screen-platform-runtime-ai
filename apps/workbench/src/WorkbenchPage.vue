@@ -83,8 +83,15 @@ import {
   type HtmlPreviewState
 } from "./preview-store";
 import { formatHtmlEditFeedback, formatWidgetEditFeedback } from "./widget-change";
+import {
+  fetchApiHealth,
+  type ApiHealthState
+} from "./api-health";
 
 const brief = ref(SAMPLE_BRIEF);
+const apiHealth = ref<ApiHealthState>({ kind: "loading" });
+let apiHealthTimer: number | undefined;
+let apiHealthAbort: AbortController | undefined;
 const note = ref("");
 const configText = ref("");
 const diagnostics = ref<ProtocolDiagnostic[]>([]);
@@ -1250,9 +1257,10 @@ function openStandalonePreview(): void {
       }
     });
   } else if (validConfig.value !== null) {
+    const screenConfig = toRaw(validConfig.value) as ScreenConfig;
     transferId = writePreviewTransfer({
       type: "screen",
-      config: toRaw(validConfig.value)
+      config: screenConfig
     });
   } else {
     note.value = "当前没有可打开的预览大屏。";
@@ -1801,12 +1809,55 @@ watch(editMode, (editing) => {
   }
 });
 
+const apiHealthLabel = computed(() => {
+  const state = apiHealth.value;
+  if (state.kind === "loading") {
+    return "API …";
+  }
+  if (state.kind === "offline") {
+    return "API offline";
+  }
+  const { status, postgres, redis } = state.payload;
+  if (status === "ok") {
+    return "API ok";
+  }
+  return `API degraded (pg:${postgres} redis:${redis})`;
+});
+
+const apiHealthClass = computed(() => {
+  const state = apiHealth.value;
+  if (state.kind === "ready" && state.payload.status === "ok") {
+    return "api-health ok";
+  }
+  if (state.kind === "ready") {
+    return "api-health degraded";
+  }
+  if (state.kind === "offline") {
+    return "api-health offline";
+  }
+  return "api-health loading";
+});
+
+async function refreshApiHealth(): Promise<void> {
+  apiHealthAbort?.abort();
+  apiHealthAbort = new AbortController();
+  apiHealth.value = await fetchApiHealth(apiHealthAbort.signal);
+}
+
 onMounted(() => {
   window.addEventListener("message", onHtmlPanelMessage);
+  void refreshApiHealth();
+  apiHealthTimer = window.setInterval(() => {
+    void refreshApiHealth();
+  }, 15000);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("message", onHtmlPanelMessage);
+  if (apiHealthTimer !== undefined) {
+    window.clearInterval(apiHealthTimer);
+  }
+  apiHealthAbort?.abort();
 });
 
 bootstrap();
@@ -1818,6 +1869,12 @@ bootstrap();
       <div class="brand">
         <strong>大屏 Agent 工作台</strong>
         <span>{{ previewTitle }}</span>
+        <span
+          class="api-health-badge"
+          :class="apiHealthClass"
+          :title="apiHealth.kind === 'offline' ? apiHealth.message : apiHealthLabel"
+          role="status"
+        >{{ apiHealthLabel }}</span>
       </div>
       <div class="top-actions">
         <button type="button" :disabled="generating || exitingEdit" @click="generate">
@@ -2146,6 +2203,33 @@ bootstrap();
   color: #94a3b8;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.api-health-badge {
+  flex: none;
+  overflow: visible;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.api-health-badge.ok {
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #6ee7b7;
+}
+
+.api-health-badge.degraded {
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fcd34d;
+}
+
+.api-health-badge.offline {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
 }
 
 .top-actions {

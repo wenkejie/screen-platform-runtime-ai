@@ -6,14 +6,17 @@
   "type": "module",
   "packageManager": "pnpm@9.15.4",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=22.0.0",
     "pnpm": ">=9.0.0"
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
     "dev": "pnpm --filter @screen-platform/runtime dev",
     "dev:workbench": "pnpm --filter @screen-platform/workbench dev",
+    "dev:api": "pnpm --filter @screen-platform/api dev",
+    "health:check": "curl -sf http://127.0.0.1:8000/health | python3 -m json.tool",
     "test": "vitest run --passWithNoTests",
+    "test:api": "pnpm --filter @screen-platform/api test",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint .",
@@ -42,7 +45,8 @@
   "keywords": [
     "screen",
     "visualization",
-    "dashboard"
+    "dashboard",
+    "screenagent"
   ],
   "license": "MIT"
 }
