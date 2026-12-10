@@ -89,6 +89,19 @@ pnpm test:api
 cd templates/vue3-dashboard && pnpm install && pnpm build
 ```
 
+## Phase 6：Agent 工作流
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/v1/generation/tasks` | 创建 text/screenshot 生成任务并后台执行 |
+| GET | `/api/v1/generation/tasks/{id}` | 任务状态 / runs / events |
+| POST | `/api/v1/generation/tasks/{id}/approve` | 解除 approval interrupt |
+| POST | `/api/v1/generation/tasks/{id}/cancel` | 取消 |
+| GET | `/api/v1/generation/tasks/{id}/artifacts` | workspace_path + schema |
+| GET | `/api/v1/tasks/{id}/events` | SSE（`agent_started` / `progress` / `task_completed` 等） |
+
+编排包：仓库根目录 `agent/`（由 API `workflow_runtime` 注入 Mock ModelRouter + `generate_project`）。
+
 ## 明确不做（本阶段及以前）
 
-真实高保真 Vision、LangGraph、Playwright Runner、用户登录。
+真实高保真 Vision、强制 LangGraph 依赖、Playwright Runner、用户登录。

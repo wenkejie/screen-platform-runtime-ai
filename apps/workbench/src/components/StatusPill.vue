@@ -7,6 +7,8 @@ const toneMap: Record<string, string> = {
   draft: "muted",
   pending: "muted",
   running: "warn",
+  awaiting_approval: "warn",
+  cancelled: "muted",
   ready: "ok",
   succeeded: "ok",
   done: "ok",

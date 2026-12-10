@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
+import GenerationTaskPanel from "../components/GenerationTaskPanel.vue";
 import QaIssuesPanel from "../components/QaIssuesPanel.vue";
 import SchemaPanel from "../components/SchemaPanel.vue";
 import StatusPill from "../components/StatusPill.vue";
@@ -102,6 +103,10 @@ onUnmounted(() => {
           <li v-for="comp in tasks.workspace.components" :key="comp">{{ comp }}</li>
         </ul>
         <SchemaPanel
+          :project-id="projectId"
+          :project-name="tasks.workspace.project.name"
+        />
+        <GenerationTaskPanel
           :project-id="projectId"
           :project-name="tasks.workspace.project.name"
         />

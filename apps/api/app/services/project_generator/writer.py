@@ -12,8 +12,12 @@ def backup_if_exists(target: Path, settings: Settings | None = None) -> Path | N
     cfg = settings or get_settings()
     if not target.exists():
         return None
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
     backup = target.parent / f"{target.name}.bak-{stamp}"
+    n = 0
+    while backup.exists():
+        n += 1
+        backup = target.parent / f"{target.name}.bak-{stamp}-{n}"
     assert_under_storage(backup, cfg)
     if target.is_dir():
         shutil.copytree(target, backup)

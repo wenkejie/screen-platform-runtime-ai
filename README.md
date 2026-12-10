@@ -67,6 +67,13 @@ pnpm test:api
 - API：`POST /api/v1/projects/{id}/generate` → `storage/workspaces/{id}/app/`
 - 验收：`pnpm test:api`（含生成；`run_verify` 构建用例在环境允许时执行）
 
+## Phase 6 Agent 工作流
+
+- 编排：[`agent/`](agent/)（State + 节点图 + Mock Provider 注入）
+- API：`POST /api/v1/generation/tasks` → 后台 runner；`approve` / `cancel`；`GET /api/v1/tasks/{id}/events`（SSE）
+- 工作台：项目工作区 `GenerationTaskPanel`（创建 text 任务、SSE、Approve/Cancel）
+- 验收：`pnpm test:api`（含 approve 端到端、cancel、repair 上限）
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：
