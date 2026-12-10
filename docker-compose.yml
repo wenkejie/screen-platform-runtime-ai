@@ -1,0 +1,39 @@
+# ScreenAgent Phase 0 草案：仅 PostgreSQL + Redis。
+# Phase 1 再接入 API 健康检查与正式连接配置；本文件暂不启动业务容器。
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: screenagent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: screenagent
+      POSTGRES_PASSWORD: screenagent
+      POSTGRES_DB: screenagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - screenagent_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U screenagent -d screenagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: screenagent-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - screenagent_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  screenagent_pg_data:
+  screenagent_redis_data:
