@@ -77,6 +77,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(typescript@5.7.2)
 
+  apps/api: {}
+
   apps/editor:
     dependencies:
       '@screen-platform/shared':
@@ -156,9 +158,9 @@ importers:
       '@screen-platform/screen-agent':
         specifier: workspace:*
         version: link:../../packages/screen-agent
-      html-to-image:
-        specifier: ^1.11.13
-        version: 1.11.13
+      pinia:
+        specifier: ^2.3.1
+        version: 2.3.1(typescript@5.7.2)(vue@3.5.39(typescript@5.7.2))
       vue:
         specifier: ^3.5.13
         version: 3.5.39(typescript@5.7.2)
@@ -1369,9 +1371,6 @@ packages:
   he@1.2.0:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
-
-  html-to-image@1.11.13:
-    resolution: {integrity: sha512-cuOPoI7WApyhBElTTb9oqsawRvZ0rHhaHwghRLlTuffoD1B2aDemlCruLeZrUIIdvG7gs9xeELEPm6PhuASqrg==}
 
   ignore@5.2.0:
     resolution: {integrity: sha512-CmxgYGiEPCLhfLnpPp1MoRmifwEIOgjcHXxOBjv7mY96c+eWScsOP9c112ZyLdWHi0FxHjI+4uVhKYp/gcdRmQ==}
@@ -2816,8 +2815,6 @@ snapshots:
   has-flag@4.0.0: {}
 
   he@1.2.0: {}
-
-  html-to-image@1.11.13: {}
 
   ignore@5.2.0: {}
 

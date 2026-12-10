@@ -1867,7 +1867,7 @@ bootstrap();
   <div class="shell" :class="{ editing: editMode }">
     <header class="topbar">
       <div class="brand">
-        <strong>大屏 Agent 工作台</strong>
+        <strong><a class="brand-home" href="#/">ScreenAgent</a> · 编辑器</strong>
         <span>{{ previewTitle }}</span>
         <span
           class="api-health-badge"
@@ -2196,6 +2196,15 @@ bootstrap();
   align-items: baseline;
   gap: 12px;
   min-width: 0;
+}
+
+.brand-home {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-home:hover {
+  color: #7dd3fc;
 }
 
 .brand span {

@@ -35,6 +35,25 @@ pnpm health:check
 # 期望：status=ok，postgres/redis 均为 ok
 ```
 
+## Phase 2 工作台页面
+
+`pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：
+
+| 路由 | 说明 |
+| --- | --- |
+| `#/` | Dashboard |
+| `#/projects` | 项目列表 |
+| `#/projects/new` | 创建项目 |
+| `#/projects/:id` | 项目工作区（四栏 + 任务监控） |
+| `#/settings` | 设置占位 |
+| `#/editor` | 原大屏生成/编辑能力 |
+| `#/preview` | 独立预览 |
+
+```bash
+pnpm --filter @screen-platform/workbench typecheck
+pnpm test -- apps/workbench/src/api/mock-client.test.ts
+```
+
 验收命令摘要：
 
 ```bash
