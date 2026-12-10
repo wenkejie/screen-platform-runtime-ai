@@ -88,6 +88,14 @@ pnpm test:api
 - 工作台：`ModifyPanel`
 - 验收：`pnpm test:api`（`test_modify_api`）
 
+## Phase 9 版本、导出与 MVP
+
+- Checkpoint：`POST .../checkpoints`；恢复：`POST .../versions/{n}/restore`
+- 导出：`POST .../export` → ZIP + `DELIVERY.md` / `reports/`；`GET .../export/download`
+- 工作台：`ExportPanel`
+- MVP 清单：[`docs/mvp-checklist.md`](docs/mvp-checklist.md)
+- 验收：`pnpm test:api`（`test_export_e2e`）
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：

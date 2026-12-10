@@ -16,6 +16,7 @@ from app.logging_config import setup_logging
 from app.middleware import RequestIdMiddleware
 from app.redis_client import close_redis, init_redis
 from app.routes.assets import router as assets_router
+from app.routes.export import router as export_router
 from app.routes.generation import router as generation_router
 from app.routes.health import router as health_router
 from app.routes.modify import router as modify_router
@@ -121,6 +122,7 @@ def create_app() -> FastAPI:
     app.include_router(generation_router, prefix="/api/v1")
     app.include_router(qa_router, prefix="/api/v1")
     app.include_router(modify_router, prefix="/api/v1")
+    app.include_router(export_router, prefix="/api/v1")
     return app
 
 

@@ -121,6 +121,15 @@ cd templates/vue3-dashboard && pnpm install && pnpm build
 | GET | `/api/v1/projects/{id}/files` | workspace 白名单文件列表 |
 | GET | `/api/v1/projects/{id}/files/content` | 读白名单文件 |
 
+## Phase 9：Checkpoint / 导出
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/v1/projects/{id}/checkpoints` | 文件系统快照 + ProjectVersion |
+| POST | `/api/v1/projects/{id}/versions/{n}/restore` | 从快照恢复 app/ |
+| POST | `/api/v1/projects/{id}/export` | ZIP 导出（含 DELIVERY.md / reports） |
+| GET | `/api/v1/projects/{id}/export/download?name=` | 仅允许本项目 exports 目录 |
+
 ## 明确不做（本阶段及以前）
 
-真实高保真 Vision、强制 LangGraph、真实 LLM 局部编辑、Docker Runner 隔离、ZIP 导出、用户登录。
+真实高保真 Vision、强制 LangGraph、真实 LLM 局部编辑、Docker Runner 隔离、生成项目内 Git 远程托管、用户登录。

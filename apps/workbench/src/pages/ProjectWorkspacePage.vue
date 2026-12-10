@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
+import ExportPanel from "../components/ExportPanel.vue";
 import GenerationTaskPanel from "../components/GenerationTaskPanel.vue";
 import ModifyPanel from "../components/ModifyPanel.vue";
 import QaIssuesPanel from "../components/QaIssuesPanel.vue";
@@ -117,6 +118,10 @@ onUnmounted(() => {
           :project-name="tasks.workspace.project.name"
         />
         <ModifyPanel
+          :project-id="projectId"
+          :project-name="tasks.workspace.project.name"
+        />
+        <ExportPanel
           :project-id="projectId"
           :project-name="tasks.workspace.project.name"
         />
