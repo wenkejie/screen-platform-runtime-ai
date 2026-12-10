@@ -24,8 +24,8 @@ pnpm install
 
 # 3. API（首次会 uv sync）
 pnpm dev:api
-# 另开终端：迁移（可选，首迁几乎为空）
-# cd apps/api && uv run alembic upgrade head
+# 另开终端：迁移（Phase 3 核心表）
+cd apps/api && uv run alembic upgrade head && cd ../..
 
 # 4. 工作台（默认 http://localhost:5174）
 pnpm dev:workbench
@@ -34,6 +34,21 @@ pnpm dev:workbench
 pnpm health:check
 # 期望：status=ok，postgres/redis 均为 ok
 ```
+
+## Phase 3 API（项目 / 资源）
+
+```bash
+# 迁移后
+curl -s http://127.0.0.1:8000/api/v1/projects | python3 -m json.tool
+pnpm test:api
+```
+
+- 统一 `/api/v1` 信封 + `request_id`
+- 项目 CRUD / versions；`DELETE` 需 `confirm=true`
+- `POST /api/v1/assets/upload`（图片白名单 + 路径安全）
+- 详见 [`apps/api/README.md`](apps/api/README.md)
+
+工作台 Phase 2 仍默认 Mock；真实 API 接线后续阶段。
 
 ## Phase 2 工作台页面
 
