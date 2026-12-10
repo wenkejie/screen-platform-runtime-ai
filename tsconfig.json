@@ -1,6 +1,7 @@
 {
   "files": [],
   "references": [
+    { "path": "./tsconfig.node.json" },
     { "path": "./apps/admin" },
     { "path": "./apps/editor" },
     { "path": "./apps/runtime" },
@@ -14,6 +15,8 @@
     { "path": "./packages/datasource-engine" },
     { "path": "./packages/mock-server" },
     { "path": "./packages/theme" },
+    { "path": "./packages/screen-agent" },
+    { "path": "./apps/workbench" },
     { "path": "./shared" }
   ]
 }

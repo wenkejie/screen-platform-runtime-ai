@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-061",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.036Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "总报修数 54 环比 2%",
+      "selector": "div.widget-inline-box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hd80da18d"
+    },
+    {
+      "id": "m02",
+      "label": "已处理 54 环比 3%",
+      "selector": "div.widget-inline-box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hfb47433e"
+    },
+    {
+      "id": "m03",
+      "label": "处理中 4 环比 3%",
+      "selector": "div.widget-inline-box:nth-of-type(3)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hedac4868"
+    },
+    {
+      "id": "m04",
+      "label": "逾期 4 环比 3%",
+      "selector": "div.widget-inline-box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h6c484b0d"
+    },
+    {
+      "id": "m05",
+      "label": "车牌",
+      "selector": "div.mrbox",
+      "role": "map",
+      "status": "draft",
+      "fingerprint": "hf993300a"
+    }
+  ]
+}

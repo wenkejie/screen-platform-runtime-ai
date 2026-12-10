@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-069",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.048Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "销售额统计",
+      "selector": "div.sales",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h544eeb38"
+    },
+    {
+      "id": "m02",
+      "label": "渠道分布 39 % 机场 28 % 商场 20 % 地铁 13 % 火车站",
+      "selector": "div.channel",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h2102e3f"
+    },
+    {
+      "id": "m03",
+      "label": "一季度销售进度 75 % 1,321 销售额(万元) 150% 同比增长",
+      "selector": "div.quarter",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hce6c2bde"
+    },
+    {
+      "id": "m04",
+      "label": "全国热榜 可爱多 娃哈啥 喜之郎 各省热销 // 近30日 // 北京 25,1",
+      "selector": "div.top",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hccdfe60d"
+    }
+  ]
+}

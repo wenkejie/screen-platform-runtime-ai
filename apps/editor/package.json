@@ -4,9 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "build:todo": "echo \"占位应用：src 为空，创建 index.html 与 main.ts 后再启用 vite build\" && exit 1"
   },
   "dependencies": {
     "@screen-platform/shared": "workspace:*",

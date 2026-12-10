@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-001",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.923Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "公开数据展示",
+      "selector": "#particles-js",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "hb7ce710b"
+    }
+  ]
+}

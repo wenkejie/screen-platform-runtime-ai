@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EChartPanel from "../components/EChartPanel.vue";
 import type { ModuleVisualizationChart } from "../mock/home";
+import { wrapTableHeaderLabel } from "../utils/tableHeader";
 
 export interface MetricCard {
   readonly title: string;
@@ -52,11 +53,11 @@ const emit = defineEmits<{
       </button>
     </div>
 
-    <div class="section-heading">
-      <span class="section-heading-icon">▥</span>
+    <!-- <div class="section-heading">
+      <i class="section-heading-icon" aria-hidden="true"></i>
       <span>{{ eyebrow }}</span>
       <strong>{{ title }}</strong>
-    </div>
+    </div> -->
 
     <div class="section-grid" :class="props.columns ? `columns-${props.columns}` : undefined">
       <article
@@ -69,7 +70,7 @@ const emit = defineEmits<{
         ]"
       >
         <header class="section-card-title">
-          <span>{{ block.icon }}</span>
+          <i class="section-subtitle-icon" aria-hidden="true" />
           <strong>{{ block.title }}</strong>
         </header>
 
@@ -81,7 +82,13 @@ const emit = defineEmits<{
           <table class="section-table">
             <thead>
               <tr>
-                <th v-for="column in block.table.columns" :key="column">{{ column }}</th>
+                <th
+                  v-for="column in block.table.columns"
+                  :key="column"
+                  :title="column"
+                >
+                  {{ wrapTableHeaderLabel(column) }}
+                </th>
               </tr>
             </thead>
             <tbody>

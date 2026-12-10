@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import SectionPage, { type SectionBlock } from "./SectionPage.vue";
-import { fetchHomeChartResponse, type HomeChartResponse } from "../datasources/homeDashboard";
+import { fetchHomeChartResponse, toNumericAxis, type HomeChartResponse } from "../datasources/homeDashboard";
 import type { ModuleVisualizationChart } from "../mock/home";
 
 type TabKey = "人员资质" | "境内企业" | "隔离场" | "有害生物";
@@ -381,7 +381,7 @@ function responseToChart(
   response: HomeChartResponse,
   overrides: Partial<Pick<ModuleVisualizationChart, "title" | "subtitle" | "mode">>
 ): ModuleVisualizationChart {
-  const values = response.data.yAxis;
+  const values = toNumericAxis(response.data.yAxis);
   const max = Math.max(...values, 1);
 
   return {

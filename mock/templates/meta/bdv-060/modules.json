@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-060",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.034Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "广西电子商务公共服务平台大数据中心",
+      "selector": "div.bg_header",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h18bbba2c"
+    },
+    {
+      "id": "m02",
+      "label": "全区快递企业月寄递量",
+      "selector": "div.data_content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h512a3892"
+    }
+  ]
+}

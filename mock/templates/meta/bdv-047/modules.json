@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-047",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.018Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "生意参谋 1824 今日销售额 1920 昨日销售额 19% 环比增长 1824",
+      "selector": "div.mainbox",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h4ebac53f"
+    }
+  ]
+}

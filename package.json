@@ -12,10 +12,14 @@
   "scripts": {
     "build": "pnpm -r --if-present build",
     "dev": "pnpm --filter @screen-platform/runtime dev",
+    "dev:workbench": "pnpm --filter @screen-platform/workbench dev",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --if-present typecheck",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "templates:import-bigdataview": "node --experimental-strip-types scripts/import-bigdataview-templates.mjs",
+    "templates:modules": "node --experimental-strip-types scripts/generate-template-modules.mjs",
+    "templates:validate": "node scripts/validate-mock-templates.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

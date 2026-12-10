@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-116",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.127Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "本项目学生积分情况",
+      "selector": "div.main",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h8a6501be"
+    }
+  ]
+}

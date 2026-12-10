@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-093",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.086Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "各业务平均办理时间/分钟 综合业务 综合业务 综合业务 综合业务 当前大厅等候人",
+      "selector": "section",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he591a678"
+    },
+    {
+      "id": "m02",
+      "label": "首页 当前时间 2018年1月9日 星期四 15:00",
+      "selector": "div.footerleft",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hb86166dd"
+    }
+  ]
+}

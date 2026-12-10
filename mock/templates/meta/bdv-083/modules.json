@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-083",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.071Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "兴福公安综合监管大屏",
+      "selector": "div.bg_header",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hda6f5356"
+    },
+    {
+      "id": "m02",
+      "label": ".data_content",
+      "selector": "div.data_content",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hff3f7965"
+    }
+  ]
+}

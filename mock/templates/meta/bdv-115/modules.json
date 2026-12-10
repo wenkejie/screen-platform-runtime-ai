@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-115",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.125Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "各类型新能源汽车上牌数 新能源汽车不同价格的占比 用户评论 307,453 新能",
+      "selector": "section.mainbox",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hb9b91bde"
+    }
+  ]
+}

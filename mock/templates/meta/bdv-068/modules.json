@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-068",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.045Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "电信厅店营业效能分析",
+      "selector": "div.container-fluid",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h1ee39e7"
+    }
+  ]
+}

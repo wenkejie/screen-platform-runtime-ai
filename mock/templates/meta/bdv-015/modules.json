@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-015",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.945Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "监管分布表",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h5ffdecd3"
+    },
+    {
+      "id": "m02",
+      "label": "实时数",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h3ee8f01e"
+    },
+    {
+      "id": "m03",
+      "label": "累计税收 2325345.00 元 累计车次 814617 车 累计重量 917",
+      "selector": "div.box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h54fe31f0"
+    },
+    {
+      "id": "m04",
+      "label": "税种明细",
+      "selector": "li.h100:nth-of-type(3)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h682e8e18"
+    },
+    {
+      "id": "m05",
+      "label": "近六个月税收",
+      "selector": "li.h100:nth-of-type(4)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "ha640cae4"
+    },
+    {
+      "id": "m06",
+      "label": "现场视频",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h6b52863"
+    },
+    {
+      "id": "m07",
+      "label": "矿种明细",
+      "selector": "div.box:nth-of-type(9)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "ha6d85555"
+    }
+  ]
+}

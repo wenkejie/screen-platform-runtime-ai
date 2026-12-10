@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-101",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.097Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "学生分布情况 学院名称 专业名称 应届人数 重修人数 总人数 动物科学学院 动物",
+      "selector": "div.panel:nth-of-type(21)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "hcbd44391"
+    }
+  ]
+}

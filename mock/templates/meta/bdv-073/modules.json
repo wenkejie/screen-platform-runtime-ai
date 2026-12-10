@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-073",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.055Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "观测站",
+      "selector": "div.bg",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h764b3e05"
+    },
+    {
+      "id": "m02",
+      "label": "查看历史记录 站名： 西红柿观测站 要素： 7 开始时间: 结束时间: X",
+      "selector": "#myModal",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h2006483d"
+    },
+    {
+      "id": "m03",
+      "label": "查看历史图片 站名： 西红柿观测站 要素： 7 开始时间: 结束时间: X",
+      "selector": "#myModalpic",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha26436ec"
+    }
+  ]
+}

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@screen-platform/protocol": "workspace:*",
+    "@screen-platform/shared": "workspace:*",
     "@screen-platform/widget-engine": "workspace:*",
     "@screen-platform/theme": "workspace:*"
   },

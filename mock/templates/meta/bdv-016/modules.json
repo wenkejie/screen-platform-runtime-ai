@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-016",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.946Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "标题样式",
+      "selector": "div.box",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hd2f268d4"
+    },
+    {
+      "id": "m02",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h9fb0017e"
+    },
+    {
+      "id": "m03",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hd5502f2d"
+    },
+    {
+      "id": "m04",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hfa0a4a08"
+    },
+    {
+      "id": "m05",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h51283ae7"
+    },
+    {
+      "id": "m06",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(8)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hb6533eb2"
+    },
+    {
+      "id": "m07",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(9)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h6528eecf"
+    },
+    {
+      "id": "m08",
+      "label": "标题样式",
+      "selector": "div.box:nth-of-type(10)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h3d622f4c"
+    }
+  ]
+}

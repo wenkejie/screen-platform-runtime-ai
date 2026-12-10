@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-043",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.014Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "当天实时发稿量 总发稿量 3 8 9 1 条 宏观经济 1292 条 资本市场 ",
+      "selector": "div.row",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h368ed843"
+    },
+    {
+      "id": "m02",
+      "label": "各栏目发稿量趋势图 月 天 人机发稿量占比 月 天 各栏目发稿量分布图 月 天 ",
+      "selector": "div.row:nth-of-type(3)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h4035a4c7"
+    }
+  ]
+}

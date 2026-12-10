@@ -13,6 +13,7 @@ import {
   chinaMapMarkPoints,
   chinaMapRegions
 } from "../mock/chinaMap";
+import { SCREEN_FLEX_SCALE_EVENT } from "../screenflex";
 
 use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
 registerMap("china-dashboard", chinaGeoJson as Parameters<typeof registerMap>[1]);
@@ -108,26 +109,82 @@ const option = computed<EChartsOption>(() => {
   };
 });
 
+let resizeFrame = 0;
+
+function resizeMap(): void {
+  mapInstance?.resize();
+}
+
+function scheduleResize(): void {
+  if (resizeFrame) {
+    cancelAnimationFrame(resizeFrame);
+  }
+
+  resizeFrame = requestAnimationFrame(() => {
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+
+      if (!mapEl.value) {
+        return;
+      }
+
+      if (!mapInstance) {
+        if (mapEl.value.clientWidth > 0 && mapEl.value.clientHeight > 0) {
+          renderMap();
+        }
+        return;
+      }
+
+      resizeMap();
+    });
+  });
+}
+
 function renderMap(): void {
   if (!mapEl.value) {
     return;
   }
 
+  const width = mapEl.value.clientWidth;
+  const height = mapEl.value.clientHeight;
+
+  if (width <= 0 || height <= 0) {
+    return;
+  }
+
   mapInstance ??= init(mapEl.value);
   mapInstance.setOption(option.value, true);
+  resizeMap();
+  scheduleResize();
 }
 
 onMounted(() => {
   void nextTick(() => {
     renderMap();
     if (mapEl.value) {
-      resizeObserver = new ResizeObserver(() => mapInstance?.resize());
+      resizeObserver = new ResizeObserver(() => {
+        if (!mapInstance && mapEl.value) {
+          renderMap();
+          return;
+        }
+
+        scheduleResize();
+      });
       resizeObserver.observe(mapEl.value);
     }
+
+    window.addEventListener("resize", scheduleResize);
+    window.addEventListener(SCREEN_FLEX_SCALE_EVENT, scheduleResize);
   });
 });
 
 onBeforeUnmount(() => {
+  window.removeEventListener("resize", scheduleResize);
+  window.removeEventListener(SCREEN_FLEX_SCALE_EVENT, scheduleResize);
+  if (resizeFrame) {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = 0;
+  }
   resizeObserver?.disconnect();
   mapInstance?.dispose();
   mapInstance = null;

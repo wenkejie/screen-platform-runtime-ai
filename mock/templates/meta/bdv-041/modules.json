@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-041",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.003Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "派件入库量占比",
+      "selector": "div.box-left",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h764d8897"
+    },
+    {
+      "id": "m02",
+      "label": "智慧物流服务中心 00:00:00 多云 16-22℃ 深圳市南山区 派件 寄件",
+      "selector": "div.box-center",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h36103caa"
+    },
+    {
+      "id": "m03",
+      "label": "派件数据",
+      "selector": "div.box-right",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "ha220a19"
+    },
+    {
+      "id": "m04",
+      "label": "#timeBoxs",
+      "selector": "#timeBoxs",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he471b12c"
+    },
+    {
+      "id": "m05",
+      "label": "#totalProfits",
+      "selector": "#totalProfits",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hf41f22da"
+    },
+    {
+      "id": "m06",
+      "label": "全网 到珠海 全网 ABCDE FGHIJ KLMNO PQRST UVWXYZ",
+      "selector": "div.city-box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h9968f378"
+    },
+    {
+      "id": "m07",
+      "label": "排班日期",
+      "selector": "div.set-box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha8e5c4c"
+    },
+    {
+      "id": "m08",
+      "label": "值班人",
+      "selector": "div.set-box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hfefc7c20"
+    },
+    {
+      "id": "m09",
+      "label": "负责人 添加",
+      "selector": "div.set-box:nth-of-type(3)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hc493c0ec"
+    },
+    {
+      "id": "m10",
+      "label": "值班人",
+      "selector": "div.set-box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h32225838"
+    },
+    {
+      "id": "m11",
+      "label": "负责人",
+      "selector": "div.set-box:nth-of-type(5)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hdbee579d"
+    },
+    {
+      "id": "m12",
+      "label": "取消 确定",
+      "selector": "div.set-box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h93a6ca20"
+    }
+  ]
+}

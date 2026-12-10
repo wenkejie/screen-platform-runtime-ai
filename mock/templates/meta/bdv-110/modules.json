@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-110",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.109Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "崇明观测站",
+      "selector": "div.bg",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h20b3d5dd"
+    },
+    {
+      "id": "m02",
+      "label": "查看历史记录 站名： 西红柿观测站 要素： 7 开始时间: 结束时间: X",
+      "selector": "#myModal",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h2006483d"
+    },
+    {
+      "id": "m03",
+      "label": "查看历史图片 站名： 西红柿观测站 要素： 7 开始时间: 结束时间: X",
+      "selector": "#myModalpic",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha26436ec"
+    }
+  ]
+}

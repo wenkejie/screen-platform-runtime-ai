@@ -1,3 +1,5 @@
+import { SHOW_COMPANION_ANIMAL } from "../config/screenFeatures";
+
 export interface NavItem {
   readonly key: string;
   readonly label: string;
@@ -39,6 +41,11 @@ export interface ModuleVisualizationChart {
   readonly pieStyle?: "solid" | "donut";
   readonly legendPosition?: "left" | "right";
   readonly showLegend?: boolean;
+  readonly showLabel?: boolean;
+  readonly colors?: readonly string[];
+  readonly barMaxWidth?: number;
+  readonly fontSize?: number;
+  readonly lineSeriesName?: string;
 }
 
 export type PreEntryChart = ModuleVisualizationChart;
@@ -58,6 +65,10 @@ export interface DataPanelCard {
   readonly label: string;
   readonly value: string;
   readonly desc?: string;
+  readonly title?: string;
+  readonly name?: string;
+  readonly icon?: string;
+  readonly accent?: "cyan" | "green" | "blue" | "yellow";
 }
 
 export interface DataPanelList {
@@ -68,10 +79,14 @@ export interface DataPanelList {
 
 export interface DynamicEvent {
   readonly id: string;
-  readonly customs: string;
+  /** 申请单号 / 许可证号（china_map.licenseId） */
+  readonly applicationNo: string;
+  /** 业务类别或受理海关（china_map.remark） */
   readonly category: string;
+  /** 状态（china_map 当前均为已签发） */
   readonly status: string;
-  readonly time: string;
+  /** 申请/签发时间（china_map.month） */
+  readonly applyTime: string;
 }
 
 export interface MapPoint {
@@ -112,18 +127,18 @@ export const leftModules: readonly DashboardModule[] = [
     panels: [
       {
         title: "参数库",
-        layout: "rows",
+        layout: "cards",
         items: [
-          { label: "参数表单数量", value: "156" },
-          { label: "参数总量", value: "1,200,000+" }
+          { label: "参数表单数量", value: "156", icon: "▤", accent: "cyan" },
+          { label: "参数总量", value: "1,200,000", icon: "⛁", accent: "green" }
         ]
       },
       {
         title: "知识库",
-        layout: "rows",
+        layout: "cards",
         items: [
-          { label: "知识表单数量", value: "48" },
-          { label: "知识总量", value: "860,000+" }
+          { label: "知识总量", value: "860,000", icon: "▤", accent: "cyan" },
+          { label: "新增数量", value: "12,500", icon: "+", accent: "green" }
         ]
       }
     ]
@@ -154,69 +169,81 @@ export const leftModules: readonly DashboardModule[] = [
           { name: "通关风险", value: "390", percent: 100 }
         ]
       },
-      // 境外企业：国家前 5，多层展示产品种类，显示企业数量。
+      // 境外企业：各国品名不同；子项为前几名，柱高按总数（含其他）。
       {
         title: "境外企业",
         subtitle: "国家前5；企业数量按中方注册号计数，仅正常和暂停状态",
         mode: "stacked-bar",
+        showLegend: false,
         xLabel: "国家前5",
         yLabel: "企业数量",
-        total: "876",
-        bands: ["水果", "肉类", "水产", "植物种苗"],
+        total: "1094",
+        bands: [
+          "榴莲",
+          "芒果",
+          "山竹",
+          "火龙果",
+          "咖啡",
+          "腰果",
+          "牛肉",
+          "大豆",
+          "橙汁",
+          "车厘子",
+          "葡萄酒",
+          "三文鱼",
+          "牛奶",
+          "羊肉",
+          "猕猴桃"
+        ],
         items: [
           {
             name: "泰国",
-            value: "186",
-            percent: 88,
+            value: "240",
+            percent: 96,
             segments: [
-              { name: "水果", value: 82 },
-              { name: "肉类", value: 34 },
-              { name: "水产", value: 46 },
-              { name: "植物种苗", value: 24 }
+              { name: "榴莲", value: 82 },
+              { name: "芒果", value: 64 },
+              { name: "山竹", value: 40 }
             ]
           },
           {
             name: "越南",
-            value: "168",
-            percent: 80,
+            value: "210",
+            percent: 84,
             segments: [
-              { name: "水果", value: 64 },
-              { name: "肉类", value: 28 },
-              { name: "水产", value: 58 },
-              { name: "植物种苗", value: 18 }
+              { name: "火龙果", value: 70 },
+              { name: "咖啡", value: 58 },
+              { name: "腰果", value: 40 }
             ]
           },
           {
             name: "巴西",
             value: "174",
-            percent: 82,
+            percent: 70,
             segments: [
-              { name: "水果", value: 22 },
-              { name: "肉类", value: 92 },
-              { name: "水产", value: 35 },
-              { name: "植物种苗", value: 25 }
+              { name: "牛肉", value: 92 },
+              { name: "大豆", value: 52 },
+              { name: "橙汁", value: 30 }
             ]
           },
           {
             name: "智利",
-            value: "162",
-            percent: 76,
+            value: "220",
+            percent: 88,
             segments: [
-              { name: "水果", value: 96 },
-              { name: "肉类", value: 18 },
-              { name: "水产", value: 22 },
-              { name: "植物种苗", value: 26 }
+              { name: "车厘子", value: 96 },
+              { name: "葡萄酒", value: 40 },
+              { name: "三文鱼", value: 26 }
             ]
           },
           {
             name: "新西兰",
-            value: "186",
-            percent: 88,
+            value: "250",
+            percent: 100,
             segments: [
-              { name: "水果", value: 42 },
-              { name: "肉类", value: 78 },
-              { name: "水产", value: 30 },
-              { name: "植物种苗", value: 36 }
+              { name: "牛奶", value: 78 },
+              { name: "羊肉", value: 72 },
+              { name: "猕猴桃", value: 36 }
             ]
           }
         ]
@@ -383,20 +410,22 @@ export const rightModules: readonly DashboardModule[] = [
         title: "智能模型",
         layout: "cards",
         items: [
-          { label: "已部署智能模型数量", value: "24", desc: "个" },
-          { label: "建设中智能模型数量", value: "12", desc: "个" },
-          { label: "覆盖场景数量", value: "6", desc: "类" },
-          { label: "服务业务模块", value: "8", desc: "个" }
+          { label: "已部署模型", value: "24", desc: "个", icon: "▣", accent: "cyan" },
+          { label: "建设中模型", value: "12", desc: "个", icon: "⚙", accent: "green" }
         ]
       },
       {
         title: "智能装备",
-        layout: "rows",
+        layout: "cards",
         items: [
-          { label: "粮食自动抽采样", value: "72台/套", desc: "口岸 20" },
-          { label: "智能识别类设备", value: "400台/套", desc: "口岸 30" },
-          { label: "智能查验类设备", value: "16台/套", desc: "口岸 11" },
-          { label: "智能监测类设备", value: "100台/套", desc: "口岸 12" }
+          { label: "粮食抽采样设备", value: "72", desc: "台", accent: "cyan" },
+          { label: "应用口岸数量", value: "20", desc: "个", accent: "green" },
+          { label: "智能识别设备", value: "400", desc: "台", accent: "cyan" },
+          { label: "应用口岸数量", value: "30", desc: "个", accent: "green" },
+          { label: "智能查验设备", value: "16", desc: "台", accent: "cyan" },
+          { label: "应用口岸数量", value: "11", desc: "个", accent: "green" },
+          { label: "智能监测设备", value: "100", desc: "台", accent: "cyan" },
+          { label: "应用口岸数量", value: "10", desc: "个", accent: "green" }
         ]
       }
     ]
@@ -405,11 +434,17 @@ export const rightModules: readonly DashboardModule[] = [
     id: "export",
     icon: "🚢",
     title: "出境",
-    tabs: ["农产品", "木质包装", "伴侣动物", "不合格"],
+    tabs: [
+      "农产品",
+      "木质包装",
+      /* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature toggle */
+      ...(SHOW_COMPANION_ANIMAL ? (["伴侣动物"] as const) : []),
+      "不合格"
+    ],
     metrics: [],
     charts: [
       {
-        title: "农产品",
+        title: "出口农产品",
         subtitle: "待下任务书",
         mode: "pie",
         xLabel: "农产品类型",
@@ -423,33 +458,43 @@ export const rightModules: readonly DashboardModule[] = [
       },
       {
         title: "木质包装",
-        subtitle: "横坐标：直属关；纵坐标：企业数量（前5）",
-        mode: "pie",
+        subtitle: "横坐标：直属关；纵坐标：企业数量（前10）",
+        mode: "bar",
         xLabel: "直属关",
         yLabel: "企业数量",
         items: [
-          { name: "上海", value: "86", percent: 32 },
-          { name: "深圳", value: "72", percent: 27 },
-          { name: "广州", value: "54", percent: 20 },
-          { name: "宁波", value: "41", percent: 15 },
-          { name: "青岛", value: "25", percent: 6 }
+          { name: "上海海关", value: "350", percent: 100 },
+          { name: "深圳海关", value: "280", percent: 80 },
+          { name: "广州海关", value: "250", percent: 71 },
+          { name: "青岛海关", value: "220", percent: 63 },
+          { name: "宁波海关", value: "200", percent: 57 },
+          { name: "天津海关", value: "180", percent: 51 },
+          { name: "大连海关", value: "160", percent: 46 },
+          { name: "厦门海关", value: "150", percent: 43 },
+          { name: "拱北海关", value: "140", percent: 40 },
+          { name: "黄埔海关", value: "130", percent: 37 }
         ]
       },
+      /* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature toggle */
+      ...(SHOW_COMPANION_ANIMAL
+        ? [
+            {
+              title: "伴侣动物",
+              subtitle: "待下任务书",
+              mode: "pie" as const,
+              xLabel: "任务类型",
+              yLabel: "数量",
+              items: [
+                { name: "犬", value: "42", percent: 42 },
+                { name: "猫", value: "30", percent: 30 },
+                { name: "鸟类", value: "18", percent: 18 },
+                { name: "其他", value: "10", percent: 10 }
+              ]
+            }
+          ]
+        : []),
       {
-        title: "伴侣动物",
-        subtitle: "待下任务书",
-        mode: "pie",
-        xLabel: "任务类型",
-        yLabel: "数量",
-        items: [
-          { name: "犬", value: "42", percent: 42 },
-          { name: "猫", value: "30", percent: 30 },
-          { name: "鸟类", value: "18", percent: 18 },
-          { name: "其他", value: "10", percent: 10 }
-        ]
-      },
-      {
-        title: "不合格",
+        title: "不合格通报",
         subtitle: "横坐标：不合格、退运；纵坐标：记录数量",
         mode: "pie",
         xLabel: "类别",
@@ -529,48 +574,63 @@ export const rightModules: readonly DashboardModule[] = [
   }
 ] as const;
 
+/** 对齐 china_map 接口 ChinaMapResult：licenseId / remark(海关) / 已签发 / month */
 export const dynamicEvents = [
   {
     id: "evt-001",
-    customs: "上海海关",
-    category: "鲜食水果",
-    status: "已放行",
-    time: "10:05"
+    applicationNo: "310000202603130001",
+    category: "上海海关",
+    status: "已签发",
+    applyTime: "2026-03-13"
   },
   {
     id: "evt-002",
-    customs: "深圳海关",
-    category: "观赏鱼",
-    status: "已放行",
-    time: "10:02"
+    applicationNo: "440300202603120014",
+    category: "深圳海关",
+    status: "已签发",
+    applyTime: "2026-03-12"
   },
   {
     id: "evt-003",
-    customs: "北京海关",
-    category: "种菌",
-    status: "查验中",
-    time: "09:58"
+    applicationNo: "440100202603120015",
+    category: "广州海关",
+    status: "已签发",
+    applyTime: "2026-03-12"
   },
   {
     id: "evt-004",
-    customs: "广州海关",
-    category: "出口农产品",
-    status: "查验完成",
-    time: "09:50"
+    applicationNo: "370200202603110008",
+    category: "青岛海关",
+    status: "已签发",
+    applyTime: "2026-03-11"
   },
   {
     id: "evt-005",
-    customs: "青岛海关",
-    category: "木材",
-    status: "查验完成",
-    time: "09:45"
+    applicationNo: "330200202603100021",
+    category: "宁波海关",
+    status: "已签发",
+    applyTime: "2026-03-10"
   },
   {
     id: "evt-006",
-    customs: "宁波海关",
-    category: "种苗",
-    status: "查验中",
-    time: "09:40"
+    applicationNo: "120000202603090007",
+    category: "天津海关",
+    status: "已签发",
+    applyTime: "2026-03-09"
+  },
+  {
+    id: "evt-007",
+    applicationNo: "210200202603080016",
+    category: "大连海关",
+    status: "已签发",
+    applyTime: "2026-03-08"
+  },
+  {
+    id: "evt-008",
+    applicationNo: "350200202603070003",
+    category: "厦门海关",
+    status: "已签发",
+    applyTime: "2026-03-07"
   }
 ] as const satisfies readonly DynamicEvent[];
 

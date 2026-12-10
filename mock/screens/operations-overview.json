@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "operations-overview",
+  "name": "运营总览测试1",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "fit"
+  },
+  "theme": {
+    "id": "default-dark",
+    "tokens": {
+      "color.background": "#07111f",
+      "color.text": "#e8f4ff",
+      "color.accent": "#38bdf8",
+      "color.panel": "#0d1b2e"
+    }
+  },
+  "dataSources": [
+    {
+      "id": "ds-kpi",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "label": "今日访问量",
+            "value": 128560,
+            "unit": "次"
+          },
+          {
+            "label": "订单总数",
+            "value": 8642,
+            "unit": "单"
+          },
+          {
+            "label": "销售额",
+            "value": 3267800,
+            "unit": "元"
+          },
+          {
+            "label": "活跃用户",
+            "value": 45210,
+            "unit": "人"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ds-bar",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "month": "1月",
+            "amount": 320000
+          },
+          {
+            "month": "2月",
+            "amount": 280000
+          },
+          {
+            "month": "3月",
+            "amount": 410000
+          },
+          {
+            "month": "4月",
+            "amount": 380000
+          },
+          {
+            "month": "5月",
+            "amount": 460000
+          },
+          {
+            "month": "6月",
+            "amount": 520000
+          }
+        ]
+      }
+    },
+    {
+      "id": "ds-table",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "channel": "线上商城",
+            "orders": 3820,
+            "revenue": 1520000,
+            "rate": "44.2%"
+          },
+          {
+            "channel": "线下门店",
+            "orders": 2140,
+            "revenue": 980000,
+            "rate": "24.8%"
+          },
+          {
+            "channel": "第三方平台",
+            "orders": 1680,
+            "revenue": 520000,
+            "rate": "19.4%"
+          },
+          {
+            "channel": "企业采购",
+            "orders": 620,
+            "revenue": 180000,
+            "rate": "7.2%"
+          },
+          {
+            "channel": "其他",
+            "orders": 382,
+            "revenue": 67800,
+            "rate": "4.4%"
+          }
+        ]
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "type": "builtin.text",
+      "layout": {
+        "x": 0,
+        "y": 24,
+        "width": 1920,
+        "height": 72,
+        "zIndex": 10
+      },
+      "props": {
+        "content": "运营数据总览大屏",
+        "align": "center"
+      }
+    },
+    {
+      "id": "kpi-group",
+      "type": "metric.kpi",
+      "layout": {
+        "x": 60,
+        "y": 130,
+        "width": 1800,
+        "height": 180,
+        "zIndex": 5
+      },
+      "props": {
+        "labelField": "label",
+        "valueField": "value",
+        "unitField": "unit"
+      },
+      "dataSourceRef": "ds-kpi"
+    },
+    {
+      "id": "bar-chart",
+      "type": "chart.line",
+      "layout": {
+        "x": 60,
+        "y": 350,
+        "width": 1100,
+        "height": 660,
+        "zIndex": 5
+      },
+      "props": {
+        "title": "折线图测试",
+        "chartType": "line",
+        "dataset": {
+          "xField": "month",
+          "yField": "amount"
+        },
+        "advancedOptions": {
+          "yAxis": {
+            "axisLabel": {
+              "show": false
+            }
+          }
+        }
+      },
+      "dataSourceRef": "ds-bar"
+    },
+    {
+      "id": "table-basic",
+      "type": "table.basic",
+      "layout": {
+        "x": 1200,
+        "y": 350,
+        "width": 660,
+        "height": 660,
+        "zIndex": 5
+      },
+      "props": {
+        "columns": [
+          {
+            "field": "channel",
+            "title": "渠道"
+          },
+          {
+            "field": "orders",
+            "title": "订单数"
+          },
+          {
+            "field": "revenue",
+            "title": "销售额"
+          },
+          {
+            "field": "rate",
+            "title": "占比"
+          }
+        ]
+      },
+      "dataSourceRef": "ds-table"
+    }
+  ],
+  "interactions": [],
+  "metadata": {
+    "createdBy": "screen-agent",
+    "description": "1920x1080 运营大屏，顶部标题，四个指标，一个柱状图，一"
+  }
+}

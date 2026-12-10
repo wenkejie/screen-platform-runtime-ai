@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "allowImportingTsExtensions": false,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "vite-deepseek-plugin.ts",
+    "vite-mock-library-plugin.ts",
+    "mock-library-helpers.ts",
+    "template-preview-rewrite.ts"
+  ],
+  "references": [
+    { "path": "../../packages/protocol" },
+    { "path": "../../packages/runtime-core" },
+    { "path": "../../packages/runtime-vue" },
+    { "path": "../../packages/screen-agent" },
+    { "path": "../../packages/chart-engine" }
+  ]
+}

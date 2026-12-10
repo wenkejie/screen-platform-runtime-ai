@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-042",
+  "status": "draft",
+  "generatedAt": "2026-11-25T09:01:22.329Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "数据流量警示",
+      "selector": "div.data_bodey",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h55cde66e"
+    }
+  ]
+}

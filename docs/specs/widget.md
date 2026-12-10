@@ -95,6 +95,26 @@ export interface WidgetInstanceConfig<TProps = unknown> {
 - `dataSourceRef` 只引用数据源，不包含请求实现。
 - `metadata` 只存放非运行关键的信息。
 
+## Layout
+
+`layout` 使用视口像素，原点在画布左上角。设计图以后按同一坐标系贴区块。
+
+```ts
+export interface WidgetLayoutConfig {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly zIndex: number;
+}
+```
+
+约束：
+
+- `width` 和 `height` 必须为正数。
+- `x` 和 `y` 必须是有限数字，允许为 0 或负数。
+- `zIndex` 只决定叠放顺序，不承载业务语义。
+
 ## Props 协议
 
 Props 是 Widget 的静态配置输入。

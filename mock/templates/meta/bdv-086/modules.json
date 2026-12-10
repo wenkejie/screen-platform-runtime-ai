@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-086",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.075Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "物流大数据展示系统 大数据展示系统 物流数据概况系统 物流订单系统 物流信息系统",
+      "selector": "#navigation",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he1dba577"
+    }
+  ]
+}

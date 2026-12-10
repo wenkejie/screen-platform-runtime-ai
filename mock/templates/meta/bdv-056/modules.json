@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-056",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.029Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "标题标题",
+      "selector": "div.container",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "had5a299b"
+    }
+  ]
+}

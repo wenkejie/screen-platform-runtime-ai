@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-084",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.072Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "压力容器监管大屏",
+      "selector": "div.bg_header",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hf4bf9fba"
+    },
+    {
+      "id": "m02",
+      "label": "检验报告数据量前5名特检单位统计",
+      "selector": "div.data_content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h512a3892"
+    }
+  ]
+}

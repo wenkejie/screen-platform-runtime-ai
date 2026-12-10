@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-065",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.040Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "可视化大数据用户案例 今日实时充值总额 real-time 1 2 3 4 5 ",
+      "selector": "div.mainbox",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h52573735"
+    }
+  ]
+}

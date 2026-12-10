@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-013",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.942Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "模块标题",
+      "selector": "div.box",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h4fc9eb51"
+    },
+    {
+      "id": "m02",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha4bcd8c2"
+    },
+    {
+      "id": "m03",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(4)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h9e57722b"
+    },
+    {
+      "id": "m04",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hf90523f3"
+    },
+    {
+      "id": "m05",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "he31b4156"
+    },
+    {
+      "id": "m06",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(7)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h75a228c8"
+    },
+    {
+      "id": "m07",
+      "label": "模块标题",
+      "selector": "div.box:nth-of-type(8)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h33c51f57"
+    }
+  ]
+}

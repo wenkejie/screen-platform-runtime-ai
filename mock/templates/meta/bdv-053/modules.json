@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-053",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.024Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "#echart1",
+      "selector": "#echart1",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h7b34a133"
+    },
+    {
+      "id": "m02",
+      "label": "#echart3",
+      "selector": "#echart3",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hc0aa4e1f"
+    },
+    {
+      "id": "m03",
+      "label": "#echart2",
+      "selector": "#echart2",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h1593a382"
+    },
+    {
+      "id": "m04",
+      "label": "#echart4",
+      "selector": "#echart4",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "heb4439f2"
+    }
+  ]
+}

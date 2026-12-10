@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-089",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.080Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "报警信息实时显示 早晚高峰流量信息监控 停止 违章 142 今日 报警 6035",
+      "selector": "div.div_home",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h86f0c5dd"
+    }
+  ]
+}

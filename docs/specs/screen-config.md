@@ -153,6 +153,13 @@ export interface ScreenMetadata {
   readonly createdBy?: string;
   readonly description?: string;
   readonly tags?: readonly string[];
+  readonly design?: DesignReference;
+}
+
+export interface DesignReference {
+  readonly assetId: string;
+  readonly width: number;
+  readonly height: number;
 }
 ```
 
@@ -160,6 +167,7 @@ export interface ScreenMetadata {
 
 - Runtime 不应依赖 metadata 完成渲染。
 - metadata 缺失不得导致启动失败。
+- `design` 只记录设计图资源标识和尺寸。运行时不读取图片。
 
 ## 校验规则
 

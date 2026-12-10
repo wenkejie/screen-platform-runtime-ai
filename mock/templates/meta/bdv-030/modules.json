@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-030",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.984Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": ".img-box",
+      "selector": "div.img-box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m02",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m03",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(3)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m04",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m05",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(5)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m06",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m07",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(7)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m08",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(8)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m09",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(9)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m10",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(10)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m11",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(11)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m12",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(12)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m13",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(13)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m14",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(14)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m15",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(15)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m16",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(16)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m17",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(17)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m18",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(18)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m19",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(19)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m20",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(20)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m21",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(21)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m22",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(22)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m23",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(23)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m24",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(24)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m25",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(25)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m26",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(26)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m27",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(27)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m28",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(28)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m29",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(29)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m30",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(30)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m31",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(31)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m32",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(32)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m33",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(33)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m34",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(34)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m35",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(35)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m36",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(36)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m37",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(37)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m38",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(38)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m39",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(39)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m40",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(40)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m41",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(41)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m42",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(42)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m43",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(43)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m44",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(44)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m45",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(45)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m46",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(46)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m47",
+      "label": ".img-box",
+      "selector": "div.img-box:nth-of-type(47)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h66e31717"
+    },
+    {
+      "id": "m48",
+      "label": "出版社排行 出版公司简称 综合热度 1 化学工业出版社 9.85 2 高等教育出",
+      "selector": "div.bottom",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "haca0d2da"
+    }
+  ]
+}

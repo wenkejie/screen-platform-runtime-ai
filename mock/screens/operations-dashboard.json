@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "operations-dashboard",
+  "name": "运营大屏2",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "fit"
+  },
+  "theme": {
+    "id": "default-dark",
+    "tokens": {
+      "color.background": "#07111f",
+      "color.text": "#e8f4ff",
+      "color.accent": "#38bdf8",
+      "color.panel": "#0d1b2e"
+    }
+  },
+  "dataSources": [
+    {
+      "id": "kpi-data",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "label": "今日销售额",
+            "value": 128600,
+            "unit": "元"
+          },
+          {
+            "label": "订单量",
+            "value": 3420,
+            "unit": "单"
+          },
+          {
+            "label": "活跃用户",
+            "value": 18650,
+            "unit": "人"
+          },
+          {
+            "label": "转化率",
+            "value": 4.8,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar-data",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "category": "华东",
+            "amount": 32000
+          },
+          {
+            "category": "华南",
+            "amount": 28000
+          },
+          {
+            "category": "华北",
+            "amount": 24000
+          },
+          {
+            "category": "西南",
+            "amount": 18000
+          },
+          {
+            "category": "东北",
+            "amount": 12000
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-data",
+      "type": "static",
+      "options": {
+        "data": [
+          {
+            "region": "华东",
+            "orders": 1200,
+            "revenue": 32000,
+            "growth": "12%"
+          },
+          {
+            "region": "华南",
+            "orders": 980,
+            "revenue": 28000,
+            "growth": "8%"
+          },
+          {
+            "region": "华北",
+            "orders": 860,
+            "revenue": 24000,
+            "growth": "5%"
+          },
+          {
+            "region": "西南",
+            "orders": 620,
+            "revenue": 18000,
+            "growth": "3%"
+          },
+          {
+            "region": "东北",
+            "orders": 420,
+            "revenue": 12000,
+            "growth": "-2%"
+          }
+        ]
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "type": "builtin.text",
+      "layout": {
+        "x": 0,
+        "y": 20,
+        "width": 1920,
+        "height": 80,
+        "zIndex": 1
+      },
+      "props": {
+        "content": "运营数据大屏",
+        "align": "center"
+      }
+    },
+    {
+      "id": "kpi-group",
+      "type": "metric.kpi",
+      "layout": {
+        "x": 40,
+        "y": 120,
+        "width": 1840,
+        "height": 160,
+        "zIndex": 1
+      },
+      "props": {
+        "labelField": "label",
+        "valueField": "value",
+        "unitField": "unit"
+      },
+      "dataSourceRef": "kpi-data"
+    },
+    {
+      "id": "bar-chart",
+      "type": "chart.bar",
+      "layout": {
+        "x": 40,
+        "y": 320,
+        "width": 900,
+        "height": 700,
+        "zIndex": 1
+      },
+      "props": {
+        "chartType": "bar",
+        "dataset": {
+          "xField": "category",
+          "yField": "amount"
+        }
+      },
+      "dataSourceRef": "bar-data"
+    },
+    {
+      "id": "data-table",
+      "type": "table.basic",
+      "layout": {
+        "x": 980,
+        "y": 320,
+        "width": 900,
+        "height": 700,
+        "zIndex": 1
+      },
+      "props": {
+        "columns": [
+          {
+            "field": "region",
+            "title": "区域"
+          },
+          {
+            "field": "orders",
+            "title": "订单量"
+          },
+          {
+            "field": "revenue",
+            "title": "销售额"
+          },
+          {
+            "field": "growth",
+            "title": "增长率"
+          }
+        ]
+      },
+      "dataSourceRef": "table-data"
+    }
+  ],
+  "interactions": [],
+  "metadata": {
+    "createdBy": "screen-agent",
+    "description": "1920x1080 运营大屏，顶部标题，四个指标，一个柱状图，一"
+  }
+}

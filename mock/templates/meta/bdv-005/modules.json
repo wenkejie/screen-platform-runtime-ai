@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-005",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.932Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "设备运维可视化监控管理",
+      "selector": "div.nav-top",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h98b14f5f"
+    }
+  ]
+}

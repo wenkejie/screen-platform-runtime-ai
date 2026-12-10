@@ -6,12 +6,23 @@
     "declarationMap": true,
     "outDir": "dist",
     "rootDir": "src",
-    "lib": ["ES2022"],
-    "types": ["node"]
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node"
+    ],
+    "allowImportingTsExtensions": false
   },
-  "include": ["src/**/*.ts"],
+  "include": [
+    "src/**/*.ts"
+  ],
   "references": [
-    { "path": "../datasource-engine" },
-    { "path": "../../shared" }
+    {
+      "path": "../datasource-engine"
+    },
+    {
+      "path": "../../shared"
+    }
   ]
 }

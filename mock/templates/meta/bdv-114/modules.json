@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-114",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.124Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "按季节：每小时租赁数",
+      "selector": "div.panel",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h79dc55d1"
+    },
+    {
+      "id": "m02",
+      "label": "注册用户：每小时租赁数",
+      "selector": "div.panel:nth-of-type(3)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hf96eb8e1"
+    },
+    {
+      "id": "m03",
+      "label": "注册、非注册用户按周：每天租赁数",
+      "selector": "div.panel:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hc9a6385"
+    },
+    {
+      "id": "m04",
+      "label": "注册与非注册用户对比",
+      "selector": "div.panel:nth-of-type(7)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hbe290f0e"
+    },
+    {
+      "id": "m05",
+      "label": "租赁数影响因素分析",
+      "selector": "div.panel:nth-of-type(9)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h187b9b83"
+    },
+    {
+      "id": "m06",
+      "label": "按周：每小时租赁数",
+      "selector": "div.panel:nth-of-type(11)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hda690017"
+    },
+    {
+      "id": "m07",
+      "label": "天气分析",
+      "selector": "div.panel:nth-of-type(13)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h73f979a0"
+    },
+    {
+      "id": "m08",
+      "label": "租赁概况",
+      "selector": "div.panel:nth-of-type(15)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h6186bcf6"
+    }
+  ]
+}

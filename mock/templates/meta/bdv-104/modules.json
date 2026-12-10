@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-104",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.100Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "人口增长与人口老龄化 人口增长与消费投资劳动力 1417552481 41850",
+      "selector": "section.mainbox",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h93b66c69"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-017",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.947Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "模块标题 模块标题 模块标题 19 / 25 模块标题 本月计划 完成/计划 1",
+      "selector": "div.mainbox",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hf4c515c"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import EChartPanel from "../components/EChartPanel.vue";
 import {
   fetchHomeChartResponse,
+  toNumericAxis,
   type HomeChartResponse
 } from "../datasources/homeDashboard";
 import type { ModuleVisualizationChart } from "../mock/home";
@@ -12,21 +13,17 @@ type ParameterAccent = "cyan" | "green" | "blue" | "yellow";
 type ParameterMetricKey =
   | "codeFormCount"
   | "codeCount"
-  | "codeMonthlyIncrease"
   | "ruleFormCount"
   | "ruleCount"
-  | "ruleMonthlyIncrease"
   | "serviceConnectCount"
   | "queryCount";
-type KnowledgeAccent = "cyan" | "green" | "blue" | "plain";
-type KnowledgePanelSize = "large" | "small";
+type KnowledgeAccent = "cyan" | "green";
 
 interface KnowledgePanel {
   readonly label: string;
   readonly value: string;
-  readonly icon: string;
+  readonly unit: string;
   readonly accent: KnowledgeAccent;
-  readonly size: KnowledgePanelSize;
 }
 
 const tabs = ["参数库", "知识库"] as const;
@@ -34,15 +31,18 @@ const activeTab = ref<YikuTab>("参数库");
 const parameterResponse = ref<HomeChartResponse | null>(null);
 const parameterDetailResponse = ref<HomeChartResponse | null>(null);
 const parameterUsageResponse = ref<HomeChartResponse | null>(null);
+const parameterTableResponse = ref<HomeChartResponse | null>(null);
 const knowledgeResponse = ref<HomeChartResponse | null>(null);
 const parameterResponseHasError = ref(false);
 const parameterDetailResponseHasError = ref(false);
 const parameterUsageResponseHasError = ref(false);
+const parameterTableResponseHasError = ref(false);
 const knowledgeResponseHasError = ref(false);
 
 const fallbackParameterItems = [
-  { label: "参数表单数量", value: 156 },
-  { label: "参数总量", value: 1_200_000 }
+  { label: "订阅参数表单", value: 85 },
+  { label: "同步参数表单", value: 32 },
+  { label: "管理参数表单", value: 22 }
 ] as const;
 
 const parameterItems = computed(() => {
@@ -56,12 +56,16 @@ const parameterItems = computed(() => {
 
   const data = parameterResponse.value?.data;
 
-  if (!data) {
-    return [];
+  if (!data || data.xAxis.length === 0) {
+    return fallbackParameterItems.map((item) => ({
+      label: item.label,
+      value: item.value,
+      formattedValue: formatNumber(item.value)
+    }));
   }
 
   return data.xAxis.map((label, index) => {
-    const value = data.yAxis[index] ?? 0;
+    const value = toNumericAxis(data.yAxis)[index] ?? 0;
 
     return {
       label,
@@ -78,46 +82,48 @@ const parameterTotal = computed(() =>
 const parameterLegendItems = computed(() =>
   parameterItems.value.map((item, index) => ({
     ...item,
-    percent: parameterTotal.value > 0 ? `${((item.value / parameterTotal.value) * 100).toFixed(2)}%` : "0.00%",
+    percent:
+      parameterTotal.value > 0
+        ? `${((item.value / parameterTotal.value) * 100).toFixed(2)}%`
+        : "0.00%",
     accent: getParameterAccent(index)
   }))
 );
 
 const parameterMetricValues = computed<Record<ParameterMetricKey, string>>(() => ({
-  codeFormCount: getParameterDetailValue(["代码参数表单数量"]),
+  codeFormCount: getParameterTableValue(["代码参数表单数量"]),
   codeCount: getParameterDetailValue(["代码参数量", "代码参数数量"]),
-  codeMonthlyIncrease: getParameterDetailValue(["代码参数月增量", "代码参数新增"], true),
-  ruleFormCount: getParameterDetailValue(["规则参数表单数量"]),
+  ruleFormCount: getParameterTableValue(["规则参数表单数量"]),
   ruleCount: getParameterDetailValue(["规则参数量", "规则参数数量"]),
-  ruleMonthlyIncrease: getParameterDetailValue(["规则参数月增量", "规则参数新增"], true),
   serviceConnectCount: getParameterUsageValue(["参数服务对接总次数", "服务对接总次数"]),
   queryCount: getParameterUsageValue(["参数查询总次数", "查询总次数"])
 }));
 
 const parameterChart = computed<ModuleVisualizationChart>(() => {
-  const max = Math.max(...parameterItems.value.map((item) => item.value), 1);
+  const total = Math.max(parameterTotal.value, 1);
 
   return {
     title: "参数表单数量分布",
     mode: "pie",
+    pieStyle: "donut",
+    showLegend: false,
+    showLabel: false,
+    colors: ["#38bdf8", "#10b981", "#f59e0b"],
     xLabel: "参数类型",
     yLabel: "参数数量",
     total: formatNumber(parameterTotal.value),
     items: parameterItems.value.map((item) => ({
       name: item.label,
       value: item.formattedValue,
-      percent: Math.max(8, Math.round((item.value / max) * 100))
+      percent: Math.round((item.value / total) * 100)
     }))
   };
 });
 
 const knowledgePanels = [
-  { label: "知识总量", value: "800,000+", icon: "▤", accent: "cyan", size: "large" },
-  { label: "新增数量", value: "12,500", icon: "+", accent: "green", size: "large" },
-  { label: "法规知识", value: "256,000", icon: "", accent: "plain", size: "small" },
-  { label: "标准知识", value: "312,000", icon: "", accent: "plain", size: "small" },
-  { label: "案例知识", value: "232,000", icon: "", accent: "plain", size: "small" }
- ] as const satisfies readonly KnowledgePanel[];
+  { label: "知识总量", value: "800,000+", unit: "", accent: "cyan" },
+  { label: "新增数量", value: "12,500", unit: "", accent: "green" }
+] as const satisfies readonly KnowledgePanel[];
 
 const knowledgeItems = computed(() => {
   if (knowledgeResponseHasError.value) {
@@ -125,15 +131,27 @@ const knowledgeItems = computed(() => {
   }
 
   const data = knowledgeResponse.value?.data;
-  if (!data) {
-    return [];
+  if (!data || data.xAxis.length === 0) {
+    return knowledgePanels;
   }
 
-  return knowledgePanels.map((panel) => ({
-    ...panel,
-    value: formatNumber(getResponseValue(knowledgeResponse.value, [panel.label]))
+  const values = toNumericAxis(data.yAxis);
+
+  return data.xAxis.slice(0, 2).map((label, index) => ({
+    label,
+    value: formatKnowledgeValue(label, values[index] ?? 0),
+    unit: "",
+    accent: (index === 0 ? "cyan" : "green") as KnowledgeAccent
   }));
 });
+
+function formatKnowledgeValue(label: string, value: number): string {
+  if (label.includes("知识总量")) {
+    return `${formatNumber(value)}+`;
+  }
+
+  return formatNumber(value);
+}
 
 function setActiveTab(tab: YikuTab): void {
   activeTab.value = tab;
@@ -144,24 +162,29 @@ onMounted(() => {
 });
 
 async function loadParameterData(): Promise<void> {
-  const [parameterResult, detailResult, usageResult, knowledgeResult] = await Promise.allSettled([
-    fetchHomeChartResponse({
-      chartType: "one_database_parameter",
-      chartOrder: 2
-    }),
-    fetchHomeChartResponse({
-      chartType: "one_database_parameter",
-      chartOrder: 3
-    }),
-    fetchHomeChartResponse({
-      chartType: "one_database_parameter",
-      chartOrder: 4
-    }),
-    fetchHomeChartResponse({
-      chartType: "one_database_knowledge_base",
-      chartOrder: 1
-    })
-  ]);
+  const [parameterResult, detailResult, usageResult, tableResult, knowledgeResult] =
+    await Promise.allSettled([
+      fetchHomeChartResponse({
+        chartType: "one_database_parameter",
+        chartOrder: 2
+      }),
+      fetchHomeChartResponse({
+        chartType: "one_database_parameter",
+        chartOrder: 3
+      }),
+      fetchHomeChartResponse({
+        chartType: "one_database_parameter",
+        chartOrder: 4
+      }),
+      fetchHomeChartResponse({
+        chartType: "one_database_parameter",
+        chartOrder: 5
+      }),
+      fetchHomeChartResponse({
+        chartType: "one_database_knowledge_base",
+        chartOrder: 1
+      })
+    ]);
 
   if (parameterResult.status === "fulfilled") {
     parameterResponse.value = parameterResult.value;
@@ -174,7 +197,7 @@ async function loadParameterData(): Promise<void> {
     parameterDetailResponse.value = detailResult.value;
   } else {
     parameterDetailResponseHasError.value = true;
-    console.log("参数库第二行数据请求失败", detailResult.reason);
+    console.log("参数库参数量数据请求失败", detailResult.reason);
   }
 
   if (usageResult.status === "fulfilled") {
@@ -182,6 +205,13 @@ async function loadParameterData(): Promise<void> {
   } else {
     parameterUsageResponseHasError.value = true;
     console.log("参数库第三行数据请求失败", usageResult.reason);
+  }
+
+  if (tableResult.status === "fulfilled") {
+    parameterTableResponse.value = tableResult.value;
+  } else {
+    parameterTableResponseHasError.value = true;
+    console.log("参数库表单数量数据请求失败", tableResult.reason);
   }
 
   if (knowledgeResult.status === "fulfilled") {
@@ -193,7 +223,7 @@ async function loadParameterData(): Promise<void> {
 }
 
 function getParameterAccent(index: number): ParameterAccent {
-  return (["cyan", "green", "blue", "yellow"] as const)[index % 4]!;
+  return (["cyan", "green", "yellow", "blue"] as const)[index % 4]!;
 }
 
 function formatNumber(value: number): string {
@@ -222,6 +252,14 @@ function getParameterUsageValue(labels: readonly string[]): string {
   return formatNumber(getResponseValue(parameterUsageResponse.value, labels));
 }
 
+function getParameterTableValue(labels: readonly string[]): string {
+  if (parameterTableResponseHasError.value) {
+    return getFallbackParameterTableValue(labels);
+  }
+
+  return formatNumber(getResponseValue(parameterTableResponse.value, labels));
+}
+
 function getResponseValue(
   response: HomeChartResponse | null,
   labels: readonly string[]
@@ -231,7 +269,7 @@ function getResponseValue(
     labels.some((label) => candidate.includes(label) || label.includes(candidate))
   );
 
-  return index !== undefined && index >= 0 ? data?.yAxis[index] ?? 0 : 0;
+  return index !== undefined && index >= 0 ? toNumericAxis(data?.yAxis ?? [])[index] ?? 0 : 0;
 }
 
 function getFallbackParameterDetailValue(
@@ -239,12 +277,8 @@ function getFallbackParameterDetailValue(
   showPositiveSign = false
 ): string {
   const fallbackMap: readonly [readonly string[], number][] = [
-    [["代码参数表单数量"], 45],
     [["代码参数量", "代码参数数量"], 32_580],
-    [["代码参数月增量", "代码参数新增"], 1_250],
-    [["规则参数表单数量"], 38],
-    [["规则参数量", "规则参数数量"], 28_740],
-    [["规则参数月增量", "规则参数新增"], 980]
+    [["规则参数量", "规则参数数量"], 28_740]
   ];
 
   const fallbackValue =
@@ -262,6 +296,22 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
   const fallbackMap: readonly [readonly string[], number][] = [
     [["参数服务对接总次数", "服务对接总次数"], 1_258_340],
     [["参数查询总次数", "查询总次数"], 3_845_210]
+  ];
+
+  const fallbackValue =
+    fallbackMap.find(([candidateLabels]) =>
+      candidateLabels.some((candidate) =>
+        labels.some((label) => candidate.includes(label) || label.includes(candidate))
+      )
+    )?.[1] ?? 0;
+
+  return formatNumber(fallbackValue);
+}
+
+function getFallbackParameterTableValue(labels: readonly string[]): string {
+  const fallbackMap: readonly [readonly string[], number][] = [
+    [["代码参数表单数量"], 45],
+    [["规则参数表单数量"], 38]
   ];
 
   const fallbackValue =
@@ -292,13 +342,16 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
     </div>
 
     <template v-if="activeTab === '参数库'">
-      <div class="yiku-heading">
-      <span class="yiku-heading-icon">▥</span>
+      <!-- <div class="yiku-heading">
+      <i class="yiku-heading-icon" aria-hidden="true"></i>
       <strong>参数总体情况</strong>
-      </div>
+      </div> -->
 
       <section class="yiku-card yiku-summary">
-        <h2 class="yiku-card-title">参数表单数量分布</h2>
+        <h2 class="yiku-card-title">
+          <i class="section-subtitle-icon" aria-hidden="true" />
+          参数表单数量分布
+        </h2>
         <div class="yiku-summary-content">
           <div class="yiku-donut-wrap">
             <EChartPanel :chart="parameterChart" />
@@ -310,9 +363,11 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
               class="yiku-legend-row"
             >
               <span class="dot" :class="`dot-${item.accent}`" />
-              <span>{{ item.label }}</span>
-              <strong>{{ item.formattedValue }}</strong>
-              <em>{{ item.percent }}</em>
+              <span class="yiku-legend-label">{{ item.label }}</span>
+              <div class="yiku-legend-metrics">
+                <strong>{{ item.formattedValue }}</strong>
+                <em>{{ item.percent }}</em>
+              </div>
             </div>
             <div class="yiku-total-row">
               <span>总计</span>
@@ -324,7 +379,10 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
 
       <section class="yiku-grid-2 yiku-parameter-detail-grid">
         <article class="yiku-card yiku-parameter-detail-card">
-          <h3 class="yiku-card-title">代码参数</h3>
+          <h3 class="yiku-card-title">
+            <i class="section-subtitle-icon" aria-hidden="true" />
+            代码参数
+          </h3>
           <div class="yiku-metric-list">
             <div>
               <span>代码参数表单数量</span>
@@ -334,14 +392,13 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
               <span>代码参数量</span>
               <strong>{{ parameterMetricValues.codeCount }}</strong>
             </div>
-            <div>
-              <span>代码参数月增量</span>
-              <strong class="positive">{{ parameterMetricValues.codeMonthlyIncrease }}</strong>
-            </div>
           </div>
         </article>
         <article class="yiku-card yiku-parameter-detail-card">
-          <h3 class="yiku-card-title">规则参数</h3>
+          <h3 class="yiku-card-title">
+            <i class="section-subtitle-icon" aria-hidden="true" />
+            规则参数
+          </h3>
           <div class="yiku-metric-list">
             <div>
               <span>规则参数表单数量</span>
@@ -350,10 +407,6 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
             <div>
               <span>规则参数量</span>
               <strong>{{ parameterMetricValues.ruleCount }}</strong>
-            </div>
-            <div>
-              <span>规则参数月增量</span>
-              <strong class="positive">{{ parameterMetricValues.ruleMonthlyIncrease }}</strong>
             </div>
           </div>
         </article>
@@ -374,26 +427,27 @@ function getFallbackParameterUsageValue(labels: readonly string[]): string {
     </template>
 
     <template v-else>
-      <div class="yiku-heading">
-        <span class="yiku-heading-icon">▥</span>
-        <strong>知识库总体情况</strong>
-      </div>
+      <section class="one-brain-panel one-brain-model-panel yiku-knowledge-panel-wrap">
+        <header class="one-brain-title">
+          <i class="section-subtitle-icon" aria-hidden="true" />
+          <strong>知识库</strong>
+        </header>
 
-      <section class="yiku-knowledge-grid">
-        <article
-          v-for="item in knowledgeItems"
-          :key="item.label"
-          class="yiku-card yiku-knowledge-panel"
-          :class="[`accent-${item.accent}`, `knowledge-panel-${item.size}`]"
-        >
-          <div class="yiku-knowledge-panel-top">
-            <div v-if="item.icon" class="yiku-knowledge-panel-icon">{{ item.icon }}</div>
-            <div class="yiku-knowledge-panel-meta">
-              <span>{{ item.label }}</span>
+        <div v-if="knowledgeItems.length > 0" class="one-brain-model-grid">
+          <article
+            v-for="item in knowledgeItems"
+            :key="item.label"
+            class="one-brain-model-card"
+            :class="`accent-${item.accent}`"
+          >
+            <span class="one-brain-model-label">{{ item.label }}</span>
+            <div class="one-brain-model-value-row">
               <strong>{{ item.value }}</strong>
+              <em v-if="item.unit">{{ item.unit }}</em>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
+        <div v-else class="one-brain-empty">暂无数据</div>
       </section>
     </template>
   </section>

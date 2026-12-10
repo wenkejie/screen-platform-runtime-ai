@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-055",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.028Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "物流大数据服务平台",
+      "selector": "div.bg_header",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hecddab9b"
+    },
+    {
+      "id": "m02",
+      "label": "湖南省货运收入",
+      "selector": "div.data_content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hb45dfe1a"
+    }
+  ]
+}

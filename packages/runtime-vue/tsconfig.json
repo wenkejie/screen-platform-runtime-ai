@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
+    "allowImportingTsExtensions": false,
     "declaration": true,
     "declarationMap": true,
     "outDir": "dist",
@@ -9,8 +10,12 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue"],
+  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.json"],
   "references": [
-    { "path": "../runtime-core" }
+    { "path": "../protocol" },
+    { "path": "../runtime-core" },
+    { "path": "../datasource-engine" },
+    { "path": "../chart-engine" },
+    { "path": "../../shared" }
   ]
 }

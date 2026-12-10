@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-019",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.950Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "模块标题 1824 华东地区 1920 华西地区 19% 华南地区 1824 华",
+      "selector": "div.mainbox",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h606cd4a4"
+    },
+    {
+      "id": "m02",
+      "label": "模块标题 已检点 未检点 模块标题 近七天 近30天 12月",
+      "selector": "div.mainbox2",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h575368f2"
+    }
+  ]
+}

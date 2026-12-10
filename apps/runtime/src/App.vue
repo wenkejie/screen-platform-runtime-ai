@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, defineAsyncComponent, ref } from "vue";
 import { RouterView, useRoute, useRouter } from "vue-router";
 import { navItems } from "./mock/home";
+
+const DevDataSourceSwitch = import.meta.env.DEV
+  ? defineAsyncComponent(() => import("./components/DevDataSourceSwitch.vue"))
+  : null;
 
 const timeRangeOptions = [
   { label: "2026-01-01 至 2026-03-05", value: "q1", multiplier: 1 },
@@ -41,6 +45,11 @@ const queryMultiplier = computed(() => {
 const selectedRegionLabel = computed(
   () => regionOptions.find((item) => item.value === selectedRegion.value)?.label ?? "总署"
 );
+
+function reloadAfterDevSourceSwitch(): void {
+  pageRenderKey.value += 1;
+  homeRefreshKey.value += 1;
+}
 
 function openView(view: NavKey) {
   pageRenderKey.value += 1;
@@ -94,6 +103,12 @@ function openView(view: NavKey) {
           </nav>
         </div>
       </header>
+
+      <component
+        :is="DevDataSourceSwitch"
+        v-if="DevDataSourceSwitch"
+        @reload="reloadAfterDevSourceSwitch"
+      />
 
       <!--
       <div class="query-bar">

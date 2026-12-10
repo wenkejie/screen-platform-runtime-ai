@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-107",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.104Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "99% 男生 男生报到5717/5774人 98.9% 女生 女生报到4313/",
+      "selector": "div.g-box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h16de2da5"
+    },
+    {
+      "id": "m02",
+      "label": "99% 男生 男生报到5717/5774人 98.9% 女生 女生报到4313/",
+      "selector": "div.g-box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h6c45bf9e"
+    },
+    {
+      "id": "m03",
+      "label": "报到人数 新疆: 55",
+      "selector": "#map",
+      "role": "map",
+      "status": "draft",
+      "fingerprint": "h893617cc"
+    },
+    {
+      "id": "m04",
+      "label": "院系 报到/录取人数 男生录取人数 女生录取人数 报到率 第二学士学位 23/2",
+      "selector": "div.item-box:nth-of-type(3)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h7d43e092"
+    },
+    {
+      "id": "m05",
+      "label": "各时段报到人数 08:00 报到人数: 10,018 各时段报到率",
+      "selector": "div.g-box:nth-of-type(3)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hcc8f4af4"
+    },
+    {
+      "id": "m06",
+      "label": "99 .0% 学院报到 新生年龄段统计 专业报到率前四 排名 专业 报到/录取人",
+      "selector": "div.g-box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h9bf353b"
+    }
+  ]
+}

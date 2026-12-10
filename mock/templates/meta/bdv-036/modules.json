@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-036",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.993Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "NO.1",
+      "selector": "div.main",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha54ebd14"
+    },
+    {
+      "id": "m02",
+      "label": "鞋销售 226933 完成率 54.6% 折扣率 74.6% 售罄率 25.3%",
+      "selector": "div.ul-box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h80403bd1"
+    }
+  ]
+}

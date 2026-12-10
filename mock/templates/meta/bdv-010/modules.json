@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-010",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.939Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "当日情况",
+      "selector": "div.box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hca6e0538"
+    },
+    {
+      "id": "m02",
+      "label": "法定传染病监测",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h99ad3a2"
+    },
+    {
+      "id": "m03",
+      "label": "医疗服务",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha0c6e912"
+    },
+    {
+      "id": "m04",
+      "label": "监测机构",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hf5977023"
+    },
+    {
+      "id": "m05",
+      "label": "同期对比",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h2662ee89"
+    },
+    {
+      "id": "m06",
+      "label": "就医动态",
+      "selector": "div.box:nth-of-type(7)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hc5dedcb4"
+    },
+    {
+      "id": "m07",
+      "label": "疾病构成",
+      "selector": "div.box:nth-of-type(8)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h225fbd4f"
+    }
+  ]
+}

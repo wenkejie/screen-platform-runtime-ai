@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-057",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.030Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "[ 项目概览",
+      "selector": "div.zhenwen",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h844b16f1"
+    }
+  ]
+}

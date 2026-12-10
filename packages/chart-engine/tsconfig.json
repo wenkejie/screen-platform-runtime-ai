@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
+    "allowImportingTsExtensions": false,
     "declaration": true,
     "declarationMap": true,
     "outDir": "dist",
@@ -9,9 +10,11 @@
     "lib": ["ES2022"]
   },
   "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"],
   "references": [
     { "path": "../protocol" },
     { "path": "../widget-engine" },
-    { "path": "../theme" }
+    { "path": "../theme" },
+    { "path": "../../shared" }
   ]
 }

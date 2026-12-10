@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
+    "allowImportingTsExtensions": false,
     "declaration": true,
     "declarationMap": true,
     "outDir": "dist",

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-009",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.937Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "版块标题1",
+      "selector": "div.box",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h1e0b32f3"
+    },
+    {
+      "id": "m02",
+      "label": "版块标题",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h3614229a"
+    },
+    {
+      "id": "m03",
+      "label": "版块标题",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "map",
+      "status": "draft",
+      "fingerprint": "h5e00e83e"
+    },
+    {
+      "id": "m04",
+      "label": "版块标题",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h8ca365b2"
+    },
+    {
+      "id": "m05",
+      "label": "版块标题",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h738cb2fe"
+    },
+    {
+      "id": "m06",
+      "label": "版块标题 总人数 128 男职员 100 女职员 28 版块标题 版块标题 已完",
+      "selector": "div.box:nth-of-type(7)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he231e59c"
+    }
+  ]
+}

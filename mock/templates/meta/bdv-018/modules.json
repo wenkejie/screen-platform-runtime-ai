@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-018",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.949Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "模块标题 266 今日开卡 2634 广告展示 567 广告点击 56345 卡",
+      "selector": "div.mainbox",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "hc4aab2d3"
+    }
+  ]
+}

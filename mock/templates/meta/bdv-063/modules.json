@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-063",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.038Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "运营大数据 本月销售额 230000.00 订单量 客流量 100 转换率 8%",
+      "selector": "div.t_container",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h473381e0"
+    }
+  ]
+}

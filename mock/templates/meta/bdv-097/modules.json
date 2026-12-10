@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-097",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.091Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "柱状图-各行业程序员数量 2021 2020 折线图-学习变化 饼形图-工程师年",
+      "selector": "section.mainbox",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h466b2b9c"
+    }
+  ]
+}

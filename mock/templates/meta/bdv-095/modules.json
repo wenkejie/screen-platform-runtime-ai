@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-095",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.089Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "栏目名称",
+      "selector": "div.layui-card",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h8e9d4f12"
+    },
+    {
+      "id": "m02",
+      "label": "栏目名称",
+      "selector": "div.layui-card:nth-of-type(4)",
+      "role": "map",
+      "status": "draft",
+      "fingerprint": "h742fb673"
+    },
+    {
+      "id": "m03",
+      "label": "栏目名称 本周数量 500 条 本月数量 3500 条 地图 侧栏 后台 账户 ",
+      "selector": "div.layui-card:nth-of-type(7)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h3b0780cd"
+    },
+    {
+      "id": "m04",
+      "label": "栏目名称",
+      "selector": "div.layui-card:nth-of-type(10)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hb94bd318"
+    },
+    {
+      "id": "m05",
+      "label": "栏目名称",
+      "selector": "div.layui-card:nth-of-type(13)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hb2b2e681"
+    },
+    {
+      "id": "m06",
+      "label": "栏目名称 栏目名称 数量 占比 栏目名称 30 次 栏目名称 30 次 栏目名称",
+      "selector": "div.layui-card:nth-of-type(16)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h657cf880"
+    }
+  ]
+}

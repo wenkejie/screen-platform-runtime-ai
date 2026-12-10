@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-054",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.026Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "交通警情6 求助1 无效报警2 投诉2 灾害事故1 刑事案件1 1 2 3 4 ",
+      "selector": "div.box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h3458d9a"
+    },
+    {
+      "id": "m02",
+      "label": "1 2 3 4 5",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hcf07f7b2"
+    },
+    {
+      "id": "m03",
+      "label": "今日舆情总数 54 环比 2% 本周舆情总数 54 环比 3% 本月舆情总数 4",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h20992d1a"
+    },
+    {
+      "id": "m04",
+      "label": "今日舆情总数 54 环比 2%",
+      "selector": "div.widget-inline-box:nth-of-type(4)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h1ae9c5d1"
+    },
+    {
+      "id": "m05",
+      "label": "本周舆情总数 54 环比 3%",
+      "selector": "div.widget-inline-box:nth-of-type(5)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h689f26e3"
+    },
+    {
+      "id": "m06",
+      "label": "本月舆情总数 4 环比 3%",
+      "selector": "div.widget-inline-box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h6913e6c"
+    },
+    {
+      "id": "m07",
+      "label": "今日舆情总数 54 环比 2%",
+      "selector": "div.widget-inline-box:nth-of-type(7)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h1ae9c5d1"
+    },
+    {
+      "id": "m08",
+      "label": "今年舆情总数 54 环比 2%",
+      "selector": "div.box:nth-of-type(11)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h171fdf70"
+    }
+  ]
+}

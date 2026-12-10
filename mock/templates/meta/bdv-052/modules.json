@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-052",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.023Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "违法犯罪人员分析",
+      "selector": "div.box-left",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h399f0793"
+    },
+    {
+      "id": "m02",
+      "label": "智慧社区内网比对平台 00:00:00 多云 16-22℃ 天津市和平区 NO.",
+      "selector": "div.box-center",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h19425601"
+    },
+    {
+      "id": "m03",
+      "label": "违法犯罪人员年龄分布",
+      "selector": "div.box-right",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h8f7c1aaf"
+    }
+  ]
+}

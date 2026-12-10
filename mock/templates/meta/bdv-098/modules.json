@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-098",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.092Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "订单品类占比",
+      "selector": "div.box",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hc4f414fd"
+    },
+    {
+      "id": "m02",
+      "label": "投诉排名",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h345145c0"
+    },
+    {
+      "id": "m03",
+      "label": ".box",
+      "selector": "div.box:nth-of-type(3)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h1a0c1a01"
+    },
+    {
+      "id": "m04",
+      "label": "商家订单 排名 商家名称 商品种类 消费占比 1 阿斯丹丹 服装 20% 2 阿",
+      "selector": "div.box:nth-of-type(4)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h58f718c9"
+    },
+    {
+      "id": "m05",
+      "label": "投诉热门关键",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "hf9069e68"
+    },
+    {
+      "id": "m06",
+      "label": ".box",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h1c9160ab"
+    }
+  ]
+}

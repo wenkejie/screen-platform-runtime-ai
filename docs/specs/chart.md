@@ -27,11 +27,12 @@ export interface ChartWidgetProps {
 }
 ```
 
-支持的第一阶段类型：
+支持的类型：
 
 - `line`
 - `bar`
 - `pie`
+- `map`（`chart.map`，需 `props.map`，内置 `china` / `fengqiao`）
 - `number`
 
 ## 数据映射
@@ -92,6 +93,13 @@ Chart 常见事件：
 - ScreenConfig 不保存 ECharts、Chart.js 等库的完整私有 option。
 - 可以提供受控 escape hatch，但必须命名为 `advancedOptions` 并标记风险。
 - 第一阶段优先定义平台通用 Chart 协议。
+
+### advancedOptions
+
+- 可选字段，类型为可序列化对象，由 chart-engine 与平台 option deep-merge。
+- 允许样式类覆盖：`color`、`legend`、`tooltip`、`grid`、`xAxis`/`yAxis` 样式、`series` 样式（如 `smooth`、`radius`、`itemStyle`、`label`、`areaStyle`）。
+- 禁止写入 ECharts `dataset`，以及用 `series[].data` / 类目轴 `data` 绕过 `dataSourceRef`；运行时合并后仍强制写回数据源算出的数据。
+- 风险：库私有字段可能随 ECharts 升级失效，配置应尽量回到平台通用 props。
 
 ## 状态处理
 

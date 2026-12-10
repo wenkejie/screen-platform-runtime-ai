@@ -19,3 +19,14 @@ pnpm-debug.log*
 
 .idea/
 .vscode/
+.cursor/
+.pnpm-store/
+.tmp/
+storage/uploads/
+storage/workspaces/
+storage/screenshots/
+storage/exports/
+!storage/**/.gitkeep
+
+# BigDataView HTML 资源（由 pnpm templates:import-bigdataview 生成，体积大）
+mock/templates/html/bdv-*/

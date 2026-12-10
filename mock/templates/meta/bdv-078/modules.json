@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-078",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.064Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "高锰酸盐超标警告",
+      "selector": "div.left_cage",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h24d9bf1b"
+    },
+    {
+      "id": "m02",
+      "label": "XX实时监测地图",
+      "selector": "div.center_cage",
+      "role": "map",
+      "status": "draft",
+      "fingerprint": "hf3470d"
+    },
+    {
+      "id": "m03",
+      "label": "监测设备数量： 0 0 , 1 5 2 水质监测类： 3,238 流量监测类： ",
+      "selector": "div.right_cage",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h5ae9d18f"
+    }
+  ]
+}

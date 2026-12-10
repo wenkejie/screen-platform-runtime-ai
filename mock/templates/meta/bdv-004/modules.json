@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-004",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.931Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "资源总量构成",
+      "selector": "div.container-content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hc363e012"
+    }
+  ]
+}

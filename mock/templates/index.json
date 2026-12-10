@@ -1,0 +1,2498 @@
+{
+  "items": [
+    {
+      "id": "030-book-retail-monitor",
+      "name": "全国图书零售监测数据",
+      "format": "screen",
+      "updatedAt": "2026-11-26T07:41:19.116Z",
+      "path": "030-book-retail-monitor.json",
+      "origin": "internal",
+      "description": "设计图导入流水线生成的内部 ScreenConfig（CNONIX 图书零售监测）",
+      "tags": [
+        "design-import",
+        "internal",
+        "book-retail",
+        "030"
+      ]
+    },
+    {
+      "id": "007-huimin-service-platform",
+      "name": "枫桥镇互联网+惠民服务平台",
+      "format": "screen",
+      "updatedAt": "2026-11-26T06:59:12.346Z",
+      "path": "007-huimin-service-platform.json",
+      "origin": "internal"
+    },
+    {
+      "id": "bdv-001",
+      "name": "政务服务大数据可视化监管平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-001/index.html",
+      "assetBase": "/template-assets/bdv-001/",
+      "previewUrl": "/template-assets/bdv-001/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「001 政务服务大数据可视化监管平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-001"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "001 政务服务大数据可视化监管平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-002",
+      "name": "水质情况实时监测预警系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-002/index.html",
+      "assetBase": "/template-assets/bdv-002/",
+      "previewUrl": "/template-assets/bdv-002/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「002 水质情况实时监测预警系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-002"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "002 水质情况实时监测预警系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-003",
+      "name": "酷炫智能大屏数据中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-003/index.html",
+      "assetBase": "/template-assets/bdv-003/",
+      "previewUrl": "/template-assets/bdv-003/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「003 酷炫智能大屏数据中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-003"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "003 酷炫智能大屏数据中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-004",
+      "name": "政务大数据共享交换平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-004/index.html",
+      "assetBase": "/template-assets/bdv-004/",
+      "previewUrl": "/template-assets/bdv-004/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「004 政务大数据共享交换平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-004"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "004 政务大数据共享交换平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-005",
+      "name": "可视化监控管理",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-005/index.html",
+      "assetBase": "/template-assets/bdv-005/",
+      "previewUrl": "/template-assets/bdv-005/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「005 可视化监控管理」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-005"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "005 可视化监控管理"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-006",
+      "name": "全国疫情实时监控",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-006/index.html",
+      "assetBase": "/template-assets/bdv-006/",
+      "previewUrl": "/template-assets/bdv-006/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「006 全国疫情实时监控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-006"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "006 全国疫情实时监控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-007",
+      "name": "惠民服务平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-007/index.html",
+      "assetBase": "/template-assets/bdv-007/",
+      "previewUrl": "/template-assets/bdv-007/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「007 惠民服务平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-007"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "007 惠民服务平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-008",
+      "name": "兰州智慧消防大数据平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-008/index.html",
+      "assetBase": "/template-assets/bdv-008/",
+      "previewUrl": "/template-assets/bdv-008/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「008 兰州智慧消防大数据平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-008"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "008 兰州智慧消防大数据平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-009",
+      "name": "某公司大数据监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-009/index.html",
+      "assetBase": "/template-assets/bdv-009/",
+      "previewUrl": "/template-assets/bdv-009/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「009 某公司大数据监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-009"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "009 某公司大数据监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-010",
+      "name": "双数智慧公卫-传染病督导平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-010/index.html",
+      "assetBase": "/template-assets/bdv-010/",
+      "previewUrl": "/template-assets/bdv-010/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「010 双数智慧公卫-传染病督导平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-010"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "010 双数智慧公卫-传染病督导平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-011",
+      "name": "大数据可视化系统数据分析通用模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-011/index.html",
+      "assetBase": "/template-assets/bdv-011/",
+      "previewUrl": "/template-assets/bdv-011/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「011 大数据可视化系统数据分析通用模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-011"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "011 大数据可视化系统数据分析通用模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-012",
+      "name": "某公司大数据展示模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-012/index.html",
+      "assetBase": "/template-assets/bdv-012/",
+      "previewUrl": "/template-assets/bdv-012/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「012 某公司大数据展示模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-012"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "012 某公司大数据展示模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-013",
+      "name": "某公司大数据展示模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-013/index.html",
+      "assetBase": "/template-assets/bdv-013/",
+      "previewUrl": "/template-assets/bdv-013/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「013 某公司大数据展示模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-013"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "013 某公司大数据展示模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-014",
+      "name": "时实客流量监控中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-014/index.html",
+      "assetBase": "/template-assets/bdv-014/",
+      "previewUrl": "/template-assets/bdv-014/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「014 时实客流量监控中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-014"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "014 时实客流量监控中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-015",
+      "name": "广西矿产资源大数据监管平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-015/index.html",
+      "assetBase": "/template-assets/bdv-015/",
+      "previewUrl": "/template-assets/bdv-015/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「015 广西矿产资源大数据监管平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-015"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "015 广西矿产资源大数据监管平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-016",
+      "name": "广西矿产资源大数据监管平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-016/index.html",
+      "assetBase": "/template-assets/bdv-016/",
+      "previewUrl": "/template-assets/bdv-016/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「016 广西矿产资源大数据监管平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-016"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "016 广西矿产资源大数据监管平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-017",
+      "name": "大数据可视化通用素材",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-017/index.html",
+      "assetBase": "/template-assets/bdv-017/",
+      "previewUrl": "/template-assets/bdv-017/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「017 大数据可视化通用素材」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-017"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "017 大数据可视化通用素材"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-018",
+      "name": "大数据可视化系统数据分析通用模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-018/index.html",
+      "assetBase": "/template-assets/bdv-018/",
+      "previewUrl": "/template-assets/bdv-018/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「018 大数据可视化系统数据分析通用模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-018"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "018 大数据可视化系统数据分析通用模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-019",
+      "name": "大数据可视化系统数据分析通用模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-019/index.html",
+      "assetBase": "/template-assets/bdv-019/",
+      "previewUrl": "/template-assets/bdv-019/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「019 大数据可视化系统数据分析通用模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-019"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "019 大数据可视化系统数据分析通用模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-020",
+      "name": "大数据通用模版大标题样式",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-020/index.html",
+      "assetBase": "/template-assets/bdv-020/",
+      "previewUrl": "/template-assets/bdv-020/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「020 大数据通用模版大标题样式」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-020"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "020 大数据通用模版大标题样式"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-021",
+      "name": "大数据通用模版",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-021/index.html",
+      "assetBase": "/template-assets/bdv-021/",
+      "previewUrl": "/template-assets/bdv-021/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「021 大数据通用模版」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-021"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "021 大数据通用模版"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-022",
+      "name": "全息档案平台中心",
+      "format": "html",
+      "entry": "html/index.html",
+      "path": "html/bdv-022/html/index.html",
+      "assetBase": "/template-assets/bdv-022/",
+      "previewUrl": "/template-assets/bdv-022/html/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「022 全息档案平台中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-022"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "022 全息档案平台中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-023",
+      "name": "医院大数据展示",
+      "format": "html",
+      "entry": "views/index.html",
+      "path": "html/bdv-023/views/index.html",
+      "assetBase": "/template-assets/bdv-023/",
+      "previewUrl": "/template-assets/bdv-023/views/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「023 医院大数据展示」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-023"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "023 医院大数据展示"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-024",
+      "name": "智慧社区内网比对平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-024/index.html",
+      "assetBase": "/template-assets/bdv-024/",
+      "previewUrl": "/template-assets/bdv-024/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「024 智慧社区内网比对平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-024"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "024 智慧社区内网比对平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-025",
+      "name": "大数据可视化展板通用模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-025/index.html",
+      "assetBase": "/template-assets/bdv-025/",
+      "previewUrl": "/template-assets/bdv-025/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「025 大数据可视化展板通用模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-025"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "025 大数据可视化展板通用模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-026",
+      "name": "设备环境监测平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-026/index.html",
+      "assetBase": "/template-assets/bdv-026/",
+      "previewUrl": "/template-assets/bdv-026/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「026 设备环境监测平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-026"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "026 设备环境监测平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-027",
+      "name": "全国消费者情况看板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-027/index.html",
+      "assetBase": "/template-assets/bdv-027/",
+      "previewUrl": "/template-assets/bdv-027/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「027 全国消费者情况看板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-027"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "027 全国消费者情况看板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-028",
+      "name": "移动能耗管理平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-028/index.html",
+      "assetBase": "/template-assets/bdv-028/",
+      "previewUrl": "/template-assets/bdv-028/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「028 移动能耗管理平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-028"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "028 移动能耗管理平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-029",
+      "name": "南方软件视频平台大屏中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-029/index.html",
+      "assetBase": "/template-assets/bdv-029/",
+      "previewUrl": "/template-assets/bdv-029/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「029 南方软件视频平台大屏中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-029"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "029 南方软件视频平台大屏中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-030",
+      "name": "全国图书零售检测中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-030/index.html",
+      "assetBase": "/template-assets/bdv-030/",
+      "previewUrl": "/template-assets/bdv-030/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「030 全国图书零售检测中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-030"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "030 全国图书零售检测中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-031",
+      "name": "数据可视化大屏展示系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-031/index.html",
+      "assetBase": "/template-assets/bdv-031/",
+      "previewUrl": "/template-assets/bdv-031/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「031 数据可视化大屏展示系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-031"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "031 数据可视化大屏展示系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-032",
+      "name": "物流云数据看板平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-032/index.html",
+      "assetBase": "/template-assets/bdv-032/",
+      "previewUrl": "/template-assets/bdv-032/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「032 物流云数据看板平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-032"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "032 物流云数据看板平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-033",
+      "name": "数据可视化页面设计",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-033/index.html",
+      "assetBase": "/template-assets/bdv-033/",
+      "previewUrl": "/template-assets/bdv-033/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「033 数据可视化页面设计」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-033"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "033 数据可视化页面设计"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-034",
+      "name": "晋城高速综合管控大数据",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-034/index.html",
+      "assetBase": "/template-assets/bdv-034/",
+      "previewUrl": "/template-assets/bdv-034/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「034 晋城高速综合管控大数据」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-034"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "034 晋城高速综合管控大数据"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-035",
+      "name": "视频监控前后台通用模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-035/index.html",
+      "assetBase": "/template-assets/bdv-035/",
+      "previewUrl": "/template-assets/bdv-035/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「035 视频监控前后台通用模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-035"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "035 视频监控前后台通用模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-036",
+      "name": "门店销售监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-036/index.html",
+      "assetBase": "/template-assets/bdv-036/",
+      "previewUrl": "/template-assets/bdv-036/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「036 门店销售监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-036"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "036 门店销售监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-037",
+      "name": "建筑智慧工地管控",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-037/index.html",
+      "assetBase": "/template-assets/bdv-037/",
+      "previewUrl": "/template-assets/bdv-037/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「037 建筑智慧工地管控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-037"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "037 建筑智慧工地管控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-038",
+      "name": "无线网络大数据平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-038/index.html",
+      "assetBase": "/template-assets/bdv-038/",
+      "previewUrl": "/template-assets/bdv-038/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「038 无线网络大数据平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-038"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "038 无线网络大数据平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-039",
+      "name": "湖南省大数据可视化平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-039/index.html",
+      "assetBase": "/template-assets/bdv-039/",
+      "previewUrl": "/template-assets/bdv-039/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「039 湖南省大数据可视化平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-039"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "039 湖南省大数据可视化平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-040",
+      "name": "Echart图例使用",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-040/index.html",
+      "assetBase": "/template-assets/bdv-040/",
+      "previewUrl": "/template-assets/bdv-040/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「040 Echart图例使用」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-040"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "040 Echart图例使用"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-041",
+      "name": "智慧物流服务中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-041/index.html",
+      "assetBase": "/template-assets/bdv-041/",
+      "previewUrl": "/template-assets/bdv-041/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「041 智慧物流服务中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-041"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "041 智慧物流服务中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-042",
+      "name": "大数据分析系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-042/index.html",
+      "assetBase": "/template-assets/bdv-042/",
+      "previewUrl": "/template-assets/bdv-042/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「042 大数据分析系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-042"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "042 大数据分析系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-043",
+      "name": "网络当天实时发稿量",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-043/index.html",
+      "assetBase": "/template-assets/bdv-043/",
+      "previewUrl": "/template-assets/bdv-043/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「043 网络当天实时发稿量」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-043"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "043 网络当天实时发稿量"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-044",
+      "name": "车联网平台数据概览",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-044/index.html",
+      "assetBase": "/template-assets/bdv-044/",
+      "previewUrl": "/template-assets/bdv-044/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「044 车联网平台数据概览」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-044"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "044 车联网平台数据概览"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-045",
+      "name": "信用风险定位系统(银行版)",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-045/index.html",
+      "assetBase": "/template-assets/bdv-045/",
+      "previewUrl": "/template-assets/bdv-045/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「045 信用风险定位系统(银行版)」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-045"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "045 信用风险定位系统(银行版)"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-046",
+      "name": "作战指挥室",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-046/index.html",
+      "assetBase": "/template-assets/bdv-046/",
+      "previewUrl": "/template-assets/bdv-046/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「046 作战指挥室」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-046"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "046 作战指挥室"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-047",
+      "name": "公司名称大数据可视化平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-047/index.html",
+      "assetBase": "/template-assets/bdv-047/",
+      "previewUrl": "/template-assets/bdv-047/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「047 公司名称大数据可视化平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-047"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "047 公司名称大数据可视化平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-048",
+      "name": "大数据可视化展板通用模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-048/index.html",
+      "assetBase": "/template-assets/bdv-048/",
+      "previewUrl": "/template-assets/bdv-048/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「048 大数据可视化展板通用模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-048"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "048 大数据可视化展板通用模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-049",
+      "name": "工厂信息监控台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-049/index.html",
+      "assetBase": "/template-assets/bdv-049/",
+      "previewUrl": "/template-assets/bdv-049/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「049 工厂信息监控台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-049"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "049 工厂信息监控台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-050",
+      "name": "大数据可视化展示平台通用模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-050/index.html",
+      "assetBase": "/template-assets/bdv-050/",
+      "previewUrl": "/template-assets/bdv-050/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「050 大数据可视化展示平台通用模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-050"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "050 大数据可视化展示平台通用模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-051",
+      "name": "通用大数据可视化展示平台模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-051/index.html",
+      "assetBase": "/template-assets/bdv-051/",
+      "previewUrl": "/template-assets/bdv-051/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「051 通用大数据可视化展示平台模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-051"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "051 通用大数据可视化展示平台模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-052",
+      "name": "智慧社区内网比对平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-052/index.html",
+      "assetBase": "/template-assets/bdv-052/",
+      "previewUrl": "/template-assets/bdv-052/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「052 智慧社区内网比对平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-052"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "052 智慧社区内网比对平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-053",
+      "name": "通用大数据可视化展示平台模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-053/index.html",
+      "assetBase": "/template-assets/bdv-053/",
+      "previewUrl": "/template-assets/bdv-053/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「053 通用大数据可视化展示平台模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-053"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "053 通用大数据可视化展示平台模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-054",
+      "name": "公安大数据监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-054/index.html",
+      "assetBase": "/template-assets/bdv-054/",
+      "previewUrl": "/template-assets/bdv-054/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「054 公安大数据监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-054"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "054 公安大数据监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-055",
+      "name": "物流大数据服务平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-055/index.html",
+      "assetBase": "/template-assets/bdv-055/",
+      "previewUrl": "/template-assets/bdv-055/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「055 物流大数据服务平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-055"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "055 物流大数据服务平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-056",
+      "name": "大数据统计展示大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-056/index.html",
+      "assetBase": "/template-assets/bdv-056/",
+      "previewUrl": "/template-assets/bdv-056/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「056 大数据统计展示大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-056"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "056 大数据统计展示大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-057",
+      "name": "大屏数据统计",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-057/index.html",
+      "assetBase": "/template-assets/bdv-057/",
+      "previewUrl": "/template-assets/bdv-057/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「057 大屏数据统计」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-057"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "057 大屏数据统计"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-058",
+      "name": "大屏数据智慧中心统计",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-058/index.html",
+      "assetBase": "/template-assets/bdv-058/",
+      "previewUrl": "/template-assets/bdv-058/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「058 大屏数据智慧中心统计」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-058"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "058 大屏数据智慧中心统计"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-059",
+      "name": "物联网平台数据统计",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-059/index.html",
+      "assetBase": "/template-assets/bdv-059/",
+      "previewUrl": "/template-assets/bdv-059/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「059 物联网平台数据统计」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-059"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "059 物联网平台数据统计"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-060",
+      "name": "广西电子商务公共服务平台大数据中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-060/index.html",
+      "assetBase": "/template-assets/bdv-060/",
+      "previewUrl": "/template-assets/bdv-060/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「060 广西电子商务公共服务平台大数据中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-060"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "060 广西电子商务公共服务平台大数据中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-061",
+      "name": "智慧小区大数据分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-061/index.html",
+      "assetBase": "/template-assets/bdv-061/",
+      "previewUrl": "/template-assets/bdv-061/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「061 智慧小区大数据分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-061"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "061 智慧小区大数据分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-062",
+      "name": "数据概览演示案例",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-062/index.html",
+      "assetBase": "/template-assets/bdv-062/",
+      "previewUrl": "/template-assets/bdv-062/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「062 数据概览演示案例」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-062"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "062 数据概览演示案例"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-063",
+      "name": "商品运营大数据",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-063/index.html",
+      "assetBase": "/template-assets/bdv-063/",
+      "previewUrl": "/template-assets/bdv-063/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「063 商品运营大数据」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-063"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "063 商品运营大数据"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-064",
+      "name": "设备环境监测平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-064/index.html",
+      "assetBase": "/template-assets/bdv-064/",
+      "previewUrl": "/template-assets/bdv-064/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「064 设备环境监测平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-064"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "064 设备环境监测平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-065",
+      "name": "游戏可视化大数据用户案例",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-065/index.html",
+      "assetBase": "/template-assets/bdv-065/",
+      "previewUrl": "/template-assets/bdv-065/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「065 游戏可视化大数据用户案例」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-065"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "065 游戏可视化大数据用户案例"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-066",
+      "name": "系统架构可视化监控",
+      "format": "html",
+      "entry": "view/index.html",
+      "path": "html/bdv-066/view/index.html",
+      "assetBase": "/template-assets/bdv-066/",
+      "previewUrl": "/template-assets/bdv-066/view/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「066 系统架构可视化监控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-066"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "066 系统架构可视化监控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-067",
+      "name": "xx区智慧旅游综合服务平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-067/index.html",
+      "assetBase": "/template-assets/bdv-067/",
+      "previewUrl": "/template-assets/bdv-067/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「067 xx区智慧旅游综合服务平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-067"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "067 xx区智慧旅游综合服务平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-068",
+      "name": "中国电信厅店营业效能分析",
+      "format": "html",
+      "entry": "page/index.html",
+      "path": "html/bdv-068/page/index.html",
+      "assetBase": "/template-assets/bdv-068/",
+      "previewUrl": "/template-assets/bdv-068/page/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「068 中国电信厅店营业效能分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-068"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "068 中国电信厅店营业效能分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-069",
+      "name": "智能看板新中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-069/index.html",
+      "assetBase": "/template-assets/bdv-069/",
+      "previewUrl": "/template-assets/bdv-069/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「069 智能看板新中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-069"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "069 智能看板新中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-070",
+      "name": "翼兴消防监控",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-070/index.html",
+      "assetBase": "/template-assets/bdv-070/",
+      "previewUrl": "/template-assets/bdv-070/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「070 翼兴消防监控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-070"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "070 翼兴消防监控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-071",
+      "name": "市突发预警平台实时监控",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-071/index.html",
+      "assetBase": "/template-assets/bdv-071/",
+      "previewUrl": "/template-assets/bdv-071/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「071 市突发预警平台实时监控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-071"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "071 市突发预警平台实时监控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-072",
+      "name": "大连市突发预警实时监控",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-072/index.html",
+      "assetBase": "/template-assets/bdv-072/",
+      "previewUrl": "/template-assets/bdv-072/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「072 大连市突发预警实时监控」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-072"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "072 大连市突发预警实时监控"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-073",
+      "name": "观测站综合监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-073/index.html",
+      "assetBase": "/template-assets/bdv-073/",
+      "previewUrl": "/template-assets/bdv-073/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「073 观测站综合监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-073"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "073 观测站综合监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-074",
+      "name": "酒机运行状态",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-074/index.html",
+      "assetBase": "/template-assets/bdv-074/",
+      "previewUrl": "/template-assets/bdv-074/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「074 酒机运行状态」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-074"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "074 酒机运行状态"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-075",
+      "name": "数据可视化展示",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-075/index.html",
+      "assetBase": "/template-assets/bdv-075/",
+      "previewUrl": "/template-assets/bdv-075/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「075 数据可视化展示」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-075"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "075 数据可视化展示"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-076",
+      "name": "交管大数据人脸识别系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-076/index.html",
+      "assetBase": "/template-assets/bdv-076/",
+      "previewUrl": "/template-assets/bdv-076/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「076 交管大数据人脸识别系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-076"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "076 交管大数据人脸识别系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-078",
+      "name": "河长制大数据显示平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-078/index.html",
+      "assetBase": "/template-assets/bdv-078/",
+      "previewUrl": "/template-assets/bdv-078/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「078 河长制大数据显示平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-078"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "078 河长制大数据显示平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-079",
+      "name": "保税区A仓监控中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-079/index.html",
+      "assetBase": "/template-assets/bdv-079/",
+      "previewUrl": "/template-assets/bdv-079/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「079 保税区A仓监控中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-079"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "079 保税区A仓监控中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-080",
+      "name": "北斗车联网大数据平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-080/index.html",
+      "assetBase": "/template-assets/bdv-080/",
+      "previewUrl": "/template-assets/bdv-080/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「080 北斗车联网大数据平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-080"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "080 北斗车联网大数据平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-081",
+      "name": "北京市执法信息平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-081/index.html",
+      "assetBase": "/template-assets/bdv-081/",
+      "previewUrl": "/template-assets/bdv-081/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「081 北京市执法信息平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-081"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "081 北京市执法信息平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-082",
+      "name": "南方草木商品交易[超级大屏]",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-082/index.html",
+      "assetBase": "/template-assets/bdv-082/",
+      "previewUrl": "/template-assets/bdv-082/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「082 南方草木商品交易[超级大屏]」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-082"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "082 南方草木商品交易[超级大屏]"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-083",
+      "name": "兴福公安综合监管大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-083/index.html",
+      "assetBase": "/template-assets/bdv-083/",
+      "previewUrl": "/template-assets/bdv-083/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「083 兴福公安综合监管大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-083"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "083 兴福公安综合监管大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-084",
+      "name": "压力容器大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-084/index.html",
+      "assetBase": "/template-assets/bdv-084/",
+      "previewUrl": "/template-assets/bdv-084/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「084 压力容器大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-084"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "084 压力容器大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-085",
+      "name": "车辆综合管控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-085/index.html",
+      "assetBase": "/template-assets/bdv-085/",
+      "previewUrl": "/template-assets/bdv-085/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「085 车辆综合管控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-085"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "085 车辆综合管控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-086",
+      "name": "物流大数据展示系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-086/index.html",
+      "assetBase": "/template-assets/bdv-086/",
+      "previewUrl": "/template-assets/bdv-086/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「086 物流大数据展示系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-086"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "086 物流大数据展示系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-087",
+      "name": "农业产业大数据指挥仓系统",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-087/index.html",
+      "assetBase": "/template-assets/bdv-087/",
+      "previewUrl": "/template-assets/bdv-087/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「087 农业产业大数据指挥仓系统」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-087"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "087 农业产业大数据指挥仓系统"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-088",
+      "name": "HTML大数据综合分析平台模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-088/index.html",
+      "assetBase": "/template-assets/bdv-088/",
+      "previewUrl": "/template-assets/bdv-088/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「088 HTML大数据综合分析平台模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-088"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "088 HTML大数据综合分析平台模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-089",
+      "name": "警务综合监控管理平台HTML模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-089/index.html",
+      "assetBase": "/template-assets/bdv-089/",
+      "previewUrl": "/template-assets/bdv-089/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「089 警务综合监控管理平台HTML模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-089"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "089 警务综合监控管理平台HTML模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-090",
+      "name": "企业营收大数据统计可视化大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-090/index.html",
+      "assetBase": "/template-assets/bdv-090/",
+      "previewUrl": "/template-assets/bdv-090/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「090 企业营收大数据统计可视化大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-090"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "090 企业营收大数据统计可视化大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-091",
+      "name": "ECharts扩展示例自定义视图",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-091/index.html",
+      "assetBase": "/template-assets/bdv-091/",
+      "previewUrl": "/template-assets/bdv-091/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「091 ECharts扩展示例自定义视图」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-091"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "091 ECharts扩展示例自定义视图"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-092",
+      "name": "酷炫大屏数据可视化模板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-092/index.html",
+      "assetBase": "/template-assets/bdv-092/",
+      "previewUrl": "/template-assets/bdv-092/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「092 酷炫大屏数据可视化模板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-092"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "092 酷炫大屏数据可视化模板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-093",
+      "name": "办税渠道运行状态大数据监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-093/index.html",
+      "assetBase": "/template-assets/bdv-093/",
+      "previewUrl": "/template-assets/bdv-093/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「093 办税渠道运行状态大数据监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-093"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "093 办税渠道运行状态大数据监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-094",
+      "name": "大数据统计展示大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-094/index.html",
+      "assetBase": "/template-assets/bdv-094/",
+      "previewUrl": "/template-assets/bdv-094/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「094 大数据统计展示大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-094"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "094 大数据统计展示大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-095",
+      "name": "交通大数据展示平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-095/index.html",
+      "assetBase": "/template-assets/bdv-095/",
+      "previewUrl": "/template-assets/bdv-095/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「095 交通大数据展示平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-095"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "095 交通大数据展示平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-096",
+      "name": "智慧农业大数据展示",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-096/index.html",
+      "assetBase": "/template-assets/bdv-096/",
+      "previewUrl": "/template-assets/bdv-096/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「096 智慧农业大数据展示」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-096"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "096 智慧农业大数据展示"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-097",
+      "name": "程序员数据可视化大屏展示",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-097/index.html",
+      "assetBase": "/template-assets/bdv-097/",
+      "previewUrl": "/template-assets/bdv-097/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「097 程序员数据可视化大屏展示」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-097"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "097 程序员数据可视化大屏展示"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-098",
+      "name": "销售大数据分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-098/index.html",
+      "assetBase": "/template-assets/bdv-098/",
+      "previewUrl": "/template-assets/bdv-098/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「098 销售大数据分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-098"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "098 销售大数据分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-099",
+      "name": "英雄联盟LPL比赛数据可视化",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-099/index.html",
+      "assetBase": "/template-assets/bdv-099/",
+      "previewUrl": "/template-assets/bdv-099/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「099 英雄联盟LPL比赛数据可视化」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-099"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "099 英雄联盟LPL比赛数据可视化"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-100",
+      "name": "新型冠状肺炎实时监测大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-100/index.html",
+      "assetBase": "/template-assets/bdv-100/",
+      "previewUrl": "/template-assets/bdv-100/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「100 新型冠状肺炎实时监测大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-100"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "100 新型冠状肺炎实时监测大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-101",
+      "name": "校情数据综合分析平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-101/index.html",
+      "assetBase": "/template-assets/bdv-101/",
+      "previewUrl": "/template-assets/bdv-101/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「101 校情数据综合分析平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-101"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "101 校情数据综合分析平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-102",
+      "name": "人口增长对经济影响可视化分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-102/index.html",
+      "assetBase": "/template-assets/bdv-102/",
+      "previewUrl": "/template-assets/bdv-102/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「102 人口增长对经济影响可视化分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-102"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "102 人口增长对经济影响可视化分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-103",
+      "name": "人口增长对医疗影响可视化分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-103/index.html",
+      "assetBase": "/template-assets/bdv-103/",
+      "previewUrl": "/template-assets/bdv-103/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「103 人口增长对医疗影响可视化分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-103"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "103 人口增长对医疗影响可视化分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-104",
+      "name": "人口增长对社会影响可视化分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-104/index.html",
+      "assetBase": "/template-assets/bdv-104/",
+      "previewUrl": "/template-assets/bdv-104/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「104 人口增长对社会影响可视化分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-104"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "104 人口增长对社会影响可视化分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-105",
+      "name": "人口增长对国家发展可视化分析",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-105/index.html",
+      "assetBase": "/template-assets/bdv-105/",
+      "previewUrl": "/template-assets/bdv-105/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「105 人口增长对国家发展可视化分析」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-105"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "105 人口增长对国家发展可视化分析"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-106",
+      "name": "黄山茶园大数据平台指挥舱",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-106/index.html",
+      "assetBase": "/template-assets/bdv-106/",
+      "previewUrl": "/template-assets/bdv-106/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「106 黄山茶园大数据平台指挥舱」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-106"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "106 黄山茶园大数据平台指挥舱"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-107",
+      "name": "上海XX大学迎新实时大数据看板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-107/index.html",
+      "assetBase": "/template-assets/bdv-107/",
+      "previewUrl": "/template-assets/bdv-107/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「107 上海XX大学迎新实时大数据看板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-107"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "107 上海XX大学迎新实时大数据看板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-108",
+      "name": "银行数据可视化",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-108/index.html",
+      "assetBase": "/template-assets/bdv-108/",
+      "previewUrl": "/template-assets/bdv-108/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「108 银行数据可视化」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-108"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "108 银行数据可视化"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-109",
+      "name": "嘉定区区办税监控平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-109/index.html",
+      "assetBase": "/template-assets/bdv-109/",
+      "previewUrl": "/template-assets/bdv-109/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「109 嘉定区区办税监控平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-109"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "109 嘉定区区办税监控平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-110",
+      "name": "崇明观测站",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-110/index.html",
+      "assetBase": "/template-assets/bdv-110/",
+      "previewUrl": "/template-assets/bdv-110/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「110 崇明观测站」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-110"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "110 崇明观测站"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-111",
+      "name": "智慧消防大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-111/index.html",
+      "assetBase": "/template-assets/bdv-111/",
+      "previewUrl": "/template-assets/bdv-111/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「111 智慧消防大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-111"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "111 智慧消防大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-112",
+      "name": "茶叶种植大数据溯源平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-112/index.html",
+      "assetBase": "/template-assets/bdv-112/",
+      "previewUrl": "/template-assets/bdv-112/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「112 茶叶种植大数据溯源平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-112"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "112 茶叶种植大数据溯源平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-113",
+      "name": "白茶种植大数据溯源平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-113/index.html",
+      "assetBase": "/template-assets/bdv-113/",
+      "previewUrl": "/template-assets/bdv-113/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「113 白茶种植大数据溯源平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-113"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "113 白茶种植大数据溯源平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-114",
+      "name": "HELLO共享单车运营管理平台",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-114/index.html",
+      "assetBase": "/template-assets/bdv-114/",
+      "previewUrl": "/template-assets/bdv-114/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「114 HELLO共享单车运营管理平台」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-114"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "114 HELLO共享单车运营管理平台"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-115",
+      "name": "新能源汽车数量统计大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-115/index.html",
+      "assetBase": "/template-assets/bdv-115/",
+      "previewUrl": "/template-assets/bdv-115/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「115 新能源汽车数量统计大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-115"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "115 新能源汽车数量统计大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-116",
+      "name": "学生综合成绩评价系统大屏",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-116/index.html",
+      "assetBase": "/template-assets/bdv-116/",
+      "previewUrl": "/template-assets/bdv-116/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「116 学生综合成绩评价系统大屏」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-116"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "116 学生综合成绩评价系统大屏"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-117",
+      "name": "上海市图书馆大屏看板",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-117/index.html",
+      "assetBase": "/template-assets/bdv-117/",
+      "previewUrl": "/template-assets/bdv-117/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「117 上海市图书馆大屏看板」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-117"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "117 上海市图书馆大屏看板"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "bdv-118",
+      "name": "旅游智慧中心",
+      "format": "html",
+      "entry": "index.html",
+      "path": "html/bdv-118/index.html",
+      "assetBase": "/template-assets/bdv-118/",
+      "previewUrl": "/template-assets/bdv-118/index.html",
+      "description": "BigDataView 原版 HTML/JS/CSS 模版「118 旅游智慧中心」。预览与套用均加载同源静态资源。",
+      "tags": [
+        "bigdataview",
+        "html",
+        "bdv-118"
+      ],
+      "updatedAt": "2026-11-24T09:26:15.957Z",
+      "source": {
+        "project": "iGaoWei/BigDataView",
+        "folder": "118 旅游智慧中心"
+      },
+      "origin": "external"
+    },
+    {
+      "id": "operations-overview",
+      "name": "运营总览测试1",
+      "updatedAt": "2026-11-24T08:44:05.368Z",
+      "path": "operations-overview.json",
+      "origin": "internal"
+    },
+    {
+      "id": "operations-overview123",
+      "name": "运营总览测试123",
+      "updatedAt": "2026-11-24T08:46:28.150Z",
+      "path": "operations-overview123.json",
+      "origin": "internal"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-044",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.015Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "实时统计 车辆总数(辆) 12,457 当前在线数(辆) 12,457 今日活跃",
+      "selector": "div.data",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hd5fda960"
+    }
+  ]
+}

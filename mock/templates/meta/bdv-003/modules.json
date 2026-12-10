@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-003",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.929Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "智能大屏数据中心",
+      "selector": "div.bg",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h9a8bfdc8"
+    }
+  ]
+}

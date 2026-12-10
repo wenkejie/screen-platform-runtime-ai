@@ -11,6 +11,27 @@ pnpm install
 pnpm --filter @screen-platform/runtime typecheck
 ```
 
+## 数据源策略
+
+运行时通过 `VITE_HOME_DASHBOARD_DATA_SOURCE` 控制首页与分屏数据来源。
+
+```text
+mock: 使用本地 mock 响应，适合本地开发。
+api: 请求真实接口，适合构建后的部署产物。
+```
+
+默认配置：
+
+- `pnpm --filter @screen-platform/runtime dev` 使用 `.env.development`，数据源为 `mock`
+- `build:web` / `build:embed` / `build:file-open` / `build:standalone` 数据源为 `api`
+
+真实接口地址通过 `VITE_HOME_DASHBOARD_ENDPOINT` 控制。本地开发若临时需要联调真实后端，可以把 `.env.development` 改为：
+
+```bash
+VITE_HOME_DASHBOARD_DATA_SOURCE=api
+VITE_HOME_DASHBOARD_ENDPOINT=/rest/large-screen/home
+```
+
 ## 1. Web 静态站点
 
 适合 Nginx、Apache、对象存储静态站点。

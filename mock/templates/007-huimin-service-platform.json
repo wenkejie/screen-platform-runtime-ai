@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "007-huimin-service-platform",
+  "name": "枫桥镇互联网+惠民服务平台",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "fit",
+    "background": {
+      "color": "#060d21",
+      "image": "/screen-assets/007/bac-clean.png"
+    }
+  },
+  "theme": {
+    "id": "huimin-cyber-dark",
+    "tokens": {
+      "color.background": "#060d21",
+      "color.text": "#e8f4ff",
+      "color.accent": "#43ceff",
+      "color.panel": "#0d2a5c",
+      "color.kpiHero": "#f0bd54",
+      "image.panel.frame": "/screen-assets/007/k_3.png",
+      "image.panel.sos": "/screen-assets/007/k_2.png",
+      "image.panel.table": "/screen-assets/007/k_3.png",
+      "image.panel.calls": "/screen-assets/007/k_4.png"
+    }
+  },
+  "dataSources": [
+    {
+      "id": "service-items",
+      "type": "static",
+      "name": "服务内容",
+      "options": {
+        "data": [
+          { "label": "打扫卫生", "value": 1, "unit": "" },
+          { "label": "水电维修", "value": 1, "unit": "" },
+          { "label": "家电维修", "value": 1, "unit": "" },
+          { "label": "爱心陪伴", "value": 1, "unit": "" },
+          { "label": "量血压服务", "value": 1, "unit": "" },
+          { "label": "缝补衣服", "value": 1, "unit": "" },
+          { "label": "服务咨询", "value": 1, "unit": "" },
+          { "label": "修剪指甲", "value": 1, "unit": "" },
+          { "label": "其它服务", "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "id": "order-table",
+      "type": "static",
+      "name": "服务订单情况",
+      "options": {
+        "data": [
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" },
+          { "time": "2018/12/11 12:01", "name": "杨久量", "task": "上门理发", "org": "义工联合会", "state": "已上线" }
+        ]
+      }
+    },
+    {
+      "id": "village-calls",
+      "type": "static",
+      "name": "各村呼入分布",
+      "options": {
+        "data": [
+          { "village": "阳春村", "count": 2 },
+          { "village": "枫源村", "count": 3 },
+          { "village": "乐桥村", "count": 1 },
+          { "village": "新择湖村", "count": 1 },
+          { "village": "西奕村", "count": 1 },
+          { "village": "洄村", "count": 1 },
+          { "village": "海角村", "count": 2 },
+          { "village": "枫一村", "count": 1 },
+          { "village": "永宁村", "count": 2 },
+          { "village": "永安新村", "count": 1 },
+          { "village": "钟山村", "count": 2 },
+          { "village": "陈家村", "count": 1 },
+          { "village": "天竺社区", "count": 3 },
+          { "village": "百树社区", "count": 2 },
+          { "village": "齐东村", "count": 1 },
+          { "village": "全堂村", "count": 1 },
+          { "village": "乐山村", "count": 4 },
+          { "village": "新东坞村", "count": 1 },
+          { "village": "大溪村", "count": 2 },
+          { "village": "西联村", "count": 2 },
+          { "village": "马岭村", "count": 1 },
+          { "village": "大干溪村", "count": 1 },
+          { "village": "梅苑村", "count": 2 },
+          { "village": "先进村", "count": 1 },
+          { "village": "楼家村", "count": 1 },
+          { "village": "魏廉村", "count": 1 },
+          { "village": "霞朗桥村", "count": 1 },
+          { "village": "杜黄新村", "count": 1 },
+          { "village": "三江村", "count": 2 },
+          { "village": "屠家坞村", "count": 1 },
+          { "village": "东三新村", "count": 1 }
+        ]
+      }
+    },
+    {
+      "id": "sos-kpi",
+      "type": "static",
+      "name": "呼救及服务情况",
+      "options": {
+        "data": [
+          { "label": "惠民服务订单数", "value": 80, "unit": "单" },
+          { "label": "当前呼入总量", "value": 3450, "unit": "单" }
+        ]
+      }
+    },
+    {
+      "id": "call-source",
+      "type": "static",
+      "name": "电话呼入来源",
+      "options": {
+        "data": [
+          { "name": "直接访问", "value": 335 },
+          { "name": "邮件营销", "value": 310 },
+          { "name": "联盟广告", "value": 234 },
+          { "name": "视频广告", "value": 135 },
+          { "name": "搜索引擎", "value": 1548 }
+        ]
+      }
+    },
+    {
+      "id": "call-trend",
+      "type": "static",
+      "name": "电话呼入趋势",
+      "options": {
+        "data": [
+          { "day": "周一", "value": 820 },
+          { "day": "周二", "value": 932 },
+          { "day": "周三", "value": 901 },
+          { "day": "周四", "value": 934 },
+          { "day": "周五", "value": 1290 },
+          { "day": "周六", "value": 1330 },
+          { "day": "周日", "value": 1320 }
+        ]
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "title",
+      "type": "builtin.text",
+      "name": "大屏标题",
+      "layout": { "x": 360, "y": 8, "width": 1200, "height": 56, "zIndex": 3 },
+      "props": {
+        "content": "枫桥镇互联网+惠民服务平台",
+        "align": "center",
+        "size": "xl",
+        "tone": "title"
+      }
+    },
+    {
+      "id": "datetime",
+      "type": "builtin.text",
+      "name": "时间天气",
+      "layout": { "x": 1420, "y": 14, "width": 460, "height": 40, "zIndex": 4 },
+      "props": {
+        "content": "2018年6月28日  晴  12:30",
+        "align": "right",
+        "size": "md",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "section-01-title",
+      "type": "builtin.text",
+      "name": "服务内容标题",
+      "layout": { "x": 48, "y": 104, "width": 280, "height": 36, "zIndex": 5 },
+      "props": {
+        "content": "服务内容",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "section-01-sub",
+      "type": "builtin.text",
+      "name": "服务内容英文",
+      "layout": { "x": 48, "y": 136, "width": 280, "height": 24, "zIndex": 5 },
+      "props": {
+        "content": "Service content",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "section-01-no",
+      "type": "builtin.text",
+      "name": "服务内容编号",
+      "layout": { "x": 500, "y": 100, "width": 100, "height": 56, "zIndex": 5 },
+      "props": {
+        "content": "\\01",
+        "align": "right",
+        "size": "xl",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "service-kpi",
+      "type": "metric.kpi",
+      "name": "服务内容",
+      "layout": { "x": 20, "y": 96, "width": 600, "height": 340, "zIndex": 1 },
+      "props": {
+        "labelField": "label",
+        "valueField": "value",
+        "unitField": "unit",
+        "variant": "icons"
+      },
+      "dataSourceRef": "service-items"
+    },
+    {
+      "id": "section-02-title",
+      "type": "builtin.text",
+      "name": "服务订单标题",
+      "layout": { "x": 48, "y": 452, "width": 320, "height": 36, "zIndex": 5 },
+      "props": {
+        "content": "服务订单情况",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "section-02-sub",
+      "type": "builtin.text",
+      "name": "服务订单英文",
+      "layout": { "x": 48, "y": 484, "width": 320, "height": 24, "zIndex": 5 },
+      "props": {
+        "content": "Service order status",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "section-02-no",
+      "type": "builtin.text",
+      "name": "服务订单编号",
+      "layout": { "x": 500, "y": 448, "width": 100, "height": 56, "zIndex": 5 },
+      "props": {
+        "content": "\\02",
+        "align": "right",
+        "size": "xl",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "order-table-widget",
+      "type": "table.basic",
+      "name": "服务订单情况",
+      "layout": { "x": 20, "y": 440, "width": 600, "height": 560, "zIndex": 1 },
+      "props": {
+        "columns": [
+          { "field": "time", "title": "时间" },
+          { "field": "name", "title": "服务对象" },
+          { "field": "task", "title": "服务类型" },
+          { "field": "org", "title": "服务组织" },
+          { "field": "state", "title": "状态" }
+        ]
+      },
+      "dataSourceRef": "order-table"
+    },
+    {
+      "id": "village-map-chart",
+      "type": "chart.map",
+      "name": "各村呼入地图",
+      "layout": { "x": 620, "y": 90, "width": 680, "height": 940, "zIndex": 1 },
+      "props": {
+        "chartType": "map",
+        "map": "fengqiao",
+        "roam": false,
+        "dataset": { "xField": "village", "yField": "count" },
+        "advancedOptions": {
+          "visualMap": { "show": false },
+          "series": [
+            {
+              "layoutCenter": ["50%", "52%"],
+              "layoutSize": "92%",
+              "itemStyle": {
+                "areaColor": "#163a6b",
+                "borderColor": "#6eb6ff",
+                "borderWidth": 1
+              },
+              "label": {
+                "show": true,
+                "color": "#ffffff",
+                "fontSize": 11
+              },
+              "emphasis": {
+                "itemStyle": { "areaColor": "#2f6fb5" },
+                "label": { "color": "#ffffff" }
+              }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "village-calls"
+    },
+    {
+      "id": "section-03-title",
+      "type": "builtin.text",
+      "name": "呼救及服务标题",
+      "layout": { "x": 1348, "y": 104, "width": 360, "height": 36, "zIndex": 5 },
+      "props": {
+        "content": "呼救及服务情况",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "section-03-sub",
+      "type": "builtin.text",
+      "name": "呼救英文",
+      "layout": { "x": 1348, "y": 136, "width": 360, "height": 24, "zIndex": 5 },
+      "props": {
+        "content": "Service order status",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "section-03-no",
+      "type": "builtin.text",
+      "name": "呼救编号",
+      "layout": { "x": 1760, "y": 100, "width": 100, "height": 56, "zIndex": 5 },
+      "props": {
+        "content": "\\03",
+        "align": "right",
+        "size": "xl",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "sos-kpi-board",
+      "type": "metric.kpi",
+      "name": "呼救及服务情况",
+      "layout": { "x": 1320, "y": 96, "width": 560, "height": 242, "zIndex": 1 },
+      "props": {
+        "labelField": "label",
+        "valueField": "value",
+        "unitField": "unit",
+        "variant": "hero"
+      },
+      "dataSourceRef": "sos-kpi"
+    },
+    {
+      "id": "section-04-title",
+      "type": "builtin.text",
+      "name": "电话呼入分析标题",
+      "layout": { "x": 1348, "y": 368, "width": 400, "height": 36, "zIndex": 5 },
+      "props": {
+        "content": "电话呼入情况分析",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "section-04-sub",
+      "type": "builtin.text",
+      "name": "电话分析英文",
+      "layout": { "x": 1348, "y": 400, "width": 400, "height": 24, "zIndex": 5 },
+      "props": {
+        "content": "Telephone call analysis",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "section-04-no",
+      "type": "builtin.text",
+      "name": "电话分析编号",
+      "layout": { "x": 1760, "y": 364, "width": 100, "height": 56, "zIndex": 5 },
+      "props": {
+        "content": "\\04",
+        "align": "right",
+        "size": "xl",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "calls-panel-bg",
+      "type": "builtin.text",
+      "name": "电话分析面板底",
+      "layout": { "x": 1320, "y": 360, "width": 560, "height": 650, "zIndex": 0 },
+      "props": {
+        "content": "·",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted",
+        "backgroundImage": "/screen-assets/007/k_4.png"
+      }
+    },
+    {
+      "id": "call-pie",
+      "type": "chart.pie",
+      "name": "呼入来源占比",
+      "layout": { "x": 1340, "y": 420, "width": 520, "height": 250, "zIndex": 2 },
+      "props": {
+        "chartType": "pie",
+        "dataset": { "xField": "name", "yField": "value" },
+        "palette": {
+          "colors": ["#c23531", "#2f4554", "#61a0a8", "#d48265", "#91c7ae"]
+        },
+        "advancedOptions": {
+          "legend": {
+            "orient": "vertical",
+            "left": 8,
+            "top": 24,
+            "selectedMode": false,
+            "textStyle": { "color": "#ffffff", "fontSize": 12 }
+          },
+          "series": [
+            {
+              "radius": ["48%", "70%"],
+              "center": ["68%", "50%"],
+              "label": {
+                "show": true,
+                "color": "#e8f4ff",
+                "formatter": "{b}"
+              },
+              "labelLine": {
+                "show": true,
+                "lineStyle": { "color": "rgba(200,220,255,0.55)" }
+              }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "call-source"
+    },
+    {
+      "id": "call-line",
+      "type": "chart.line",
+      "name": "呼入趋势",
+      "layout": { "x": 1340, "y": 680, "width": 520, "height": 300, "zIndex": 2 },
+      "props": {
+        "chartType": "line",
+        "dataset": { "xField": "day", "yField": "value" },
+        "advancedOptions": {
+          "grid": { "left": 48, "right": 20, "top": 24, "bottom": 32 },
+          "xAxis": {
+            "boundaryGap": false,
+            "axisLabel": { "color": "#75bcff" },
+            "axisLine": { "lineStyle": { "color": "#5b7b80" } },
+            "splitLine": {
+              "show": true,
+              "lineStyle": { "color": "rgba(117,188,255,0.25)" }
+            }
+          },
+          "yAxis": {
+            "axisLabel": { "color": "#75bcff" },
+            "axisLine": { "lineStyle": { "color": "#5b7b80" } },
+            "splitLine": { "show": false }
+          },
+          "series": [
+            {
+              "symbol": "circle",
+              "symbolSize": 8,
+              "areaStyle": { "color": "rgba(19, 88, 119, 0.55)" },
+              "lineStyle": { "color": "#58b0f0", "width": 2 },
+              "itemStyle": { "color": "#58b0f0" }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "call-trend"
+    }
+  ],
+  "interactions": [],
+  "metadata": {
+    "createdBy": "screenshot-to-code",
+    "description": "对照原图复刻：原版 bac/面板框、服务图标宫格、金色 KPI、枫桥 SVG 地图、饼图+面积折线。",
+    "tags": ["design-import", "internal", "screenshot-to-code", "fengqiao", "huimin"],
+    "design": {
+      "assetId": "007-huimin-service-platform",
+      "width": 1024,
+      "height": 497
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-028",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.969Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "5 实时消息 9 告警信息 : :",
+      "selector": "div.media-body",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h30611944"
+    },
+    {
+      "id": "m02",
+      "label": "访客",
+      "selector": "div.s-widget:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha0c0a7a8"
+    },
+    {
+      "id": "m03",
+      "label": "-4 多云,北风3-4级 实时气温-4℃，较冷 -9 / 14 日 31 一 2",
+      "selector": "div.panel",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h130f9828"
+    },
+    {
+      "id": "m04",
+      "label": "系统导航",
+      "selector": "div.tile:nth-of-type(3)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h7f3aab6a"
+    },
+    {
+      "id": "m05",
+      "label": "9853.7 总能耗(kW·h) 1452.45 办公楼(kW·h) 589.6",
+      "selector": "div.block-area",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he2bdcd6d"
+    },
+    {
+      "id": "m06",
+      "label": "用电总量统计(kW·h)",
+      "selector": "div.block-area:nth-of-type(2)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha98e077f"
+    },
+    {
+      "id": "m07",
+      "label": "1#基站2机房能耗数据采集异常",
+      "selector": "#modalWider",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he4d36580"
+    },
+    {
+      "id": "m08",
+      "label": "能耗采集异常",
+      "selector": "#modalWider1",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h41db1ff2"
+    },
+    {
+      "id": "m09",
+      "label": "营业厅供暖异常",
+      "selector": "#modalWider2",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "ha7db2911"
+    },
+    {
+      "id": "m10",
+      "label": "空调系统异常",
+      "selector": "#modalWider3",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hddb3230"
+    },
+    {
+      "id": "m11",
+      "label": "调度班长 调度员 办公室值班员 网管员 值班专员 新风系统管理员 实时聊天 你好",
+      "selector": "div.chat",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h1b1eb6cd"
+    }
+  ]
+}

@@ -90,3 +90,21 @@
 - 不覆盖用户未提交或未说明的改动。
 - 提交前优先运行与变更相关的检查。
 - 文档和代码中的中文表达保持简洁、明确。
+
+## 大屏视觉与工程基准
+
+日后生成、还原、改版大屏，默认以 `apps/runtime/`（智慧动植检业务模块运行总览）为基准：1920×1080 + screenflex 缩放、暗色青光科技风、顶栏三列壳、首页左右栏+中地图、模块卡角标、ECharts 响应缩放事件、mock/datasources 分层。
+
+细则见 `.cursor/rules/runtime-screen-baseline.mdc`（alwaysApply）。
+
+## 设计图 / 截图导入
+
+用户提供大屏截图、设计图，或提出「导入设计图」「导入图片」「截图还原」时，**必须**调用 `skills/frontend-dashboard-skills/`（经 `.cursor/skills/` 发现）：
+
+1. `screenshot-analysis` → `docs/screenshot-spec.md`
+2. `component-development` → Widget / 组件边界
+3. `page-reconstruction` → 可运行 `ScreenConfig`（禁止整图当背景；视觉对齐 runtime 基准）
+4. `chart-generation` → `chart.*` 与 mock 数据契约
+5. `visual-acceptance` → 浏览器对照原图与 runtime 基准
+
+编排入口：`.cursor/skills/design-image-import/SKILL.md`。Workbench「导入设计图」走 `createDesignTemplateWithAi`，提示词已嵌入同一工作流约束。

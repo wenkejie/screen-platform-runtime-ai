@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-072",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.053Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "按渠道发布预警统计",
+      "selector": "div.current-num",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h5ecd313c"
+    },
+    {
+      "id": "m02",
+      "label": "大连市突发预警实时监控 00:00:00 当前有效预警 22 （条） 市局发布的",
+      "selector": "div.box-center",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hda946246"
+    },
+    {
+      "id": "m03",
+      "label": "最新发布预警",
+      "selector": "div.box-right",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h2ce9b16d"
+    }
+  ]
+}

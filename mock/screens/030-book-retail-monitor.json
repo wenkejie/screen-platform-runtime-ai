@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "030-book-retail-monitor",
+  "name": "全国图书零售监测数据",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "stretch",
+    "background": {
+      "color": "#000B24",
+      "image": "/screen-assets/030/bg.png"
+    }
+  },
+  "theme": {
+    "id": "book-retail-cyber-dark",
+    "tokens": {
+      "color.background": "#000B24",
+      "color.text": "#E8F4FF",
+      "color.accent": "#00E5FF",
+      "color.panel": "#061833",
+      "color.hotspot": "#F0F000"
+    }
+  },
+  "dataSources": [
+    {
+      "id": "kpi-overview",
+      "type": "static",
+      "name": "顶部指标（mock）",
+      "options": {
+        "data": [
+          { "label": "书目数据", "value": 367, "unit": "万条" },
+          { "label": "品种数", "value": 26.7, "unit": "万种" },
+          { "label": "销售码洋", "value": 3749, "unit": "万元" },
+          { "label": "单位数", "value": 22, "unit": "" },
+          { "label": "库存码洋", "value": 6365, "unit": "万元" }
+        ]
+      }
+    },
+    {
+      "id": "map-exchange",
+      "type": "static",
+      "name": "交换书目数据地图（mock）",
+      "options": {
+        "data": [
+          { "name": "浙江", "value": 420 },
+          { "name": "云南", "value": 380 },
+          { "name": "上海", "value": 360 },
+          { "name": "湖南", "value": 310 },
+          { "name": "内蒙古", "value": 280 },
+          { "name": "江苏", "value": 270 },
+          { "name": "湖北", "value": 250 },
+          { "name": "江西", "value": 230 },
+          { "name": "广东", "value": 340 },
+          { "name": "北京", "value": 300 },
+          { "name": "四川", "value": 220 },
+          { "name": "甘肃", "value": 180 },
+          { "name": "山东", "value": 260 },
+          { "name": "河南", "value": 210 },
+          { "name": "福建", "value": 200 }
+        ]
+      }
+    },
+    {
+      "id": "books-rank",
+      "type": "static",
+      "name": "畅销书排行（mock）",
+      "options": {
+        "data": [
+          { "rank": "01", "title": "解忧杂货店", "press": "南海出版公司", "heat": 98 },
+          { "rank": "02", "title": "白夜行", "press": "南海出版公司", "heat": 95 },
+          { "rank": "03", "title": "三体", "press": "重庆出版社", "heat": 92 },
+          { "rank": "04", "title": "活着", "press": "作家出版社", "heat": 88 },
+          { "rank": "05", "title": "平凡的世界", "press": "北京十月文艺", "heat": 85 }
+        ]
+      }
+    },
+    {
+      "id": "press-rank",
+      "type": "static",
+      "name": "出版社排行（mock）",
+      "options": {
+        "data": [
+          { "rank": "01", "name": "商务印书馆有限公司", "heat": 96 },
+          { "rank": "02", "name": "外语教学与研究出版社", "heat": 93 },
+          { "rank": "03", "name": "人民文学出版社", "heat": 90 },
+          { "rank": "04", "name": "中华书局", "heat": 87 },
+          { "rank": "05", "name": "三联书店", "heat": 84 },
+          { "rank": "06", "name": "机械工业出版社", "heat": 81 },
+          { "rank": "07", "name": "清华大学出版社", "heat": 78 },
+          { "rank": "08", "name": "电子工业出版社", "heat": 75 },
+          { "rank": "09", "name": "中信出版社", "heat": 72 }
+        ]
+      }
+    },
+    {
+      "id": "category-sales",
+      "type": "static",
+      "name": "分类销售占比（mock）",
+      "options": {
+        "data": [
+          { "name": "社会科学", "value": 22 },
+          { "name": "哲学", "value": 14 },
+          { "name": "经济", "value": 16 },
+          { "name": "综合", "value": 12 },
+          { "name": "少儿", "value": 19 },
+          { "name": "其他", "value": 17 }
+        ]
+      }
+    },
+    {
+      "id": "category-stock",
+      "type": "static",
+      "name": "分类库存占比（mock）",
+      "options": {
+        "data": [
+          { "name": "交通运输", "value": 18 },
+          { "name": "传记", "value": 15 },
+          { "name": "体育", "value": 16 },
+          { "name": "保健", "value": 20 },
+          { "name": "农业", "value": 17 },
+          { "name": "其他", "value": 14 }
+        ]
+      }
+    },
+    {
+      "id": "region-sales",
+      "type": "static",
+      "name": "各地区销售码洋排行（mock）",
+      "options": {
+        "data": [
+          { "region": "浙江", "amount": 420 },
+          { "region": "云南", "amount": 380 },
+          { "region": "上海", "amount": 360 },
+          { "region": "湖南", "amount": 310 },
+          { "region": "内蒙古", "amount": 280 },
+          { "region": "江苏", "amount": 270 },
+          { "region": "湖北", "amount": 250 },
+          { "region": "江西", "amount": 230 }
+        ]
+      }
+    },
+    {
+      "id": "market-trend",
+      "type": "static",
+      "name": "全国市场图书走势（mock）",
+      "options": {
+        "data": [
+          { "month": "1月", "value": 2.1, "series": "销售码洋" },
+          { "month": "2月", "value": 1.6, "series": "销售码洋" },
+          { "month": "3月", "value": 2.4, "series": "销售码洋" },
+          { "month": "4月", "value": 2.0, "series": "销售码洋" },
+          { "month": "5月", "value": 2.7, "series": "销售码洋" },
+          { "month": "6月", "value": 2.3, "series": "销售码洋" },
+          { "month": "7月", "value": 2.9, "series": "销售码洋" },
+          { "month": "8月", "value": 3.1, "series": "销售码洋" },
+          { "month": "9月", "value": 2.6, "series": "销售码洋" },
+          { "month": "10月", "value": 2.8, "series": "销售码洋" },
+          { "month": "11月", "value": 3.0, "series": "销售码洋" },
+          { "month": "12月", "value": 3.4, "series": "销售码洋" },
+          { "month": "1月", "value": 12, "series": "同比增长" },
+          { "month": "2月", "value": -4, "series": "同比增长" },
+          { "month": "3月", "value": 8, "series": "同比增长" },
+          { "month": "4月", "value": 5, "series": "同比增长" },
+          { "month": "5月", "value": 15, "series": "同比增长" },
+          { "month": "6月", "value": 6, "series": "同比增长" },
+          { "month": "7月", "value": 18, "series": "同比增长" },
+          { "month": "8月", "value": 22, "series": "同比增长" },
+          { "month": "9月", "value": 9, "series": "同比增长" },
+          { "month": "10月", "value": 11, "series": "同比增长" },
+          { "month": "11月", "value": 14, "series": "同比增长" },
+          { "month": "12月", "value": 20, "series": "同比增长" }
+        ]
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "brand-left",
+      "type": "builtin.text",
+      "name": "品牌副标",
+      "layout": { "x": 24, "y": 12, "width": 420, "height": 36, "zIndex": 5 },
+      "props": {
+        "content": "CNONIX 国家标准应用成果展示",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "main-title",
+      "type": "builtin.text",
+      "name": "主标题",
+      "layout": { "x": 520, "y": 8, "width": 880, "height": 48, "zIndex": 5 },
+      "props": {
+        "content": "全国图书零售监测数据",
+        "align": "center",
+        "size": "xl",
+        "tone": "title"
+      }
+    },
+    {
+      "id": "period-title",
+      "type": "builtin.text",
+      "name": "统计周期",
+      "layout": { "x": 760, "y": 52, "width": 400, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "2017年1月",
+        "align": "center",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "section-books-title",
+      "type": "builtin.text",
+      "name": "畅销书标题",
+      "layout": { "x": 40, "y": 96, "width": 400, "height": 32, "zIndex": 5 },
+      "props": {
+        "content": "畅销书排行",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "books-table",
+      "type": "table.basic",
+      "name": "畅销书排行",
+      "layout": { "x": 24, "y": 128, "width": 440, "height": 420, "zIndex": 1 },
+      "props": {
+        "columns": [
+          { "field": "rank", "title": "排行" },
+          { "field": "title", "title": "书名" },
+          { "field": "press", "title": "出版社" },
+          { "field": "heat", "title": "热度" }
+        ]
+      },
+      "dataSourceRef": "books-rank"
+    },
+    {
+      "id": "section-press-title",
+      "type": "builtin.text",
+      "name": "出版社标题",
+      "layout": { "x": 40, "y": 568, "width": 400, "height": 32, "zIndex": 5 },
+      "props": {
+        "content": "出版社排行",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "press-table",
+      "type": "table.basic",
+      "name": "出版社排行",
+      "layout": { "x": 24, "y": 600, "width": 440, "height": 456, "zIndex": 1 },
+      "props": {
+        "columns": [
+          { "field": "rank", "title": "排行" },
+          { "field": "name", "title": "出版社" },
+          { "field": "heat", "title": "综合热度" }
+        ]
+      },
+      "dataSourceRef": "press-rank"
+    },
+    {
+      "id": "kpi-board",
+      "type": "metric.kpi",
+      "name": "交换书目指标",
+      "layout": { "x": 480, "y": 96, "width": 920, "height": 112, "zIndex": 2 },
+      "props": {
+        "labelField": "label",
+        "valueField": "value",
+        "unitField": "unit",
+        "variant": "default"
+      },
+      "dataSourceRef": "kpi-overview"
+    },
+    {
+      "id": "map-title",
+      "type": "builtin.text",
+      "name": "地图标题",
+      "layout": { "x": 480, "y": 200, "width": 400, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "交换书目数据地图",
+        "align": "left",
+        "size": "sm",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "china-map",
+      "type": "chart.map",
+      "name": "交换书目数据地图",
+      "layout": { "x": 480, "y": 220, "width": 920, "height": 820, "zIndex": 1 },
+      "props": {
+        "chartType": "map",
+        "map": "china",
+        "roam": false,
+        "dataset": { "xField": "name", "yField": "value" },
+        "palette": {
+          "colors": ["#0A2A55", "#146090", "#00E5FF"]
+        },
+        "advancedOptions": {
+          "tooltip": {
+            "trigger": "item",
+            "backgroundColor": "rgba(0,20,48,0.92)",
+            "borderColor": "#00E5FF",
+            "textStyle": { "color": "#E8F4FF", "fontSize": 12 }
+          },
+          "visualMap": {
+            "show": false,
+            "min": 0,
+            "max": 450,
+            "inRange": { "color": ["#0A2A55", "#146090", "#00E5FF"] }
+          },
+          "series": [
+            {
+              "layoutCenter": ["50%", "56%"],
+              "layoutSize": "100%",
+              "label": { "show": false },
+              "itemStyle": {
+                "areaColor": "#0A2A55",
+                "borderColor": "#3ECBFF",
+                "borderWidth": 1
+              },
+              "emphasis": {
+                "itemStyle": { "areaColor": "#1A6AA8" },
+                "label": { "show": true, "color": "#FFFFFF" }
+              },
+              "select": {
+                "itemStyle": { "areaColor": "#00B8D4" }
+              }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "map-exchange"
+    },
+    {
+      "id": "sales-pie-title",
+      "type": "builtin.text",
+      "name": "分类销售标题",
+      "layout": { "x": 1432, "y": 96, "width": 440, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "分类销售占比",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "sales-pie",
+      "type": "chart.pie",
+      "name": "分类销售占比",
+      "layout": { "x": 1420, "y": 124, "width": 476, "height": 220, "zIndex": 1 },
+      "props": {
+        "chartType": "pie",
+        "dataset": { "xField": "name", "yField": "value" },
+        "palette": {
+          "colors": ["#00E5FF", "#38BDF8", "#818CF8", "#34D399", "#FBBF24", "#94A3B8"]
+        },
+        "advancedOptions": {
+          "legend": {
+            "orient": "vertical",
+            "right": 8,
+            "top": "middle",
+            "itemWidth": 10,
+            "itemHeight": 10,
+            "textStyle": { "color": "#9EC9E8", "fontSize": 11 }
+          },
+          "series": [
+            {
+              "radius": ["46%", "70%"],
+              "center": ["34%", "52%"],
+              "label": {
+                "show": true,
+                "position": "center",
+                "formatter": "17%\n其他",
+                "color": "#E8F4FF",
+                "fontSize": 14,
+                "lineHeight": 20
+              },
+              "labelLine": { "show": false }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "category-sales"
+    },
+    {
+      "id": "stock-pie-title",
+      "type": "builtin.text",
+      "name": "分类库存标题",
+      "layout": { "x": 1432, "y": 352, "width": 440, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "分类库存占比",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "stock-pie",
+      "type": "chart.pie",
+      "name": "分类库存占比",
+      "layout": { "x": 1420, "y": 380, "width": 476, "height": 220, "zIndex": 1 },
+      "props": {
+        "chartType": "pie",
+        "dataset": { "xField": "name", "yField": "value" },
+        "palette": {
+          "colors": ["#22D3EE", "#60A5FA", "#A78BFA", "#4ADE80", "#F59E0B", "#94A3B8"]
+        },
+        "advancedOptions": {
+          "legend": {
+            "orient": "vertical",
+            "right": 8,
+            "top": "middle",
+            "itemWidth": 10,
+            "itemHeight": 10,
+            "textStyle": { "color": "#9EC9E8", "fontSize": 11 }
+          },
+          "series": [
+            {
+              "radius": ["46%", "70%"],
+              "center": ["34%", "52%"],
+              "label": {
+                "show": true,
+                "position": "center",
+                "formatter": "14%\n其他",
+                "color": "#E8F4FF",
+                "fontSize": 14,
+                "lineHeight": 20
+              },
+              "labelLine": { "show": false }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "category-stock"
+    },
+    {
+      "id": "region-bar-title",
+      "type": "builtin.text",
+      "name": "地区排行标题",
+      "layout": { "x": 1432, "y": 608, "width": 440, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "各地区销售码洋排行",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "region-bar",
+      "type": "chart.bar",
+      "name": "各地区销售码洋排行",
+      "layout": { "x": 1420, "y": 636, "width": 476, "height": 200, "zIndex": 1 },
+      "props": {
+        "chartType": "bar",
+        "dataset": { "xField": "region", "yField": "amount" },
+        "palette": { "colors": ["#00E5FF"] },
+        "advancedOptions": {
+          "grid": { "left": 8, "right": 28, "top": 8, "bottom": 4, "containLabel": true },
+          "xAxis": {
+            "type": "value",
+            "data": [],
+            "axisLabel": { "color": "#9EC9E8", "fontSize": 10 },
+            "axisLine": { "show": false },
+            "splitLine": { "lineStyle": { "color": "rgba(62,203,255,0.12)" } }
+          },
+          "yAxis": {
+            "type": "category",
+            "inverse": true,
+            "data": ["浙江", "云南", "上海", "湖南", "内蒙古", "江苏", "湖北", "江西"],
+            "axisLabel": { "color": "#9EC9E8", "fontSize": 11 },
+            "axisLine": { "lineStyle": { "color": "#1B4A78" } },
+            "axisTick": { "show": false }
+          },
+          "series": [
+            {
+              "barWidth": 10,
+              "itemStyle": {
+                "color": {
+                  "type": "linear",
+                  "x": 0,
+                  "y": 0,
+                  "x2": 1,
+                  "y2": 0,
+                  "colorStops": [
+                    { "offset": 0, "color": "#0088AA" },
+                    { "offset": 1, "color": "#67F6FF" }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "region-sales"
+    },
+    {
+      "id": "trend-title",
+      "type": "builtin.text",
+      "name": "走势图标题",
+      "layout": { "x": 1432, "y": 844, "width": 440, "height": 28, "zIndex": 5 },
+      "props": {
+        "content": "全国市场图书走势图",
+        "align": "left",
+        "size": "md",
+        "tone": "section"
+      }
+    },
+    {
+      "id": "market-trend-chart",
+      "type": "chart.bar",
+      "name": "全国市场图书走势图",
+      "layout": { "x": 1420, "y": 872, "width": 476, "height": 184, "zIndex": 1 },
+      "props": {
+        "chartType": "bar",
+        "dataset": { "xField": "month", "yField": "value", "seriesField": "series" },
+        "palette": { "colors": ["#00E5FF", "#F0BD54"] },
+        "advancedOptions": {
+          "legend": {
+            "top": 0,
+            "right": 8,
+            "textStyle": { "color": "#9EC9E8", "fontSize": 10 }
+          },
+          "grid": { "left": 8, "right": 12, "top": 28, "bottom": 4, "containLabel": true },
+          "xAxis": {
+            "axisLabel": { "color": "#9EC9E8", "fontSize": 10 },
+            "axisLine": { "lineStyle": { "color": "#1B4A78" } }
+          },
+          "yAxis": [
+            {
+              "type": "value",
+              "name": "千万",
+              "nameTextStyle": { "color": "#9EC9E8", "fontSize": 10 },
+              "axisLabel": { "color": "#9EC9E8", "fontSize": 10 },
+              "splitLine": { "lineStyle": { "color": "rgba(62,203,255,0.12)" } }
+            },
+            {
+              "type": "value",
+              "name": "%",
+              "nameTextStyle": { "color": "#9EC9E8", "fontSize": 10 },
+              "axisLabel": { "color": "#9EC9E8", "fontSize": 10 },
+              "splitLine": { "show": false }
+            }
+          ],
+          "series": [
+            {
+              "type": "bar",
+              "yAxisIndex": 0,
+              "barWidth": 10,
+              "itemStyle": { "color": "#00E5FF" }
+            },
+            {
+              "type": "line",
+              "yAxisIndex": 1,
+              "smooth": true,
+              "symbolSize": 6,
+              "lineStyle": { "width": 2, "color": "#F0BD54" },
+              "itemStyle": { "color": "#F0BD54" }
+            }
+          ]
+        }
+      },
+      "dataSourceRef": "market-trend"
+    }
+  ],
+  "interactions": [],
+  "metadata": {
+    "createdBy": "screen-agent",
+    "description": "由设计图导入流水线（frontend-dashboard-skills）还原的内部 ScreenConfig 模版；数据均为 mock。",
+    "design": {
+      "assetId": "030-book-retail-monitor",
+      "width": 1024,
+      "height": 497
+    }
+  }
+}

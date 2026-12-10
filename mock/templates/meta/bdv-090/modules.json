@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-090",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.081Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "页面加载中... 企业营收大数据可视化大屏 标题样式 标题样式 单号 金额 品名",
+      "selector": "div",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h6724a546"
+    }
+  ]
+}

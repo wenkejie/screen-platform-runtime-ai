@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-111",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.120Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "2023.10.08 星期日 10:50:21 晴 25℃",
+      "selector": "div.head",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "haa050bbf"
+    },
+    {
+      "id": "m02",
+      "label": "今日总数据",
+      "selector": "div.card",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h9e2782c7"
+    },
+    {
+      "id": "m03",
+      "label": "数据统计",
+      "selector": "div.card:nth-of-type(8)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h15148fda"
+    },
+    {
+      "id": "m04",
+      "label": "TOTAL DATA FOR TODAY 1.梁溪区分馆 30天 2.梁溪区分馆",
+      "selector": "div.card:nth-of-type(15)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h95ac2090"
+    },
+    {
+      "id": "m05",
+      "label": "图书馆简介",
+      "selector": "div.card:nth-of-type(22)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he72fc6c4"
+    },
+    {
+      "id": "m06",
+      "label": "本月热门图书排行榜",
+      "selector": "div.card:nth-of-type(29)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h88b6af2d"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-051",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.022Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "页面加载中... 通用大数据可视化展示平台模板 标题样式 标题样式 单号 金额 ",
+      "selector": "div",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hda8b6c52"
+    }
+  ]
+}

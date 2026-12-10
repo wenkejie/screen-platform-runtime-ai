@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-103",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.099Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "人口增长对医疗影响可视化分析",
+      "selector": "div.bg",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he645bbfd"
+    }
+  ]
+}

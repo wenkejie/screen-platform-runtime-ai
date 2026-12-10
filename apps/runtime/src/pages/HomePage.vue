@@ -6,15 +6,19 @@ import {
   type ChartItem,
   type DashboardModule,
   type DataPanelCard,
+  type DynamicEvent,
   type MetricItem,
   type ModuleChart,
   type ModuleVisualizationChart,
 } from "../mock/home";
 import {
   applyHomeChartResponses,
+  createEmptyHomeChartResponse,
   defaultHomeDashboardData,
+  fetchChinaMapLicenseEvents,
   fetchHomeChartResponse,
   homeChartEndpointConfigs,
+  isHomeDashboardUsingMock,
   type HomeChartEndpointConfig,
   type HomeChartResponse,
   type HomeDashboardData
@@ -31,6 +35,7 @@ const props = defineProps<{
 
 const homeDashboard = defaultHomeDashboardData satisfies HomeDashboardData;
 const homeChartResponseCache = ref<Partial<Record<string, HomeChartResponse>>>({});
+const quarantineApplicationEvents = ref<readonly DynamicEvent[]>([...homeDashboard.dynamicEvents]);
 const pendingChartRequestKeys = new Set<string>();
 let refreshVersion = 0;
 
@@ -39,34 +44,18 @@ const homeChartResponses = computed(() =>
 );
 
 const filteredLeftModules = computed(() =>
-  applyHomeChartResponses(homeDashboard.leftModules, homeChartResponses.value).map((module) =>
-    scaleModule(module, props.multiplier)
-  )
+  applyHomeChartResponses(homeDashboard.leftModules, homeChartResponses.value, {
+    emptyWhenMissing: !isHomeDashboardUsingMock()
+  }).map((module) => scaleModule(module, props.multiplier))
 );
 
 const filteredRightModules = computed(() =>
-  applyHomeChartResponses(homeDashboard.rightModules, homeChartResponses.value).map((module) =>
-    scaleModule(module, props.multiplier)
-  )
+  applyHomeChartResponses(homeDashboard.rightModules, homeChartResponses.value, {
+    emptyWhenMissing: !isHomeDashboardUsingMock()
+  }).map((module) => scaleModule(module, props.multiplier))
 );
 
-const filteredCenterStats = computed(() => ({
-  ...homeDashboard.centerStats,
-  total: scaleValue(homeDashboard.centerStats.total, props.multiplier),
-  summary: homeDashboard.centerStats.summary.map((item) => ({
-    ...item,
-    value: scaleValue(item.value, props.multiplier)
-  }))
-}));
-
-const filteredDynamicEvents = computed(() =>
-  homeDashboard.dynamicEvents.map((event, index) => ({
-    ...event,
-    id: `${event.id}-${props.selectedTimeRange}-${props.selectedRegion}`,
-    customs: props.selectedRegion === "all" ? event.customs : props.regionLabel,
-    time: shiftTime(event.time, index, props.multiplier)
-  }))
-);
+const filteredDynamicEvents = computed(() => quarantineApplicationEvents.value);
 
 const allModules = computed(() => [...filteredLeftModules.value, ...filteredRightModules.value]);
 
@@ -87,6 +76,30 @@ function refreshHomeChartResponses(): void {
   pendingChartRequestKeys.clear();
   homeChartResponseCache.value = {};
   void loadVisibleHomeChartResponses(refreshVersion);
+  void loadQuarantineApplicationEvents(refreshVersion);
+}
+
+async function loadQuarantineApplicationEvents(version: number): Promise<void> {
+  try {
+    const events = await fetchChinaMapLicenseEvents();
+
+    if (version !== refreshVersion) {
+      return;
+    }
+
+    quarantineApplicationEvents.value = events;
+  } catch (error) {
+    console.warn("首页检疫审批许可证列表请求失败", error);
+
+    if (version !== refreshVersion) {
+      return;
+    }
+
+    // 真实接口失败时不回退 mock，保持空列表；mock 模式由 fetchChinaMapLicenseEvents 直接返回本地数据
+    quarantineApplicationEvents.value = isHomeDashboardUsingMock()
+      ? [...homeDashboard.dynamicEvents]
+      : [];
+  }
 }
 
 async function loadVisibleHomeChartResponses(version: number): Promise<void> {
@@ -131,6 +144,15 @@ async function loadModuleChartResponse(
     };
   } catch (error) {
     console.warn(`首页图表请求失败：${config.chartType}`, error);
+
+    if (version !== refreshVersion || isHomeDashboardUsingMock()) {
+      return;
+    }
+
+    homeChartResponseCache.value = {
+      ...homeChartResponseCache.value,
+      [requestKey]: createEmptyHomeChartResponse(config.chartType, config.chartOrder)
+    };
   } finally {
     pendingChartRequestKeys.delete(requestKey);
   }
@@ -163,6 +185,24 @@ function hasPanels(module: DashboardModule): boolean {
 
 function hasCharts(module: DashboardModule): boolean {
   return Boolean(module.charts?.length);
+}
+
+function isShowcaseMetricPanel(module: DashboardModule): boolean {
+  const panel = getActivePanel(module.id);
+  if (!panel || panel.layout !== "cards") {
+    return false;
+  }
+
+  if (module.id === "library") {
+    return true;
+  }
+
+  return module.id === "brain" && panel.title === "智能模型";
+}
+
+function isBrainEquipmentPanel(module: DashboardModule): boolean {
+  const panel = getActivePanel(module.id);
+  return module.id === "brain" && panel?.title === "智能装备";
 }
 
 function findActiveModuleChartConfig(
@@ -257,6 +297,10 @@ function scaleDataPanelCard(item: DataPanelCard, multiplier: number): DataPanelC
   return {
     label: item.label,
     value: scaleValue(item.value, multiplier),
+    ...(item.title ? { title: item.title } : {}),
+    ...(item.name ? { name: item.name } : {}),
+    ...(item.icon ? { icon: item.icon } : {}),
+    ...(item.accent ? { accent: item.accent } : {}),
     ...(desc ? { desc } : {})
   };
 }
@@ -281,14 +325,6 @@ function scaleValue(value: string, multiplier: number): string {
   return `${value.slice(0, match.index)}${formatted}${value.slice(match.index + rawNumber.length)}`;
 }
 
-function shiftTime(time: string, index: number, multiplier: number): string {
-  const [hour = "0", minute = "0"] = time.split(":");
-  const baseMinutes = Number(hour) * 60 + Number(minute);
-  const shifted = (baseMinutes + index * 3 + Math.round(multiplier * 5)) % (24 * 60);
-  const shiftedHour = Math.floor(shifted / 60).toString().padStart(2, "0");
-  const shiftedMinute = (shifted % 60).toString().padStart(2, "0");
-  return `${shiftedHour}:${shiftedMinute}`;
-}
 </script>
 
 <template>
@@ -325,21 +361,42 @@ function shiftTime(time: string, index: number, multiplier: number): string {
         <div class="module-body">
           <div v-if="hasPanels(module)" class="module-data-panel">
             <div v-if="getActivePanel(module.id)" class="data-panel active">
-              <div class="data-panel-title">{{ getActivePanel(module.id)?.title }}</div>
               <div
                 :class="[
                   'data-panel-body',
-                  getActivePanel(module.id)?.layout === 'rows' ? 'layout-rows' : 'layout-cards'
+                  getActivePanel(module.id)?.layout === 'rows' ? 'layout-rows' : 'layout-cards',
+                  isShowcaseMetricPanel(module) ? 'library-metric-grid' : undefined,
+                  isBrainEquipmentPanel(module) ? 'brain-equipment-grid' : undefined
                 ]"
               >
                 <div
-                  v-for="item in getActivePanel(module.id)?.items ?? []"
-                  :key="item.label"
+                  v-for="(item, itemIndex) in getActivePanel(module.id)?.items ?? []"
+                  :key="`${item.label}-${itemIndex}`"
                   class="data-panel-item"
+                  :class="[
+                    item.accent ? `accent-${item.accent}` : undefined,
+                    isShowcaseMetricPanel(module) ? 'library-metric-card' : undefined,
+                    isBrainEquipmentPanel(module) ? 'brain-equipment-card' : undefined
+                  ]"
                 >
-                  <div class="data-panel-label">{{ item.label }}</div>
-                  <strong class="data-panel-value">{{ item.value }}</strong>
-                  <em v-if="item.desc" class="data-panel-desc">{{ item.desc }}</em>
+                  <div
+                    v-if="isShowcaseMetricPanel(module)"
+                    class="library-metric-icon"
+                  >
+                    {{ item.icon ?? (itemIndex === 0 ? "▣" : "⚙") }}
+                  </div>
+                  <div class="data-panel-label">{{ item.title ?? item.label }}</div>
+                  <div
+                    v-if="isShowcaseMetricPanel(module) || isBrainEquipmentPanel(module)"
+                    class="library-metric-value-row"
+                  >
+                    <strong class="data-panel-value">{{ item.value }}</strong>
+                    <em v-if="item.desc && !item.title" class="data-panel-desc">{{ item.desc }}</em>
+                  </div>
+                  <template v-else>
+                    <strong class="data-panel-value">{{ item.value }}</strong>
+                    <em v-if="item.desc && !item.title" class="data-panel-desc">{{ item.desc }}</em>
+                  </template>
                 </div>
               </div>
             </div>
@@ -348,6 +405,7 @@ function shiftTime(time: string, index: number, multiplier: number): string {
           <div v-if="hasCharts(module)" class="module-chart-panel">
             <EChartPanel
               v-if="getActiveChart(module.id)"
+              compact
               :chart="getActiveChart(module.id)!"
             />
           </div>
@@ -364,25 +422,30 @@ function shiftTime(time: string, index: number, multiplier: number): string {
       </div>
 
       <aside class="dynamic-panel">
-        <h2>动态（关联关区/品类）实时滚动</h2>
+        <h2>检疫审批许可证动态</h2>
         <div class="dynamic-list-viewport">
           <div class="dynamic-scroll-track">
             <ul class="dynamic-list">
               <li v-for="event in filteredDynamicEvents" :key="event.id">
-                <span>{{ event.customs }} - {{ event.category }} - {{ event.status }}</span>
-                <time>{{ event.time }}</time>
+                <span
+                  >{{ event.applicationNo }} · {{ event.category }} · {{ event.status }}</span
+                >
+                <time>{{ event.applyTime }}</time>
               </li>
             </ul>
             <ul class="dynamic-list" aria-hidden="true">
               <li v-for="event in filteredDynamicEvents" :key="`copy-${event.id}`">
-                <span>{{ event.customs }} - {{ event.category }} - {{ event.status }}</span>
-                <time>{{ event.time }}</time>
+                <span
+                  >{{ event.applicationNo }} · {{ event.category }} · {{ event.status }}</span
+                >
+                <time>{{ event.applyTime }}</time>
               </li>
             </ul>
           </div>
         </div>
       </aside>
 
+      <!-- 暂时隐藏：今日放行 / 查验中 / 风险预警
       <aside class="stats-panel">
         <div
           v-for="stat in filteredCenterStats.summary"
@@ -394,6 +457,7 @@ function shiftTime(time: string, index: number, multiplier: number): string {
           <em>{{ stat.change }}</em>
         </div>
       </aside>
+      -->
     </section>
 
     <aside class="side-column">
@@ -426,21 +490,42 @@ function shiftTime(time: string, index: number, multiplier: number): string {
         <div class="module-body">
           <div v-if="hasPanels(module)" class="module-data-panel">
             <div v-if="getActivePanel(module.id)" class="data-panel active">
-              <div class="data-panel-title">{{ getActivePanel(module.id)?.title }}</div>
               <div
                 :class="[
                   'data-panel-body',
-                  getActivePanel(module.id)?.layout === 'rows' ? 'layout-rows' : 'layout-cards'
+                  getActivePanel(module.id)?.layout === 'rows' ? 'layout-rows' : 'layout-cards',
+                  isShowcaseMetricPanel(module) ? 'library-metric-grid' : undefined,
+                  isBrainEquipmentPanel(module) ? 'brain-equipment-grid' : undefined
                 ]"
               >
                 <div
-                  v-for="item in getActivePanel(module.id)?.items ?? []"
-                  :key="item.label"
+                  v-for="(item, itemIndex) in getActivePanel(module.id)?.items ?? []"
+                  :key="`${item.label}-${itemIndex}`"
                   class="data-panel-item"
+                  :class="[
+                    item.accent ? `accent-${item.accent}` : undefined,
+                    isShowcaseMetricPanel(module) ? 'library-metric-card' : undefined,
+                    isBrainEquipmentPanel(module) ? 'brain-equipment-card' : undefined
+                  ]"
                 >
-                  <div class="data-panel-label">{{ item.label }}</div>
-                  <strong class="data-panel-value">{{ item.value }}</strong>
-                  <em v-if="item.desc" class="data-panel-desc">{{ item.desc }}</em>
+                  <div
+                    v-if="isShowcaseMetricPanel(module)"
+                    class="library-metric-icon"
+                  >
+                    {{ item.icon ?? (itemIndex === 0 ? "▣" : "⚙") }}
+                  </div>
+                  <div class="data-panel-label">{{ item.title ?? item.label }}</div>
+                  <div
+                    v-if="isShowcaseMetricPanel(module) || isBrainEquipmentPanel(module)"
+                    class="library-metric-value-row"
+                  >
+                    <strong class="data-panel-value">{{ item.value }}</strong>
+                    <em v-if="item.desc && !item.title" class="data-panel-desc">{{ item.desc }}</em>
+                  </div>
+                  <template v-else>
+                    <strong class="data-panel-value">{{ item.value }}</strong>
+                    <em v-if="item.desc && !item.title" class="data-panel-desc">{{ item.desc }}</em>
+                  </template>
                 </div>
               </div>
             </div>
@@ -449,6 +534,7 @@ function shiftTime(time: string, index: number, multiplier: number): string {
           <div v-if="hasCharts(module)" class="module-chart-panel">
             <EChartPanel
               v-if="getActiveChart(module.id)"
+              compact
               :chart="getActiveChart(module.id)!"
             />
           </div>

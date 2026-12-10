@@ -1,0 +1,72 @@
+/* 对齐 apps/runtime 模块卡：半透明深底 + 青描边 + L 型角标 */
+.sp-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(25, 139, 255, 0.44);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 48, 0.86), rgba(2, 8, 31, 0.9));
+  box-shadow:
+    inset 0 0 28px rgba(0, 132, 255, 0.08),
+    0 0 18px rgba(0, 128, 255, 0.13);
+}
+
+.sp-panel::before,
+.sp-panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sp-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #25d6ff;
+  border-left: 2px solid #25d6ff;
+}
+
+.sp-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid #25d6ff;
+  border-bottom: 2px solid #25d6ff;
+}
+
+.sp-panel-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px 6px;
+  color: #19d9ff;
+  font-size: clamp(13px, 0.9vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 9px rgba(0, 195, 255, 0.34);
+  border-bottom: 1px solid rgba(0, 184, 255, 0.22);
+}
+
+.sp-panel-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.72em;
+  height: 0.72em;
+  min-width: 10px;
+  min-height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-sizing: border-box;
+}

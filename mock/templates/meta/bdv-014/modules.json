@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-014",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.943Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "实时抓拍人脸",
+      "selector": "div.box",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h1704a787"
+    },
+    {
+      "id": "m02",
+      "label": "在岗工作人员",
+      "selector": "div.box:nth-of-type(2)",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h7f9e724f"
+    },
+    {
+      "id": "m03",
+      "label": "男女比例",
+      "selector": "div.box:nth-of-type(4)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h91968dd2"
+    },
+    {
+      "id": "m04",
+      "label": "各年龄段比例",
+      "selector": "div.box:nth-of-type(5)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h2216f109"
+    },
+    {
+      "id": "m05",
+      "label": "目标人脸识别",
+      "selector": "div.box:nth-of-type(6)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h7aabe79c"
+    },
+    {
+      "id": "m06",
+      "label": "测试模块",
+      "selector": "div.box:nth-of-type(7)",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h691d968f"
+    },
+    {
+      "id": "m07",
+      "label": "到访次数",
+      "selector": "div.box:nth-of-type(8)",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h28f3310"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "030-book-retail-monitor",
+      "name": "全国图书零售监测数据",
+      "updatedAt": "2026-11-26T07:41:19.124Z",
+      "path": "030-book-retail-monitor.json"
+    },
+    {
+      "id": "007-huimin-service-platform",
+      "name": "枫桥镇互联网+惠民服务平台",
+      "format": "screen",
+      "updatedAt": "2026-11-26T07:21:39.580Z",
+      "path": "007-huimin-service-platform.json"
+    },
+    {
+      "id": "operations-overview",
+      "name": "运营总览测试1",
+      "format": "screen",
+      "updatedAt": "2026-11-26T06:05:59.504Z",
+      "path": "operations-overview.json"
+    },
+    {
+      "id": "operations-dashboard",
+      "name": "运营大屏2",
+      "updatedAt": "2026-11-24T08:45:02.186Z",
+      "path": "operations-dashboard.json"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-033",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.988Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "品牌销售TOP5",
+      "selector": "div.main",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hd02466f4"
+    }
+  ]
+}

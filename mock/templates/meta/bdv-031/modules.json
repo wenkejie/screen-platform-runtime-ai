@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-031",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:02.985Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "产品销售情况分析",
+      "selector": "div.main",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h4e748c9f"
+    }
+  ]
+}

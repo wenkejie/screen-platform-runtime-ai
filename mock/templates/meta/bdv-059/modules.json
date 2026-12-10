@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-059",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.033Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "设备在线情况",
+      "selector": "#content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hf5d9cd6"
+    },
+    {
+      "id": "m02",
+      "label": "报警记录 Ｘ 字段 字段 字段 字段 字段 &nbsp; &nbsp; &nbs",
+      "selector": "div.pop",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h6a376e31"
+    },
+    {
+      "id": "m03",
+      "label": "历史记录 Ｘ 字段 字段 字段 字段 字段 &nbsp; &nbsp; &nbs",
+      "selector": "div.pop2",
+      "role": "table",
+      "status": "draft",
+      "fingerprint": "h7d89fb1f"
+    },
+    {
+      "id": "m04",
+      "label": "组态应用 Ｘ 组态应用",
+      "selector": "div.pop3",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "he28aba8e"
+    }
+  ]
+}

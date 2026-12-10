@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-080",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.067Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "车辆类型统计",
+      "selector": "div.data_content",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "hcecdd562"
+    },
+    {
+      "id": "m02",
+      "label": "注销",
+      "selector": "#myModal",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h73f6c8b0"
+    }
+  ]
+}

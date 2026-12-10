@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-064",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.039Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "设备维保数据查看",
+      "selector": "div.t_container",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h4adf641d"
+    }
+  ]
+}

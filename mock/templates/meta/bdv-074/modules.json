@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "bdv-074",
+  "status": "draft",
+  "generatedAt": "2026-11-25T08:59:03.057Z",
+  "modules": [
+    {
+      "id": "m01",
+      "label": "滴液压 32 滴液压 32 滴液压 32 滴液压 32 滴液压 32 故障代码 ",
+      "selector": "div.wrap-top",
+      "role": "chart",
+      "status": "draft",
+      "fingerprint": "h6decb183"
+    },
+    {
+      "id": "m02",
+      "label": "当班TPO状态",
+      "selector": "div.wrap-bottom",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h878019f3"
+    },
+    {
+      "id": "m03",
+      "label": "当班液位状态",
+      "selector": "div.wrap-bottom2",
+      "role": "panel",
+      "status": "draft",
+      "fingerprint": "h29a9af51"
+    }
+  ]
+}
