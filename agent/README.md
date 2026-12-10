@@ -16,3 +16,5 @@ ScreenAgent 编排层（Phase 6：显式节点图 + 异步 runner）。
 `text` → requirement → design/layout → coding（`generate_project`）→ data → qa →（可选 repair ≤3）→ approval interrupt → succeeded。
 
 由 `apps/api` 的 `workflow_runtime` 创建任务、持久化 `tasks` / `agent_runs` / `agent_messages` / `approvals`，并经 SSE 推送事件。
+
+Phase 8：`tools/local_edit.py` 白名单读写；`repair_node` 可对 QA 问题做确定性补丁（`repair_from_qa`）。局部修改主路径在 API `local_modify` Mock Patcher。

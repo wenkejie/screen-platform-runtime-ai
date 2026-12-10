@@ -111,6 +111,16 @@ cd templates/vue3-dashboard && pnpm install && pnpm build
 
 实现包：[`apps/runner/screenagent_runner`](../runner)。生成任务字段 `run_visual_qa`（默认 false）可在 QA 节点调用 Runner。
 
+## Phase 8：局部修改
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/v1/projects/{id}/components` | 组件清单（schema / Screen.vue） |
+| POST | `/api/v1/projects/{id}/modify` | 自然语言局部修改（Mock Patcher） |
+| POST | `/api/v1/projects/{id}/rollback` | 恢复最近 Screen.vue backup |
+| GET | `/api/v1/projects/{id}/files` | workspace 白名单文件列表 |
+| GET | `/api/v1/projects/{id}/files/content` | 读白名单文件 |
+
 ## 明确不做（本阶段及以前）
 
-真实高保真 Vision、强制 LangGraph 依赖、Docker Runner 隔离、用户登录。
+真实高保真 Vision、强制 LangGraph、真实 LLM 局部编辑、Docker Runner 隔离、ZIP 导出、用户登录。

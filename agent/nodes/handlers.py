@@ -238,13 +238,23 @@ async def repair_node(state: AgentState, ctx: NodeContext) -> AgentState:
     # Deterministic repair: clear force flag and re-run coding path later
     if isinstance(state.input, dict):
         state.input = {**state.input, "force_qa_fail": False}
+    repair_out: dict[str, Any] = {"repair_count": state.repair_count}
+    if bool((state.input or {}).get("repair_from_qa")) and state.workspace_path:
+        from pathlib import Path
+
+        try:
+            from app.services.local_modify import repair_from_qa_issues
+
+            patched = repair_from_qa_issues(
+                Path(state.workspace_path),
+                (state.input or {}).get("qa_issues"),
+            )
+            if patched is not None:
+                repair_out["patch"] = patched.to_dict()
+        except Exception as exc:  # noqa: BLE001 — record, do not swallow silently in status
+            repair_out["patch_error"] = str(exc)
     state.error = None
-    await _finish(
-        state,
-        "repair",
-        ctx,
-        output={"repair_count": state.repair_count},
-    )
+    await _finish(state, "repair", ctx, output=repair_out)
     return state
 
 

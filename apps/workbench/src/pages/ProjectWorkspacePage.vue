@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import GenerationTaskPanel from "../components/GenerationTaskPanel.vue";
+import ModifyPanel from "../components/ModifyPanel.vue";
 import QaIssuesPanel from "../components/QaIssuesPanel.vue";
 import QaRunnerPanel from "../components/QaRunnerPanel.vue";
 import SchemaPanel from "../components/SchemaPanel.vue";
@@ -112,6 +113,10 @@ onUnmounted(() => {
           :project-name="tasks.workspace.project.name"
         />
         <QaRunnerPanel
+          :project-id="projectId"
+          :project-name="tasks.workspace.project.name"
+        />
+        <ModifyPanel
           :project-id="projectId"
           :project-name="tasks.workspace.project.name"
         />

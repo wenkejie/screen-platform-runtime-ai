@@ -57,7 +57,7 @@ def emit_screen_vue(schema: dict[str, Any]) -> str:
     backgroundColor: "transparent",
     textStyle: {{ color: "#fff" }},
     grid: {{ containLabel: true, left: 16, right: 12, top: 36, bottom: 20 }},
-    title: {{ text: {json.dumps(title)}, left: 8, top: 4, textStyle: {{ color: "#fff", fontSize: 14 }} }},
+    title: {{ text: {json.dumps(title, ensure_ascii=False)}, left: 8, top: 4, textStyle: {{ color: "#fff", fontSize: 14 }} }},
     xAxis: {{ type: "category", data: series.map((r) => r.x), axisLabel: {{ color: "#9cb8d0" }} }},
     yAxis: {{ type: "value", axisLabel: {{ color: "#9cb8d0" }}, splitLine: {{ lineStyle: {{ color: "rgba(148,163,184,0.2)" }} }} }},
     series: [{{ type: {"'bar'" if "bar" in ctype else "'line'"}, smooth: true, data: series.map((r) => r.y), itemStyle: {{ color: "#00CFFF" }} }}]
@@ -65,11 +65,12 @@ def emit_screen_vue(schema: dict[str, Any]) -> str:
 }});"""
             )
             template_nodes.append(
-                f'    <div class="abs-panel" style="{style}"><EChartHost :option="option_{ident}" /></div>'
+                f'    <div class="abs-panel" data-component-id="{cid}" style="{style}">'
+                f'<EChartHost :option="option_{ident}" /></div>'
             )
         else:
             template_nodes.append(
-                f'    <div class="abs-panel" style="{style}">'
+                f'    <div class="abs-panel" data-component-id="{cid}" style="{style}">'
                 f"<KpiCard title={json.dumps(title, ensure_ascii=False)} "
                 f":value='getMockKpi({json.dumps(source_id)})' />"
                 f"</div>"

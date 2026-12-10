@@ -81,6 +81,13 @@ pnpm test:api
 - 工作台：`QaRunnerPanel`
 - 验收：`cd apps/runner && uv run pytest`；`pnpm test:api`（`skip_browser` 用例）；有 Chromium 时跑 Playwright 集成测试
 
+## Phase 8 局部修改与修复
+
+- API：`GET/POST .../components|modify|rollback|files`；Mock Patcher（图表类型/颜色/标题）
+- 生成物：`data-component-id`；修改前文件 backup，可 rollback
+- 工作台：`ModifyPanel`
+- 验收：`pnpm test:api`（`test_modify_api`）
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：
