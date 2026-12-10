@@ -7,8 +7,9 @@ from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
 from app.deps import LocalUserDep, RequestIdDep, SessionDep, load_project_or_404
-from app.models import Project, ProjectVersion
+from app.models import Project, ProjectVersion, ScreenSchema
 from app.schemas.common import ApiError, ApiResponse, ErrorCodes
+from app.schemas.generation import GenerateProjectData, GenerateProjectRequest
 from app.schemas.projects import (
     ProjectCreate,
     ProjectListData,
@@ -17,6 +18,7 @@ from app.schemas.projects import (
     ProjectVersionCreate,
     ProjectVersionRead,
 )
+from app.services.project_generator import generate_project
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
@@ -149,3 +151,62 @@ async def create_version(
     await session.commit()
     await session.refresh(row)
     return ok(ProjectVersionRead.model_validate(row), request_id)
+
+
+@router.post("/{project_id}/generate", response_model=ApiResponse[GenerateProjectData])
+async def generate_vue_project(
+    project_id: uuid.UUID,
+    body: GenerateProjectRequest,
+    session: SessionDep,
+    request_id: RequestIdDep,
+) -> ApiResponse[GenerateProjectData]:
+    project = await load_project_or_404(session, project_id)
+
+    schema_json = body.schema_json
+    schema_version_used: int | None = None
+    if schema_json is None:
+        if body.schema_id is not None:
+            row = await session.scalar(
+                select(ScreenSchema).where(
+                    ScreenSchema.id == body.schema_id,
+                    ScreenSchema.project_id == project_id,
+                )
+            )
+            if row is None:
+                raise ApiError("schema not found", code=ErrorCodes.NOT_FOUND, status_code=404)
+            schema_json = row.schema_json
+            schema_version_used = row.version
+        else:
+            row = await session.scalar(
+                select(ScreenSchema)
+                .where(ScreenSchema.project_id == project_id)
+                .order_by(ScreenSchema.version.desc())
+                .limit(1)
+            )
+            if row is None:
+                raise ApiError(
+                    "no screen schema for project; pass schema_json or create one first",
+                    code=ErrorCodes.BAD_REQUEST,
+                    status_code=400,
+                )
+            schema_json = row.schema_json
+            schema_version_used = row.version
+
+    result = generate_project(
+        project_id,
+        schema_json,
+        run_verify=body.run_verify,
+    )
+    project.workspace_path = result.workspace_path
+    project.updated_at = datetime.now(timezone.utc)
+    await session.commit()
+
+    return ok(
+        GenerateProjectData(
+            workspace_path=result.workspace_path,
+            files=result.files,
+            verify=result.verify,
+            schema_version_used=schema_version_used,
+        ),
+        request_id,
+    )

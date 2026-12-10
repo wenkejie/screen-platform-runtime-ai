@@ -68,6 +68,27 @@ pnpm test:api
 
 共享 fixture：`packages/screen-schema/fixtures/`（TS Zod + Python Pydantic 双端一致）。
 
+## Phase 5：Vue3 项目生成
+
+`POST /api/v1/projects/{id}/generate`
+
+```json
+{
+  "schema_id": null,
+  "schema_json": {},
+  "run_verify": false
+}
+```
+
+- 复制 `templates/vue3-dashboard` → `storage/workspaces/{id}/app/`
+- 按 Schema 覆盖 Screen.vue / tokens / mock
+- `run_verify: true` 时在目标目录执行 `pnpm install` + `typecheck` + `build`
+
+```bash
+# 本地试跑模板
+cd templates/vue3-dashboard && pnpm install && pnpm build
+```
+
 ## 明确不做（本阶段及以前）
 
-真实高保真 Vision、Coding Agent、Vue 项目生成、SSE / Runner、用户登录。
+真实高保真 Vision、LangGraph、Playwright Runner、用户登录。

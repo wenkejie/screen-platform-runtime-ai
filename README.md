@@ -61,6 +61,12 @@ pnpm test -- packages/screen-schema/src/screen-schema.test.ts
 pnpm test:api
 ```
 
+## Phase 5 Vue3 项目生成
+
+- 模板：[`templates/vue3-dashboard`](templates/vue3-dashboard)
+- API：`POST /api/v1/projects/{id}/generate` → `storage/workspaces/{id}/app/`
+- 验收：`pnpm test:api`（含生成；`run_verify` 构建用例在环境允许时执行）
+
 ## Phase 2 工作台页面
 
 `pnpm dev:workbench` 默认进入 ScreenAgent 壳（Pinia + Mock API）：
