@@ -34,3 +34,5 @@ storage/exports/**
 
 # BigDataView HTML 资源（由 pnpm templates:import-bigdataview 生成，体积大）
 mock/templates/html/bdv-*/
+__pycache__/
+*.py[cod]
